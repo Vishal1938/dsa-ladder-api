@@ -1,0 +1,26 @@
+{
+ "slug": "longest-unique-run",
+ "topic": "sliding-window",
+ "stage": 1,
+ "order": 7,
+ "title": "Longest Run Without a Repeat",
+ "difficulty": "Medium",
+ "whatsNew": "The window changes size: extend it to the right, and when a character repeats, move the left edge past the earlier copy.",
+ "function": {
+  "name": "longestUnique",
+  "returns": "int",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Grow the window to the right one character at a time. What makes it stop being valid?",
+  "When a character repeats, where is the nearest place the left edge could move to so the window is valid again?",
+  "Is it ever useful to move the left edge back towards the start of the string?"
+ ],
+ "trigger": "“Longest stretch with no repeats” → a window whose left edge jumps past the previous copy of the entering character."
+}

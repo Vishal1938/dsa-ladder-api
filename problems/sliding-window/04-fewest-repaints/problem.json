@@ -1,0 +1,29 @@
+{
+ "slug": "fewest-repaints",
+ "topic": "sliding-window",
+ "stage": 0,
+ "order": 4,
+ "title": "Fewest Repaints",
+ "difficulty": "Easy",
+ "whatsNew": "The cost of turning a stretch of k blocks all black is the number of white blocks inside it, so the answer is the cheapest window.",
+ "function": {
+  "name": "minRepaints",
+  "returns": "int",
+  "params": [
+   {
+    "name": "blocks",
+    "type": "String"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Repainting one white block costs one tin. What does the cost of a particular stretch of k blocks depend on?",
+  "How does the number of white blocks change as that stretch slides one place along the fence?"
+ ],
+ "trigger": "“Cheapest run of k identical items” → slide a window and count the odd ones out inside it."
+}

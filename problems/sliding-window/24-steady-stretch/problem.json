@@ -1,0 +1,30 @@
+{
+ "slug": "steady-stretch",
+ "topic": "sliding-window",
+ "stage": 5,
+ "order": 24,
+ "title": "Longest Steady Stretch",
+ "difficulty": "Medium",
+ "whatsNew": "Two deques, one for the maximum and one for the minimum, let a changing window know its own spread.",
+ "function": {
+  "name": "longestWithinLimit",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "limit",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "A window is valid when its spread is small enough. Which two numbers describe that spread?",
+  "The previous rung gave you a running maximum for a sliding window. What else do you need here?",
+  "When the left edge moves, how do your two structures find out about it?"
+ ],
+ "trigger": "“Longest window whose spread is bounded” → one deque for the maximum and one for the minimum."
+}

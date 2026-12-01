@@ -1,0 +1,29 @@
+{
+ "slug": "vowel-window",
+ "topic": "sliding-window",
+ "stage": 0,
+ "order": 2,
+ "title": "Vowels in a Window",
+ "difficulty": "Easy",
+ "whatsNew": "The same slide, except the window carries a count of the vowels inside it instead of a sum.",
+ "function": {
+  "name": "maxVowels",
+  "returns": "int",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "How does the vowel count of a window change when it slides one place to the right?",
+  "Do you have to look at the whole window to know its count, or only at the two ends?"
+ ],
+ "trigger": "“How many of something in every window of length k” → slide a running count."
+}

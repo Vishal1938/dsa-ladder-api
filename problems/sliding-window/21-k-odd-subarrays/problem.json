@@ -1,0 +1,29 @@
+{
+ "slug": "k-odd-subarrays",
+ "topic": "sliding-window",
+ "stage": 4,
+ "order": 21,
+ "title": "Stretches With Exactly k Odd Numbers",
+ "difficulty": "Medium",
+ "whatsNew": "Transform first: replace every odd number by 1 and every even one by 0, and it is the previous rung.",
+ "function": {
+  "name": "countWithKOdd",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Only one thing about each number matters here. What is it?",
+  "Once every number has been replaced by that one fact, which rung have you landed on?"
+ ],
+ "trigger": "“Count stretches with exactly k odd numbers” → map odd to 1, then count exact totals."
+}

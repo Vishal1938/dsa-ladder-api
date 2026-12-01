@@ -1,0 +1,30 @@
+{
+ "slug": "smallest-covering-window",
+ "topic": "sliding-window",
+ "stage": 2,
+ "order": 15,
+ "title": "Smallest Covering Window",
+ "difficulty": "Hard",
+ "whatsNew": "Carry a count of how many required letters are still missing, and shrink the window while nothing is missing.",
+ "function": {
+  "name": "minCoverWindow",
+  "returns": "String",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   },
+   {
+    "name": "t",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "A window is good once it holds enough of every required letter. How can you check that without re-reading all 26 counts each time?",
+  "Once a window is good, why is it worth shrinking it from the left before moving on?",
+  "Among several equally short answers, which one does your loop reach first?"
+ ],
+ "trigger": "“Shortest stretch containing everything required” → a window plus a count of still-missing items."
+}

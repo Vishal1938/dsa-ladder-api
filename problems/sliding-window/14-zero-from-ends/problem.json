@@ -1,0 +1,30 @@
+{
+ "slug": "zero-from-ends",
+ "topic": "sliding-window",
+ "stage": 2,
+ "order": 14,
+ "title": "Clear a Total From the Ends",
+ "difficulty": "Medium",
+ "whatsNew": "Removing a prefix and a suffix adding to x is the same as keeping the longest middle window whose total is everything minus x.",
+ "function": {
+  "name": "minOpsFromEnds",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "x",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "You remove some crates from the front and some from the back. What is left in the middle, and what must its total be?",
+  "You now want that middle part to be as long as possible. Which earlier rung is that?",
+  "What should you return when no middle part has the right total?"
+ ],
+ "trigger": "“Remove from both ends to hit an exact total” → keep the longest middle window whose total is the complement."
+}

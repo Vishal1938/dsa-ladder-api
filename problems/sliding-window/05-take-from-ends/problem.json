@@ -1,0 +1,30 @@
+{
+ "slug": "take-from-ends",
+ "topic": "sliding-window",
+ "stage": 0,
+ "order": 5,
+ "title": "Take k Cards From the Ends",
+ "difficulty": "Medium",
+ "whatsNew": "Taking k cards from the two ends is the same as leaving a window of n minus k in the middle, so minimise that window instead.",
+ "function": {
+  "name": "maxFromEnds",
+  "returns": "long",
+  "params": [
+   {
+    "name": "cards",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The cards you take always come off the two ends. What shape does the part you leave behind have?",
+  "That leftover part has a size you already know. What do you want to be true of it?",
+  "If you know the total of the whole row, how do you get the total you took?"
+ ],
+ "trigger": "“Take k items from the two ends” → minimise the fixed-size window of n − k you leave behind."
+}

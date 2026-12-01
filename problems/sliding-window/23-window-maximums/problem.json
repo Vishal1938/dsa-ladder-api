@@ -1,0 +1,30 @@
+{
+ "slug": "window-maximums",
+ "topic": "sliding-window",
+ "stage": 5,
+ "order": 23,
+ "title": "Maximum of Every Window",
+ "difficulty": "Hard",
+ "whatsNew": "A deque of indexes with decreasing values hands you each window's maximum at once: drop smaller values from the back and expired indexes from the front.",
+ "function": {
+  "name": "windowMax",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "You want each window's largest value without rescanning it. Which values currently inside the window could ever be the answer for a later window?",
+  "A new value arrives that is bigger than some of the ones you kept. Are those still worth keeping?",
+  "How do you notice that the value you were reporting has slid out of the window?"
+ ],
+ "trigger": "“Maximum of every window” → a monotonic deque of indexes whose values decrease."
+}

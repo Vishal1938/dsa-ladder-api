@@ -1,0 +1,33 @@
+{
+ "slug": "threshold-windows",
+ "topic": "sliding-window",
+ "stage": 0,
+ "order": 3,
+ "title": "Windows Above a Threshold",
+ "difficulty": "Easy",
+ "whatsNew": "Count the windows that qualify instead of finding the best one, comparing the sum with threshold times k so no division is needed.",
+ "function": {
+  "name": "countWindowsAtLeast",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   },
+   {
+    "name": "threshold",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "You are asked how many windows qualify, not which one is best. What changes in the loop?",
+  "Comparing an average with a threshold invites rounding mistakes. Could you compare two whole numbers instead?"
+ ],
+ "trigger": "“How many windows of length k pass an average test” → slide the sum and compare it with threshold times k."
+}

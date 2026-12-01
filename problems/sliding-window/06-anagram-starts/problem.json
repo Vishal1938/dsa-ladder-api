@@ -1,0 +1,30 @@
+{
+ "slug": "anagram-starts",
+ "topic": "sliding-window",
+ "stage": 0,
+ "order": 6,
+ "title": "Where a Rearrangement Appears",
+ "difficulty": "Medium",
+ "whatsNew": "The window has the pattern's length and you compare letter tallies, each slide changing only two of the 26 counts.",
+ "function": {
+  "name": "anagramStarts",
+  "returns": "List<Integer>",
+  "params": [
+   {
+    "name": "text",
+    "type": "String"
+   },
+   {
+    "name": "pattern",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Every stretch you care about has the same length. What is it?",
+  "Two stretches are rearrangements of each other exactly when what agrees?",
+  "When the window slides one place, how many of the 26 letter counts actually change?"
+ ],
+ "trigger": "“Every place a rearrangement of a pattern appears” → a fixed-length window over letter tallies."
+}

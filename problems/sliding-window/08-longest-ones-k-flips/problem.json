@@ -1,0 +1,30 @@
+{
+ "slug": "longest-ones-k-flips",
+ "topic": "sliding-window",
+ "stage": 1,
+ "order": 8,
+ "title": "Longest Run of Ones After k Flips",
+ "difficulty": "Medium",
+ "whatsNew": "“Flip at most k zeros” is just a rule about the window: it is valid while it holds at most k zeros.",
+ "function": {
+  "name": "longestOnes",
+  "returns": "int",
+  "params": [
+   {
+    "name": "bits",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Repairs are free up to k of them. Restate the question as a property of the stretch itself.",
+  "Once a window holds too many zeros, what has to happen before it can grow again?",
+  "Each time you extend to the right by one, how far does the left edge ever need to move?"
+ ],
+ "trigger": "“Longest run after at most k changes” → a window valid while it contains at most k bad items."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "all-three-letters",
+ "topic": "sliding-window",
+ "stage": 3,
+ "order": 18,
+ "title": "Stretches Holding All Three",
+ "difficulty": "Medium",
+ "whatsNew": "Once a window holds all three letters, every extension of it to the right does too, so they can be counted in one step.",
+ "function": {
+  "name": "countWithAllThree",
+  "returns": "long",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Fix the right end of the stretch. How far to the right can its start be and still catch all three letters?",
+  "If a stretch starting at l works, what about one starting before l?",
+  "What do you need to remember about each of the three letters as you sweep?"
+ ],
+ "trigger": "“Count stretches containing all of something” → for each right end, every start up to the last-seen limit works."
+}

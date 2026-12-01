@@ -1,0 +1,31 @@
+{
+ "slug": "best-average-window",
+ "topic": "sliding-window",
+ "stage": 0,
+ "order": 1,
+ "title": "Best Average Window",
+ "difficulty": "Easy",
+ "whatsNew": "Slide a window of size k: add the entering value and subtract the leaving one, never re-adding the whole window.",
+ "function": {
+  "name": "maxAverage",
+  "returns": "double",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Adding up each window from scratch costs k additions. How much of one window is still inside the next one?",
+  "Exactly one reading leaves and one enters on every slide. What does that do to the total?",
+  "Do you have to divide at every step to know which window is best?"
+ ],
+ "trigger": "“Average or sum of every window of length k” → slide the window, adding the value that enters and subtracting the one that leaves.",
+ "compare": "FLOAT"
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "longest-two-types",
+ "topic": "sliding-window",
+ "stage": 1,
+ "order": 9,
+ "title": "Longest Stretch of Two Kinds",
+ "difficulty": "Medium",
+ "whatsNew": "The rule is now about distinct values, so the window needs a tally and shrinks as soon as a third kind appears.",
+ "function": {
+  "name": "longestTwoTypes",
+  "returns": "int",
+  "params": [
+   {
+    "name": "items",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "What exactly makes a stretch invalid here?",
+  "To know how many kinds are inside the window, what do you have to keep as it moves?",
+  "When the left edge moves past a value, how do you tell whether that kind has left the window completely?"
+ ],
+ "trigger": "“Longest stretch with at most two kinds” → a window with a count map, shrinking when a third kind enters."
+}

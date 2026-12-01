@@ -1,0 +1,30 @@
+{
+ "slug": "longest-repeat-after-changes",
+ "topic": "sliding-window",
+ "stage": 1,
+ "order": 12,
+ "title": "Longest Run After k Replacements",
+ "difficulty": "Medium",
+ "whatsNew": "The window is valid while its length minus the count of its most frequent letter is at most k.",
+ "function": {
+  "name": "longestRepeatAfterChanges",
+  "returns": "int",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "You may replace up to k letters inside a stretch. Which letter would you keep, and which ones would you replace?",
+  "So what is the test for a stretch being achievable, written in terms of its length and its most frequent letter?",
+  "Suppose you never let your record of the most frequent count go down as the window moves. Could the answer then come out too large?"
+ ],
+ "trigger": "“Longest run after k replacements” → a window valid while length minus its most frequent count is at most k."
+}

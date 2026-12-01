@@ -1,0 +1,30 @@
+{
+ "slug": "score-below-k",
+ "topic": "sliding-window",
+ "stage": 3,
+ "order": 17,
+ "title": "Stretches With a Small Score",
+ "difficulty": "Hard",
+ "whatsNew": "The same counting step with a score that multiplies the window's total by its length, so the arithmetic has to be done in long.",
+ "function": {
+  "name": "countScoreBelow",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The score mixes the total and the length. If you shrink the window from the left, what happens to each of them?",
+  "So does the counting step from the previous rung still apply here?",
+  "How large can a score get, and does it still fit in 32 bits?"
+ ],
+ "trigger": "“Count stretches under a combined size-and-total measure” → the same window count, done in long arithmetic."
+}

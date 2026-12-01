@@ -1,0 +1,34 @@
+{
+ "slug": "budget-substring",
+ "topic": "sliding-window",
+ "stage": 1,
+ "order": 11,
+ "title": "Longest Stretch Within Budget",
+ "difficulty": "Medium",
+ "whatsNew": "The window's rule is a running cost: it stays valid while the total distance between the two strings inside it fits the budget.",
+ "function": {
+  "name": "longestWithinBudget",
+  "returns": "int",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   },
+   {
+    "name": "t",
+    "type": "String"
+   },
+   {
+    "name": "budget",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "What does a single position inside the window cost, and what does the whole window cost?",
+  "When does a window stop being affordable, and what is the only way to make it affordable again?",
+  "Does the left edge ever have to move back towards the start?"
+ ],
+ "trigger": "“Longest stretch you can afford to change” → a window carrying a running cost, shrinking while over budget."
+}

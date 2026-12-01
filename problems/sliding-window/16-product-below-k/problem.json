@@ -1,0 +1,30 @@
+{
+ "slug": "product-below-k",
+ "topic": "sliding-window",
+ "stage": 3,
+ "order": 16,
+ "title": "Stretches With a Small Product",
+ "difficulty": "Medium",
+ "whatsNew": "Counting rather than maximising: each valid window from l to r contributes r minus l plus one new stretches, the ones ending at r.",
+ "function": {
+  "name": "countProductBelow",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Suppose the window from l to r is valid. How many of the stretches that end at r are valid?",
+  "If a window is valid, is every window inside it valid too?",
+  "What should happen when a single value is already too big on its own?"
+ ],
+ "trigger": "“How many stretches have a product under k” → a window where each valid position adds r − l + 1."
+}

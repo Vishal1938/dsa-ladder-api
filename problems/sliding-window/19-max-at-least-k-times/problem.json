@@ -1,0 +1,30 @@
+{
+ "slug": "max-at-least-k-times",
+ "topic": "sliding-window",
+ "stage": 3,
+ "order": 19,
+ "title": "Stretches Repeating the Largest Value",
+ "difficulty": "Medium",
+ "whatsNew": "Only copies of one particular value matter, so the window counts those and every start before its left edge works.",
+ "function": {
+  "name": "countMaxAtLeastK",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which value are you counting copies of, and how do you find it before you start sweeping?",
+  "For a fixed right end, how far right can the window's start move before there are too few copies?",
+  "Every start before that point gives a valid stretch. How many starts is that?"
+ ],
+ "trigger": "“Count stretches where one value appears at least k times” → a window tracking copies of just that value."
+}

@@ -1,0 +1,31 @@
+{
+ "slug": "window-medians",
+ "topic": "sliding-window",
+ "stage": 5,
+ "order": 25,
+ "title": "Median of Every Window",
+ "difficulty": "Hard",
+ "whatsNew": "Two balanced halves of the window give its median, and the hard new part is taking the leaving value back out again.",
+ "function": {
+  "name": "windowMedians",
+  "returns": "double[]",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The median is about position in sorted order. If you split the window into a lower and an upper half, where does the median sit?",
+  "Adding the newly arrived value is easy enough. What makes taking out the value that leaves harder?",
+  "For an even window you add the two middle values together. Could that overflow a 32-bit int?"
+ ],
+ "trigger": "“Median of every window” → two balanced halves supporting removal as well as insertion.",
+ "compare": "FLOAT"
+}

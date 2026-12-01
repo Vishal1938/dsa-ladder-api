@@ -1,0 +1,30 @@
+{
+ "slug": "exactly-k-distinct",
+ "topic": "sliding-window",
+ "stage": 4,
+ "order": 22,
+ "title": "Stretches With Exactly k Different Values",
+ "difficulty": "Hard",
+ "whatsNew": "The same subtraction, but each at-most window now needs a count map to know how many different values it holds.",
+ "function": {
+  "name": "countExactlyKDistinct",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Counting windows with exactly k different values resists shrinking. Which relaxed version does not?",
+  "How do you turn two at-most answers into an exactly answer?",
+  "What does the window need so it can tell you how many different values are inside it?"
+ ],
+ "trigger": "“Count stretches with exactly k different values” → atMost(k) − atMost(k − 1), each with a count map."
+}

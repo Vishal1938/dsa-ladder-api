@@ -1,0 +1,30 @@
+{
+ "slug": "binary-sum-goal",
+ "topic": "sliding-window",
+ "stage": 4,
+ "order": 20,
+ "title": "Stretches Totalling Exactly the Goal",
+ "difficulty": "Medium",
+ "whatsNew": "“Exactly the goal” will not shrink cleanly but “at most the goal” will, and exactly g is atMost(g) minus atMost(g − 1).",
+ "function": {
+  "name": "countSumExactly",
+  "returns": "long",
+  "params": [
+   {
+    "name": "bits",
+    "type": "int[]"
+   },
+   {
+    "name": "goal",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Try shrinking a window to make its total exactly the goal. Why does that not work cleanly?",
+  "Which version of the question does shrink nicely: exactly the goal, or no more than the goal?",
+  "If you can count the windows with a total of at most g, how do you get exactly g from that?"
+ ],
+ "trigger": "“Count stretches with an exact total” → atMost(goal) − atMost(goal − 1)."
+}

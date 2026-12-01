@@ -1,0 +1,30 @@
+{
+ "slug": "shortest-sum-at-least",
+ "topic": "sliding-window",
+ "stage": 2,
+ "order": 13,
+ "title": "Shortest Stretch Reaching a Total",
+ "difficulty": "Medium",
+ "whatsNew": "The loop flips round: the moment the window is valid you record its length and shrink from the left while it stays valid.",
+ "function": {
+  "name": "shortestAtLeast",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "target",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Here you want the shortest valid window rather than the longest. Where in the loop does that change what you record?",
+  "Once the window is valid, is there any point checking the shorter windows inside it?",
+  "Why does shrinking from the left eventually make the window invalid again?"
+ ],
+ "trigger": "“Shortest stretch reaching a total” → grow until valid, then shrink while it stays valid, recording the length."
+}

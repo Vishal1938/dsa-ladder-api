@@ -1,0 +1,26 @@
+{
+ "slug": "best-unique-sum",
+ "topic": "sliding-window",
+ "stage": 1,
+ "order": 10,
+ "title": "Best Total Without a Repeat",
+ "difficulty": "Medium",
+ "whatsNew": "The same no-repeats window as before, but you carry a running total and maximise it instead of the length.",
+ "function": {
+  "name": "maxUniqueSum",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The rule for a valid stretch is the one from the earlier no-repeats rung. What is different about what you are measuring?",
+  "While the left edge moves rightwards, how do you keep the window's total correct?",
+  "Does the best total always come from the longest valid window?"
+ ],
+ "trigger": "“Best total over stretches with no repeated value” → the no-repeats window carrying a running sum."
+}
