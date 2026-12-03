@@ -1,0 +1,26 @@
+{
+ "slug": "rotated-minimum",
+ "topic": "binary-search",
+ "stage": 2,
+ "order": 10,
+ "title": "Smallest After a Rotation",
+ "difficulty": "Medium",
+ "whatsNew": "Comparing the middle with the right end says which half is in order, and the smallest value hides in the half that is not.",
+ "function": {
+  "name": "rotatedMin",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Compare the middle value with the last value. What does it mean when the middle is the larger of the two?",
+  "One of the two halves is still in increasing order. Can the smallest value be inside that half?",
+  "What happens when the sequence was not rotated at all?"
+ ],
+ "trigger": "“Sorted then rotated” → compare the middle with an end to find the half that is still in order."
+}

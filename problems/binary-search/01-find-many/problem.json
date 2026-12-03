@@ -1,0 +1,30 @@
+{
+ "slug": "find-many",
+ "topic": "binary-search",
+ "stage": 0,
+ "order": 1,
+ "title": "Many Lookups in a Sorted List",
+ "difficulty": "Easy",
+ "whatsNew": "Halve the range at every step: keep one index that is too low and one that is too high, and close the gap.",
+ "function": {
+  "name": "findAll",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "sorted",
+    "type": "int[]"
+   },
+   {
+    "name": "targets",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Looking at one value in the middle of the list tells you something about every other value. What?",
+  "Keep two indexes, one you know is not past the answer and one you know is. What should the loop do to them?",
+  "Scanning the list costs one pass per lookup. With 100,000 lookups, how many passes is that?"
+ ],
+ "trigger": "“Many lookups in sorted data” → binary search each one instead of scanning."
+}

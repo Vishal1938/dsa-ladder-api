@@ -1,0 +1,30 @@
+{
+ "slug": "eating-speed",
+ "topic": "binary-search",
+ "stage": 3,
+ "order": 16,
+ "title": "How Fast Must She Eat?",
+ "difficulty": "Medium",
+ "whatsNew": "Binary search the answer itself: guess a speed, check it in one pass, and lean on the fact that any faster speed also works.",
+ "function": {
+  "name": "minSpeed",
+  "returns": "int",
+  "params": [
+   {
+    "name": "piles",
+    "type": "int[]"
+   },
+   {
+    "name": "hours",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Suppose someone tells you a speed. How long would you take to check whether it is fast enough?",
+  "If a speed works, what do you know about every larger speed? And if it fails?",
+  "So what are you really searching, and between which two bounds?"
+ ],
+ "trigger": "“Smallest value that still passes a checkable test” → binary search the answer, with a one-pass feasibility check."
+}

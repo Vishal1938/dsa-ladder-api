@@ -1,0 +1,30 @@
+{
+ "slug": "magnetic-spread",
+ "topic": "binary-search",
+ "stage": 3,
+ "order": 21,
+ "title": "Spreading Them Out",
+ "difficulty": "Medium",
+ "whatsNew": "Max-min instead of min-max: guess the gap, place greedily from the left, and keep the largest gap that still fits everything in.",
+ "function": {
+  "name": "maxMinGap",
+  "returns": "int",
+  "params": [
+   {
+    "name": "positions",
+    "type": "int[]"
+   },
+   {
+    "name": "balls",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Suppose someone proposes a minimum spacing. How would you check that many magnets fit with at least that gap?",
+  "Placing a magnet as early as possible: why does that never cost you a later one?",
+  "A larger spacing is harder to satisfy, not easier. Which way does that make the search run?"
+ ],
+ "trigger": "“Make the smallest gap as large as possible” → binary search the gap, placing greedily to check."
+}

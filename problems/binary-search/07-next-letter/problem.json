@@ -1,0 +1,29 @@
+{
+ "slug": "next-letter",
+ "topic": "binary-search",
+ "stage": 1,
+ "order": 7,
+ "title": "Next Letter Round the Dial",
+ "difficulty": "Easy",
+ "whatsNew": "A boundary search that wraps: if nothing is strictly greater, the answer is the very first entry.",
+ "function": {
+  "name": "nextLetter",
+  "returns": "char",
+  "params": [
+   {
+    "name": "letters",
+    "type": "char[]"
+   },
+   {
+    "name": "target",
+    "type": "char"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Strictly greater, not greater-or-equal. Which boundary is that?",
+  "What should the search return when the target is at least as large as every letter on the dial?"
+ ],
+ "trigger": "“First entry strictly past a value, wrapping round” → upper bound, falling back to index 0."
+}

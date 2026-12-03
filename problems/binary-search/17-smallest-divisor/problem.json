@@ -1,0 +1,30 @@
+{
+ "slug": "smallest-divisor",
+ "topic": "binary-search",
+ "stage": 3,
+ "order": 17,
+ "title": "Smallest Divisor Within a Budget",
+ "difficulty": "Medium",
+ "whatsNew": "The same guess-and-check shape, which is the lesson: recognising a problem you have already solved.",
+ "function": {
+  "name": "smallestDivisor",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "threshold",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "What happens to the total as the batch size grows?",
+  "Which earlier rung had exactly this shape, and what was the trick there?",
+  "Between which two values must the answer lie?"
+ ],
+ "trigger": "“Smallest divisor keeping a rounded-up sum under a limit” → binary search the divisor."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "integer-sqrt",
+ "topic": "binary-search",
+ "stage": 0,
+ "order": 3,
+ "title": "Whole-Number Square Root",
+ "difficulty": "Easy",
+ "whatsNew": "Search the ANSWER space instead of a list: the answer is the largest number whose square still fits under x.",
+ "function": {
+  "name": "floorSqrt",
+  "returns": "long",
+  "params": [
+   {
+    "name": "x",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "There is no list to search here. What range could the answer possibly lie in?",
+  "If m times m is too big, what does that tell you about every number larger than m?",
+  "With x up to a billion billion, m times m can overflow a 64-bit integer. How could you compare m against x without multiplying?"
+ ],
+ "trigger": "“Largest value whose test still passes” → binary search the answer, not an index."
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "kth-in-sorted-grid",
+ "topic": "binary-search",
+ "stage": 4,
+ "order": 23,
+ "title": "k-th Smallest in a Sorted Grid",
+ "difficulty": "Medium",
+ "whatsNew": "Search over VALUES rather than positions: for a guessed value, count how many entries do not exceed it.",
+ "function": {
+  "name": "kthSmallestGrid",
+  "returns": "int",
+  "params": [
+   {
+    "name": "grid",
+    "type": "int[][]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "You cannot index the sorted order directly here. But for a given value, can you count how many entries are at most that value?",
+  "Which earlier rung walked such a grid in one pass?",
+  "If exactly that many entries are at or below your guess, is your guess necessarily one of the grid's values?"
+ ],
+ "trigger": "“k-th smallest when you cannot sort” → binary search the value and count entries at or below it."
+}

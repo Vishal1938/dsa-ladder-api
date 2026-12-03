@@ -1,0 +1,30 @@
+{
+ "slug": "split-largest-sum",
+ "topic": "binary-search",
+ "stage": 3,
+ "order": 20,
+ "title": "Split to Shrink the Biggest Part",
+ "difficulty": "Hard",
+ "whatsNew": "“Make the largest part as small as possible” is the same search again, with a greedy check counting how many parts a guess needs.",
+ "function": {
+  "name": "splitMinLargest",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Imagine someone proposes a limit on how big any block may be. How would you check it is achievable with k blocks?",
+  "Filling each block as full as possible before starting the next one: why is that the best way to use a given limit?",
+  "Which earlier rung in this stage had the very same feasibility check?"
+ ],
+ "trigger": "“Minimise the largest part” → binary search that largest value and count the parts greedily."
+}

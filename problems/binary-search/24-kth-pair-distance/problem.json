@@ -1,0 +1,30 @@
+{
+ "slug": "kth-pair-distance",
+ "topic": "binary-search",
+ "stage": 4,
+ "order": 24,
+ "title": "k-th Smallest Gap",
+ "difficulty": "Hard",
+ "whatsNew": "Search the distance and count the pairs within it using a sliding window, so no pair is ever listed.",
+ "function": {
+  "name": "kthPairDistance",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Listing every pair is out of the question for large inputs. For a guessed distance, can you count the pairs no further apart than that?",
+  "After sorting the readings, for each right-hand reading how far left can its partner be?",
+  "The smallest distance with at least k pairs within it: why is that the answer?"
+ ],
+ "trigger": "“k-th smallest pair distance” → binary search the distance and count pairs with a sliding window."
+}

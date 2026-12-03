@@ -1,0 +1,30 @@
+{
+ "slug": "staircase-search",
+ "topic": "binary-search",
+ "stage": 2,
+ "order": 15,
+ "title": "Searching From the Corner",
+ "difficulty": "Medium",
+ "whatsNew": "When rows and columns rise separately, the top-right corner is special: one comparison there rules out a whole row or a whole column.",
+ "function": {
+  "name": "countFoundGrid",
+  "returns": "int",
+  "params": [
+   {
+    "name": "grid",
+    "type": "int[][]"
+   },
+   {
+    "name": "targets",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Reading the rows one after another no longer gives a sorted sequence, so the flat-index trick is out. Which single cell lets you decide something with certainty?",
+  "Standing at the top-right corner, what do you learn if that value is too large? And if it is too small?",
+  "How many steps can such a walk take before it leaves the grid?"
+ ],
+ "trigger": "“Rows and columns each sorted” → start at a corner where the two directions disagree and step once per comparison."
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "rotated-contains-dups",
+ "topic": "binary-search",
+ "stage": 2,
+ "order": 12,
+ "title": "Rotated, With Repeats",
+ "difficulty": "Medium",
+ "whatsNew": "Repeats can make both ends look equal to the middle, and then neither half is known to be in order, so you have to give up one position at each end.",
+ "function": {
+  "name": "rotatedContains",
+  "returns": "boolean",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "target",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The previous rung decided which half was in order by comparing the first value with the middle one. When can that comparison no longer tell you anything?",
+  "If the first, middle and last values are all equal, what little progress can you still safely make?",
+  "Can this search still promise log-time behaviour on every input?"
+ ],
+ "trigger": "“Rotated list with repeats” → the same split, but step both ends inwards when the ends tie with the middle."
+}

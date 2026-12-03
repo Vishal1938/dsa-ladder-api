@@ -1,0 +1,30 @@
+{
+ "slug": "matrix-search-many",
+ "topic": "binary-search",
+ "stage": 2,
+ "order": 14,
+ "title": "A Matrix That Is One Long List",
+ "difficulty": "Medium",
+ "whatsNew": "A row-major sorted matrix is a single sorted list in disguise: index i is simply row i / cols, column i % cols.",
+ "function": {
+  "name": "countFound",
+  "returns": "int",
+  "params": [
+   {
+    "name": "matrix",
+    "type": "int[][]"
+   },
+   {
+    "name": "targets",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Forget the two dimensions for a moment. What would you do with a plain sorted list of all the values?",
+  "Given a position i in that imaginary list, which row and column does it correspond to?",
+  "Scanning every cell for one target costs rows times cols. What does that become for 100,000 targets?"
+ ],
+ "trigger": "“Row-major sorted matrix” → binary search over one flat index and convert with divide and remainder."
+}

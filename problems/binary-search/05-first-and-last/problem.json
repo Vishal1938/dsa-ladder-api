@@ -1,0 +1,30 @@
+{
+ "slug": "first-and-last",
+ "topic": "binary-search",
+ "stage": 1,
+ "order": 5,
+ "title": "First and Last Position",
+ "difficulty": "Medium",
+ "whatsNew": "Two boundary searches answer it: the first index reaching the value, and the first index past it.",
+ "function": {
+  "name": "firstAndLast",
+  "returns": "int[][]",
+  "params": [
+   {
+    "name": "sorted",
+    "type": "int[]"
+   },
+   {
+    "name": "targets",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Finding one copy of the value is not enough. What two boundaries are you really after?",
+  "Can you reuse the same search by looking for the first index at or past the value, and then the first index strictly past it?",
+  "If the two boundaries come out equal, what does that say about the value?"
+ ],
+ "trigger": "“Span of equal values in sorted data” → lower bound and upper bound."
+}
