@@ -1,0 +1,30 @@
+{
+ "slug": "count-between",
+ "topic": "binary-search",
+ "stage": 1,
+ "order": 6,
+ "title": "How Many in Range?",
+ "difficulty": "Medium",
+ "whatsNew": "A count is the gap between two boundaries: everything below the top end minus everything below the bottom end.",
+ "function": {
+  "name": "countBetween",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "sorted",
+    "type": "int[]"
+   },
+   {
+    "name": "queries",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "If you knew how many values are below some bound, could you answer the query from two such numbers?",
+  "Which two bounds do you need, and should each one be strict or not?",
+  "Scanning the list once per band costs a pass each time. How many bands are there?"
+ ],
+ "trigger": "“How many values fall in this range?” → upper bound minus lower bound."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "mountain-peak",
+ "topic": "binary-search",
+ "stage": 2,
+ "order": 9,
+ "title": "Top of the Mountain",
+ "difficulty": "Easy",
+ "whatsNew": "There is no sorted order, only a direction: comparing a value with its right neighbour tells you which way is up.",
+ "function": {
+  "name": "peakIndex",
+  "returns": "int",
+  "params": [
+   {
+    "name": "mountain",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Pick any position and compare it with the one to its right. What have you learnt?",
+  "If the value is still rising at that position, which side of it can the summit possibly be on?",
+  "Can you ever need to look at a position you have already ruled out?"
+ ],
+ "trigger": "“Rises then falls, find the turning point” → compare the middle with its neighbour and move uphill."
+}

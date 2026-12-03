@@ -1,0 +1,26 @@
+{
+ "slug": "count-negatives-grid",
+ "topic": "binary-search",
+ "stage": 1,
+ "order": 8,
+ "title": "Count the Negatives",
+ "difficulty": "Easy",
+ "whatsNew": "Both directions fall, so the boundary between non-negative and negative is a staircase you can walk once.",
+ "function": {
+  "name": "countNegatives",
+  "returns": "int",
+  "params": [
+   {
+    "name": "grid",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Within one row, where do the negative values sit?",
+  "Moving to the next row down, can the boundary between non-negative and negative ever move to the right?",
+  "So how many steps does the boundary take in total across the whole grid?"
+ ],
+ "trigger": "“Sorted both ways, count values past a bound” → walk the boundary once like a staircase."
+}

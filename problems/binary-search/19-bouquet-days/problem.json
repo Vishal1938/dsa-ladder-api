@@ -1,0 +1,34 @@
+{
+ "slug": "bouquet-days",
+ "topic": "binary-search",
+ "stage": 3,
+ "order": 19,
+ "title": "Waiting for the Bouquets",
+ "difficulty": "Medium",
+ "whatsNew": "The check counts runs rather than sums, and the impossible case has to be spotted before the search starts.",
+ "function": {
+  "name": "minDays",
+  "returns": "int",
+  "params": [
+   {
+    "name": "bloomDay",
+    "type": "int[]"
+   },
+   {
+    "name": "m",
+    "type": "int"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Given a day, how would you count the bouquets available then?",
+  "If a day is good, what about every later day?",
+  "Before searching at all, when is the task hopeless no matter how long you wait?"
+ ],
+ "trigger": "“Earliest day something becomes possible” → binary search the day, counting adjacent runs to check."
+}

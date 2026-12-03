@@ -51,6 +51,22 @@ public final class TestGen {
         l.sort((p, q) -> Long.compare((Long) p, (Long) q));
     }
 
+    /** n random values in [lo, hi], optionally all different. Draw order matches the plain intArray loop. */
+    private static List<Object> values(int n, int lo, int hi, boolean distinct, SplittableRandom r) {
+        List<Object> l = new ArrayList<>(n);
+        if (distinct) {
+            if ((long) hi - lo + 1 < n) throw new IllegalArgumentException("\"distinct\" needs max - min + 1 >= n");
+            Set<Long> used = new HashSet<>();
+            while (l.size() < n) {
+                long v = between(r, lo, hi);
+                if (used.add(v)) l.add(v);
+            }
+        } else {
+            for (int k = 0; k < n; k++) l.add(between(r, lo, hi));
+        }
+        return l;
+    }
+
     private static String word(String alphabet, int len, SplittableRandom r) {
         StringBuilder sb = new StringBuilder(len);
         for (int k = 0; k < len; k++) sb.append(alphabet.charAt(r.nextInt(alphabet.length())));
@@ -85,18 +101,85 @@ public final class TestGen {
                 int hi = kind.equals("bits") ? 1
                         : Boolean.TRUE.equals(m.get("maxIsN")) ? n + i(m, "maxOffset", 0)
                         : i(m, "max", 0);
-                List<Object> l = new ArrayList<>(n);
-                if (Boolean.TRUE.equals(m.get("distinct"))) {
-                    if ((long) hi - lo + 1 < n) throw new IllegalArgumentException("intArray: \"distinct\" needs max - min + 1 >= n");
-                    Set<Long> used = new HashSet<>();
-                    while (l.size() < n) {
-                        long v = between(r, lo, hi);
-                        if (used.add(v)) l.add(v);
-                    }
-                } else {
-                    for (int k = 0; k < n; k++) l.add(between(r, lo, hi));
-                }
+                List<Object> l = values(n, lo, hi, Boolean.TRUE.equals(m.get("distinct")), r);
                 if (Boolean.TRUE.equals(m.get("sorted"))) sortAscending(l);
+                return l;
+            }
+            case "rotatedSorted": {
+                // sorted, then rotated at a random point: the shape the "hidden order" searches need
+                int n = size(m, r);
+                List<Object> l = values(n, i(m, "min", 0), i(m, "max", 0), Boolean.TRUE.equals(m.get("distinct")), r);
+                sortAscending(l);
+                int at = r.nextInt(n);
+                List<Object> out = new ArrayList<>(n);
+                for (int k = 0; k < n; k++) out.add(l.get((at + k) % n));
+                return out;
+            }
+            case "pairsWithSingle": {
+                // 2 * pairs + 1 sorted values: every value twice except one
+                int pairs = i(m, "pairs", 1), lo = i(m, "min", 0), hi = i(m, "max", 0);
+                List<Object> distinct = values(pairs + 1, lo, hi, true, r);
+                int single = r.nextInt(distinct.size());
+                List<Object> l = new ArrayList<>(2 * pairs + 1);
+                for (int k = 0; k < distinct.size(); k++) {
+                    l.add(distinct.get(k));
+                    if (k != single) l.add(distinct.get(k));
+                }
+                sortAscending(l);
+                return l;
+            }
+            case "mountain": {
+                // strictly up then strictly down, so the peak is unique
+                int n = size(m, r);
+                if (n < 3) throw new IllegalArgumentException("mountain: needs n >= 3");
+                List<Object> v = values(n, i(m, "min", 0), i(m, "max", 0), true, r);
+                sortAscending(v);
+                int peak = 1 + r.nextInt(n - 2);
+                List<Object> l = new ArrayList<>(n);
+                for (int k = 0; k < peak; k++) l.add(v.get(k));              // rising side
+                l.add(v.get(n - 1));                                         // the top
+                for (int k = n - 2; k >= peak; k--) l.add(v.get(k));         // falling side
+                return l;
+            }
+            case "sortedMatrix": {
+                // row-major sorted: reading the rows one after another gives one sorted sequence
+                int rows = i(m, "rows", 1), cols = i(m, "cols", 1);
+                List<Object> flat = values(rows * cols, i(m, "min", 0), i(m, "max", 0), false, r);
+                sortAscending(flat);
+                List<Object> out = new ArrayList<>(rows);
+                for (int a = 0; a < rows; a++) out.add(new ArrayList<>(flat.subList(a * cols, (a + 1) * cols)));
+                return out;
+            }
+            case "sortedGrid": {
+                // every row and every column ascending (descending with "descending": true), but NOT row-major
+                int rows = i(m, "rows", 1), cols = i(m, "cols", 1);
+                long[][] g = new long[rows][cols];
+                for (int a = 0; a < rows; a++)
+                    for (int b = 0; b < cols; b++) g[a][b] = between(r, i(m, "min", 0), i(m, "max", 0));
+                for (long[] row : g) Arrays.sort(row);
+                for (int b = 0; b < cols; b++) {                             // sorting columns keeps the rows sorted
+                    long[] col = new long[rows];
+                    for (int a = 0; a < rows; a++) col[a] = g[a][b];
+                    Arrays.sort(col);
+                    for (int a = 0; a < rows; a++) g[a][b] = col[a];
+                }
+                boolean down = Boolean.TRUE.equals(m.get("descending"));
+                List<Object> out = new ArrayList<>(rows);
+                for (int a = 0; a < rows; a++) {
+                    List<Object> row = new ArrayList<>(cols);
+                    for (int b = 0; b < cols; b++) row.add(down ? g[rows - 1 - a][cols - 1 - b] : g[a][b]);
+                    out.add(row);
+                }
+                return out;
+            }
+            case "sortedPairs": {
+                // q pairs [lo, hi] with lo <= hi, for value-range queries
+                int q = i(m, "q", 1), lo = i(m, "min", 0), hi = i(m, "max", 0);
+                List<Object> l = new ArrayList<>(q);
+                for (int k = 0; k < q; k++) {
+                    long a = between(r, lo, hi), b = between(r, lo, hi);
+                    l.add(List.of(Math.min(a, b), Math.max(a, b)));
+                }
                 return l;
             }
             case "sortedWithBuffer": {
@@ -260,6 +343,11 @@ public final class TestGen {
                 String alpha = (String) m.getOrDefault("alphabet", "abcdefghijklmnopqrstuvwxyz");
                 StringBuilder sb = new StringBuilder(n);
                 for (int k = 0; k < n; k++) sb.append(alpha.charAt(r.nextInt(alpha.length())));
+                if (Boolean.TRUE.equals(m.get("sorted"))) {                  // e.g. a sorted char[] to search
+                    char[] cs = sb.toString().toCharArray();
+                    Arrays.sort(cs);
+                    return new String(cs);
+                }
                 return sb.toString();
             }
             case "ranges": {

@@ -1,0 +1,26 @@
+{
+ "slug": "single-in-pairs",
+ "topic": "binary-search",
+ "stage": 2,
+ "order": 13,
+ "title": "The Value Without a Partner",
+ "difficulty": "Medium",
+ "whatsNew": "Pairs start on even indexes before the lonely value and on odd ones after it, so the search is for that switch.",
+ "function": {
+  "name": "singleInPairs",
+  "returns": "int",
+  "params": [
+   {
+    "name": "sorted",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Write down the indexes of the first copy of each pair. What do they look like before the lonely value, and after it?",
+  "So what can you check at one index to find out which side of it the lonely value is on?",
+  "Scanning the whole list works, but what does the sorted order let you do instead?"
+ ],
+ "trigger": "“Everything paired except one, sorted” → binary search where the pairing shifts by one index."
+}

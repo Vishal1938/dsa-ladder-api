@@ -1,0 +1,30 @@
+{
+ "slug": "insert-positions",
+ "topic": "binary-search",
+ "stage": 0,
+ "order": 2,
+ "title": "Where Would It Go?",
+ "difficulty": "Easy",
+ "whatsNew": "When the loop ends, the low index is the first position holding a value at least as large as the target, which is exactly where it belongs.",
+ "function": {
+  "name": "insertPositions",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "sorted",
+    "type": "int[]"
+   },
+   {
+    "name": "targets",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The target may not be in the list at all, so what should the loop be looking for instead of an exact match?",
+  "Try shrinking the range to the positions that could still be the answer, and see what is left when it is empty.",
+  "If the target is larger than everything, what should come out?"
+ ],
+ "trigger": "“Where does this value belong in sorted data?” → the lower-bound search."
+}

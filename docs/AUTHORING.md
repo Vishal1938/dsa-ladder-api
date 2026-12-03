@@ -18,9 +18,11 @@ Generator kinds (`TestGen`): `int`, `const`, `intArray`, `choiceArray`, `bits`, 
 `string`, `wordArray`, `nearPalindrome`, `sortedWithBuffer`, `disjointIntervals`, `ranges` (of an array/string argument),
 `rects` (of a matrix argument), `updates`, `intervals`, `trips`, and `shuffleOf` / `sentenceFor` / `subsequenceOf` /
 `insertBackspacePairs` (all of an earlier string argument). Sizes are `"n"` or `"nMin"`/`"nMax"`.
+`rotatedSorted`, `pairsWithSingle`, `mountain`, `sortedMatrix` (row-major sorted), `sortedGrid` (each row and column
+sorted; `"descending": true` to flip it) and `sortedPairs` (`[lo, hi]` value ranges) cover the binary-search shapes.
 `ranges`/`rects`/`updates` accept `"wide": true` for near-full ranges, which is what makes naive per-query loops time out.
 `intArray` accepts `"maxIsN": true` (with an optional `"maxOffset"`) for the "values are 1..n" problems, plus
-`"sorted": true` and `"distinct": true`.
+`"sorted": true` and `"distinct": true`; `string` also accepts `"sorted": true`.
 
 ## Rules of thumb for a good ladder
 

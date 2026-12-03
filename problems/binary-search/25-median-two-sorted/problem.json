@@ -1,0 +1,31 @@
+{
+ "slug": "median-two-sorted",
+ "topic": "binary-search",
+ "stage": 4,
+ "order": 25,
+ "title": "Median of Two Sorted Lists",
+ "difficulty": "Hard",
+ "whatsNew": "Search for the cut in the shorter list that puts exactly half the values on the left of both cuts together.",
+ "function": {
+  "name": "medianTwoSorted",
+  "returns": "double",
+  "params": [
+   {
+    "name": "a",
+    "type": "int[]"
+   },
+   {
+    "name": "b",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The median splits the combined values into a left half and a right half of known sizes. If you choose how many come from a, is the number from b forced?",
+  "What has to be true at the boundary for such a split to be the right one?",
+  "Searching only the shorter list keeps the range small. Why is that enough?"
+ ],
+ "trigger": "“Median or k-th of two sorted lists in log time” → binary search the cut in the shorter one.",
+ "compare": "FLOAT"
+}

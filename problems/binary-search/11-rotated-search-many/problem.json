@@ -1,0 +1,30 @@
+{
+ "slug": "rotated-search-many",
+ "topic": "binary-search",
+ "stage": 2,
+ "order": 11,
+ "title": "Searching a Rotated List",
+ "difficulty": "Medium",
+ "whatsNew": "At every step one half is in order, so check whether the target lies inside that half and go there or to the other one.",
+ "function": {
+  "name": "rotatedSearchAll",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "targets",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Split at the middle. How can you tell which of the two halves has no turn inside it?",
+  "Once you know a half is in order, how do you check whether the target could be in it?",
+  "One lookup by scanning costs a whole pass. How many passes would 100,000 lookups be?"
+ ],
+ "trigger": "“Search a sorted-then-rotated list” → find the ordered half, then decide which side to keep."
+}

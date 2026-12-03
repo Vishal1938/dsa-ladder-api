@@ -1,0 +1,26 @@
+{
+ "slug": "perfect-square",
+ "topic": "binary-search",
+ "stage": 0,
+ "order": 4,
+ "title": "Is It a Perfect Square?",
+ "difficulty": "Easy",
+ "whatsNew": "The same search over the answer space, finished with one exact test instead of a largest-that-fits answer.",
+ "function": {
+  "name": "isPerfectSquare",
+  "returns": "boolean",
+  "params": [
+   {
+    "name": "x",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which range must the root lie in, if there is one?",
+  "You can find the largest number whose square fits under x. How does that answer the question?",
+  "Squaring a number near a billion overflows a 64-bit integer. Can you compare without multiplying?"
+ ],
+ "trigger": "“Is this an exact power / square?” → search the root, then test it once."
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "battery-runtime",
+ "topic": "binary-search",
+ "stage": 3,
+ "order": 22,
+ "title": "How Long Can They All Run?",
+ "difficulty": "Hard",
+ "whatsNew": "The feasibility test is one inequality over the whole input, and the answers are large enough that the search itself has to run in long.",
+ "function": {
+  "name": "maxRunTime",
+  "returns": "long",
+  "params": [
+   {
+    "name": "n",
+    "type": "int"
+   },
+   {
+    "name": "batteries",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Suppose you aim for exactly T minutes. How much charge does one device need, and how much can a single battery usefully contribute?",
+  "A battery holding more than T minutes cannot give more than T minutes to the run. What does the total usable charge come to?",
+  "The answer can reach a hundred trillion. Does your search variable still fit in an int?"
+ ],
+ "trigger": "“Longest time everything can run together” → binary search the time, checking a capped-sum inequality."
+}

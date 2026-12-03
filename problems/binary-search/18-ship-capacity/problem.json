@@ -1,0 +1,30 @@
+{
+ "slug": "ship-capacity",
+ "topic": "binary-search",
+ "stage": 3,
+ "order": 18,
+ "title": "Smallest Lorry That Still Delivers",
+ "difficulty": "Medium",
+ "whatsNew": "The feasibility check is a greedy simulation rather than a sum, and the search range starts at the largest single item.",
+ "function": {
+  "name": "minCapacity",
+  "returns": "int",
+  "params": [
+   {
+    "name": "weights",
+    "type": "int[]"
+   },
+   {
+    "name": "days",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Given a capacity, how would you work out the number of days it needs?",
+  "A capacity below the heaviest parcel can never work. What does that tell you about where to start searching?",
+  "And what is the largest capacity you would ever need to consider?"
+ ],
+ "trigger": "“Smallest capacity that finishes in time” → binary search the capacity with a greedy day-by-day check."
+}
