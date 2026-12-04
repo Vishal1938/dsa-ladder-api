@@ -4,15 +4,61 @@ A problem lives in `problems/<topic>/<NN>-<slug>/`:
 
 | File | Contents |
 |---|---|
-| `problem.json` | slug, title, stage (0-based index into the topic's stages in `topics.json`), order, difficulty, `whatsNew` (the one idea this rung adds), `function` (method signature), `timeLimitMs`, `hints` (questions, mildest first), `trigger` ("when I see X → think Y"), optional `compare` |
+| `problem.json` | slug, title, stage (0-based index into the topic's stages in `topics.json`), order, difficulty, `whatsNew` (the one idea this rung adds), `function` (method signature) or `design` (a class), `timeLimitMs`, `hints` (questions, mildest first), `trigger` ("when I see X → think Y"), optional `compare`, `outputArg`, `cycle` |
 | `statement.md` | The statement and constraints (Markdown). Write your own; don't copy LeetCode text. |
 | `Solution.java` | Reference solution (`class Solution`). Never sent to users. |
 | `Brute.java` | Independent slow solution, used only by `crosscheck`. |
 | `tests.json` | `examples` (shown, with expected output and optional explanation), `tests` (hidden; output optional), `generated` (specs for big hidden tests), `crosscheck` (specs for small random inputs) |
 
 Supported parameter/return types: `int long double boolean char String`, their arrays, `int[][] long[][] char[][] String[][]`,
-`List<Integer> List<Long> List<String> List<List<Integer>> List<List<String>>`, `ListNode`, `TreeNode` (level-order arrays with `null`).
+`List<Integer> List<Long> List<String> List<List<Integer>> List<List<String>>`, `ListNode`, `ListNode[]`,
+`TreeNode` (level-order arrays with `null`).
 For in-place problems use `"returns": "void", "outputArg": <index>`.
+
+### Design (class) problems
+
+Replace `function` with `design` when the user implements a whole class:
+
+```json
+"design": {
+  "className": "MinStack",
+  "constructor": [],
+  "methods": [
+    {"name": "push", "returns": "void", "params": [{"name": "x", "type": "int"}]},
+    {"name": "getMin", "returns": "int", "params": []}
+  ]
+}
+```
+
+Each test takes one argument, `calls`: a list of `[name, [args…]]` pairs whose first entry is the constructor, e.g.
+`[["MinStack",[]],["push",[5]],["getMin",[]]]`. The expected output has one entry per call — `null` for the
+constructor and for `void` methods, otherwise the return value — so `Solution.java` computes it exactly as for a
+function problem. `EXACT` compares element-wise, and so does `FLOAT`.
+
+Big call lists come from the `ops` generator:
+
+```json
+{"kind": "ops", "count": 100000, "ctor": "MinStack", "ctorArgs": [],
+ "methods": [{"name": "push", "weight": 5, "args": [{"kind": "int", "min": -1000, "max": 1000}], "sizeDelta": 1},
+             {"name": "pop", "weight": 2, "needsSize": 1, "sizeDelta": -1},
+             {"name": "getMin", "weight": 3, "needsSize": 1}]}
+```
+
+It keeps a running size, emits a method only once the size reaches its `needsSize`, and applies `sizeDelta`
+afterwards, so `pop` is never generated on an empty structure. Argument specs are the ordinary scalar kinds.
+
+### Linked lists with a cycle
+
+Add a top-level `cycle` block. The test input then carries one argument **more** than the method takes:
+
+```json
+"function": {"name": "hasCycle", "returns": "boolean", "params": [{"name": "head", "type": "ListNode"}]},
+"cycle": {"listArg": 0, "posArg": 1}
+```
+
+The harness builds the list from `listArg`, links its tail to the node at index `pos` (`-1` leaves it straight)
+and calls the method without `pos`. Such a list is never serialised back, so these problems must return a
+primitive. The API advertises `pos` as an extra input with a note explaining what the judge does with it.
 
 Generator kinds (`TestGen`): `int`, `const`, `intArray`, `choiceArray`, `bits`, `intMatrix`, `gridWithEqualLines`,
 `string`, `wordArray`, `nearPalindrome`, `sortedWithBuffer`, `disjointIntervals`, `ranges` (of an array/string argument),

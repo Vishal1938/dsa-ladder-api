@@ -120,8 +120,8 @@ public final class Judge {
             } else harnessError = true;
         }
         if (user.length() == 0 && harnessError) {
-            return "Your class must be named Solution and contain the method\n    public " + spec.signature()
-                    + "\nwith exactly this name, parameter types and return type.";
+            return "Your code must declare " + spec.requirement()
+                    + "\nwith exactly these names, parameter types and return types.";
         }
         return user.toString().strip();
     }
@@ -175,12 +175,12 @@ public final class Judge {
             userError |= error;
             out.add(span(d, code, lineStarts, error ? "error" : "warning"));
         }
-        // The harness only fails to compile when it cannot call the method the problem asked for.
+        // The harness only fails to compile when it cannot call the method (or class) the problem asked for.
         if (!userError && harnessError) {
-            int at = code.indexOf("class Solution");
+            int at = code.indexOf("class " + spec.className());
             out.add(wholeLine(at < 0 ? 1 : lineCol(lineStarts, at, code.length())[0], code, lineStarts, "error",
-                    "Keep the class named Solution with the method  public " + spec.signature()
-                            + "  (same name, parameter types and return type)."));
+                    "Keep " + spec.requirement().replace('\n', ' ').replaceAll(" +", " ")
+                            + "  (same names, parameter types and return types)."));
         }
         return out;
     }

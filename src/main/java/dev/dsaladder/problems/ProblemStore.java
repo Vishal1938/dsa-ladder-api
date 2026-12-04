@@ -104,7 +104,10 @@ public final class ProblemStore {
     private Problem loadProblem(Path dir, Judge judge) throws IOException {
         Map<String, Object> meta = Json.obj(Json.parse(Files.readString(dir.resolve("problem.json"))));
         String slug = (String) meta.get("slug");
-        FunctionSpec fn = FunctionSpec.fromJson(Json.obj(meta.get("function")));
+        FunctionSpec fn = meta.get("design") != null
+                ? FunctionSpec.designFromJson(Json.obj(meta.get("design")))
+                : FunctionSpec.fromJson(Json.obj(meta.get("function")),
+                        meta.get("cycle") == null ? null : Json.obj(meta.get("cycle")));
         Compare cmp = Compare.of((String) meta.get("compare"));
         long tl = ((Number) meta.getOrDefault("timeLimitMs", 2000L)).longValue();
         String ref = Files.readString(dir.resolve("Solution.java"));
@@ -164,7 +167,8 @@ public final class ProblemStore {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < args.size(); i++) {
             if (i > 0) sb.append(", ");
-            String name = i < fn.params().size() ? fn.params().get(i).name() : "arg" + i;
+            List<FunctionSpec.Param> ps = fn.inputParams();
+            String name = i < ps.size() ? ps.get(i).name() : "arg" + i;
             sb.append(name).append(" = ").append(Json.stringify(args.get(i)));
         }
         return sb.toString();

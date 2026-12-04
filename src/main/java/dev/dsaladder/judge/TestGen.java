@@ -172,6 +172,36 @@ public final class TestGen {
                 }
                 return out;
             }
+            case "ops": {
+                // A call list for a design problem. `needsSize` keeps a method out until the structure is big
+                // enough for it to be legal, and `sizeDelta` tracks how each call changes that size.
+                int count = i(m, "count", 1);
+                String ctor = (String) m.get("ctor");
+                List<Object> ctorArgs = new ArrayList<>();
+                for (Object spec : Json.arr(m.getOrDefault("ctorArgs", List.of()))) ctorArgs.add(gen(Json.obj(spec), ctorArgs, r));
+                List<Object> calls = new ArrayList<>();
+                calls.add(List.of(ctor, ctorArgs));
+                List<Map<String, Object>> methods = new ArrayList<>();
+                for (Object o : Json.arr(m.get("methods"))) methods.add(Json.obj(o));
+                int size = 0;
+                for (int k = 0; k < count; k++) {
+                    int available = 0;
+                    for (Map<String, Object> mm : methods) if (size >= i(mm, "needsSize", 0)) available += i(mm, "weight", 1);
+                    if (available == 0) break;
+                    int pick = r.nextInt(available);
+                    Map<String, Object> chosen = methods.get(0);
+                    for (Map<String, Object> mm : methods) {
+                        if (size < i(mm, "needsSize", 0)) continue;
+                        pick -= i(mm, "weight", 1);
+                        if (pick < 0) { chosen = mm; break; }
+                    }
+                    List<Object> args = new ArrayList<>();
+                    for (Object spec : Json.arr(chosen.getOrDefault("args", List.of()))) args.add(gen(Json.obj(spec), args, r));
+                    calls.add(List.of((String) chosen.get("name"), args));
+                    size = Math.max(0, size + i(chosen, "sizeDelta", 0));
+                }
+                return calls;
+            }
             case "sortedPairs": {
                 // q pairs [lo, hi] with lo <= hi, for value-range queries
                 int q = i(m, "q", 1), lo = i(m, "min", 0), hi = i(m, "max", 0);

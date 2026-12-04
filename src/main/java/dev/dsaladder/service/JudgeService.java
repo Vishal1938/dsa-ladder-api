@@ -82,14 +82,15 @@ public class JudgeService {
         if (inputs.size() > MAX_CUSTOM_CASES) throw new ApiException(HttpStatus.BAD_REQUEST, "At most " + MAX_CUSTOM_CASES + " custom test cases.");
         int chars = inputs.stream().flatMap(List::stream).mapToInt(s -> s == null ? 0 : s.length()).sum();
         if (chars > MAX_CUSTOM_CHARS) throw new ApiException(HttpStatus.BAD_REQUEST, "Custom input is too large.");
-        int nParams = p.function().params().size();
+        List<FunctionSpec.Param> params = p.function().inputParams();
+        int nParams = params.size();
         List<List<Object>> args = new ArrayList<>();
         for (int c = 0; c < inputs.size(); c++) {
             List<String> raw = inputs.get(c);
             if (raw == null || raw.size() != nParams) throw new ApiException(HttpStatus.BAD_REQUEST, "Case " + (c + 1) + " needs " + nParams + " values, one per parameter.");
             List<Object> a = new ArrayList<>();
             for (int i = 0; i < nParams; i++) {
-                FunctionSpec.Param prm = p.function().params().get(i);
+                FunctionSpec.Param prm = params.get(i);
                 Object v;
                 try {
                     v = Json.parse(raw.get(i).trim());

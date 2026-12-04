@@ -137,6 +137,15 @@ final class J {
     static List<List<Integer>> toListListInt(Object o) { List<List<Integer>> r = new ArrayList<>(); for (Object x : L(o)) r.add(toListInt(x)); return r; }
     static List<List<String>> toListListString(Object o) { List<List<String>> r = new ArrayList<>(); for (Object x : L(o)) r.add(toListString(x)); return r; }
     static ListNode toListNode(Object o) { ListNode d = new ListNode(0), c = d; for (Object x : L(o)) { c.next = new ListNode(toInt(x)); c = c.next; } return d.next; }
+    static ListNode[] toListNodeArr(Object o) { List<Object> l = L(o); ListNode[] r = new ListNode[l.size()]; for (int i = 0; i < r.length; i++) r[i] = toListNode(l.get(i)); return r; }
+    /** Closes the list into a cycle whose tail points at index pos; pos < 0 leaves it straight. */
+    static void linkCycle(ListNode head, int pos) {
+        if (head == null || pos < 0) return;
+        ListNode tail = head, at = head;
+        while (tail.next != null) tail = tail.next;
+        for (int k = 0; k < pos && at.next != null; k++) at = at.next;
+        tail.next = at;
+    }
     static TreeNode toTreeNode(Object o) {
         List<Object> l = L(o); if (l.isEmpty() || l.get(0) == null) return null;
         TreeNode root = new TreeNode(toInt(l.get(0))); ArrayDeque<TreeNode> q = new ArrayDeque<>(); q.add(root); int i = 1;

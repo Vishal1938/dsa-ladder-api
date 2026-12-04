@@ -27,7 +27,13 @@ public final class Types {
             return v instanceof List<?> l && l.stream().allMatch(x -> matches(javaInner, x));
         }
         if (type.equals("ListNode")) return v instanceof List<?> l && l.stream().allMatch(x -> matches("int", x));
+        if (type.equals("ListNode[]")) return v instanceof List<?> l && l.stream().allMatch(x -> matches("ListNode", x));
         if (type.equals("TreeNode")) return v instanceof List<?> l && l.stream().allMatch(x -> x == null || matches("int", x));
+        // A design problem's single argument: [["ClassName",[ctorArgs]], ["method",[args]], …]
+        if (type.equals(FunctionSpec.CALLS)) {
+            return v instanceof List<?> l && !l.isEmpty() && l.stream().allMatch(x -> x instanceof List<?> one
+                    && one.size() == 2 && one.get(0) instanceof String && one.get(1) instanceof List<?>);
+        }
         return false;
     }
 }
