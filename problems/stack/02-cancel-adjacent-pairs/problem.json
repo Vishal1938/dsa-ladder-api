@@ -1,0 +1,26 @@
+{
+ "slug": "cancel-adjacent-pairs",
+ "topic": "stack",
+ "stage": 0,
+ "order": 2,
+ "title": "Cancel Neighbouring Pairs",
+ "difficulty": "Easy",
+ "whatsNew": "The stack is the answer itself: push each character, except that an equal top cancels with it instead.",
+ "function": {
+  "name": "cancelPairs",
+  "returns": "String",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "After you have decided to keep some characters, which one could the next character cancel with?",
+  "When a cancellation happens, what becomes the new last kept character?",
+  "Do you ever need to look further back than the most recent kept character?"
+ ],
+ "trigger": "“Repeatedly delete neighbouring duplicates” → keep the survivors on a stack."
+}

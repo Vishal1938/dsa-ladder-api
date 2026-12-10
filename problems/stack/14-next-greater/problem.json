@@ -1,0 +1,26 @@
+{
+ "slug": "next-greater",
+ "topic": "stack",
+ "stage": 2,
+ "order": 14,
+ "title": "Next Greater Value",
+ "difficulty": "Medium",
+ "whatsNew": "A stack kept in decreasing order holds the values still waiting for an answer, and one bigger value answers all of them at once.",
+ "function": {
+  "name": "nextGreater",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Walk left to right. When a new value arrives, which of the earlier positions does it answer?",
+  "After it has answered them, are those positions ever needed again?",
+  "What order are the still-unanswered values in, and why does that make them cheap to check?"
+ ],
+ "trigger": "“First larger value to the right” → a stack of positions still waiting, kept in decreasing order."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "pattern-132",
+ "topic": "stack",
+ "stage": 3,
+ "order": 24,
+ "title": "The Middle-Value Pattern",
+ "difficulty": "Medium",
+ "whatsNew": "Sweep from the right so the best possible middle value is whatever the stack last discarded.",
+ "function": {
+  "name": "has132",
+  "returns": "boolean",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Try fixing the middle position. What would you then want to know about the values on each side of it?",
+  "Sweeping from the right instead, which value would make the best third position for a future second one?",
+  "When a value is discarded from the stack because something bigger arrived, what does it become a candidate for?"
+ ],
+ "trigger": "“Find a three-value order pattern” → sweep from the far end with a stack, remembering the best discarded value."
+}

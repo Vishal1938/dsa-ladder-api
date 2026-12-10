@@ -1,0 +1,26 @@
+{
+ "slug": "case-pair-cancel",
+ "topic": "stack",
+ "stage": 0,
+ "order": 4,
+ "title": "Cancel Letter and Capital",
+ "difficulty": "Easy",
+ "whatsNew": "The cancelling rule changes: the top goes when it is the same letter in the other case.",
+ "function": {
+  "name": "cancelCasePairs",
+  "returns": "String",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which single character could the next one possibly cancel with?",
+  "How do you test that two letters are the same letter in different cases?",
+  "Two copies in the same case must survive. Does that change the structure you need?"
+ ],
+ "trigger": "“Delete neighbours that cancel under some rule” → a stack, with the rule applied against its top."
+}

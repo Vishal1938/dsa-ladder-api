@@ -1,0 +1,26 @@
+{
+ "slug": "calculator-parens",
+ "topic": "stack",
+ "stage": 4,
+ "order": 26,
+ "title": "Calculator With Brackets",
+ "difficulty": "Hard",
+ "whatsNew": "A bracket starts a fresh sum, so push the total and the sign in front of it and fold them back when it closes.",
+ "function": {
+  "name": "calculateWithParens",
+  "returns": "long",
+  "params": [
+   {
+    "name": "expr",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Inside a pair of brackets the work looks exactly like a smaller version of the whole problem. What do you need to set aside before starting it?",
+  "The sign in front of a bracket applies to everything inside it. Where should that sign be kept?",
+  "What do you do with the running total the moment a bracket closes?"
+ ],
+ "trigger": "“Brackets and signs” → push the running total and the sign on open, fold them back on close."
+}

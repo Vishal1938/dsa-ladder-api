@@ -1,0 +1,26 @@
+{
+ "slug": "sum-of-minimums",
+ "topic": "stack",
+ "stage": 3,
+ "order": 22,
+ "title": "Add Up Every Minimum",
+ "difficulty": "Hard",
+ "whatsNew": "Count each element's contribution: it is the minimum of exactly (steps it owns on the left) times (steps on the right) stretches.",
+ "function": {
+  "name": "sumSubarrayMins",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Instead of asking each run for its minimum, ask each value how many runs it is the minimum of.",
+  "How far can a run stretch on either side of a value before something smaller appears?",
+  "Two equal values would both claim the same run. How do you break that tie exactly once?"
+ ],
+ "trigger": "“Add up an extreme over all subarrays” → count how many subarrays each element is the extreme of."
+}

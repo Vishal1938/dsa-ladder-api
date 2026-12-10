@@ -1,0 +1,26 @@
+{
+ "slug": "decode-repeats",
+ "topic": "stack",
+ "stage": 1,
+ "order": 11,
+ "title": "Decode the Repeats",
+ "difficulty": "Medium",
+ "whatsNew": "Each bracket level has its own half-built string, so push the one you were building before starting a new level.",
+ "function": {
+  "name": "decode",
+  "returns": "String",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "When you reach an opening bracket, what are you about to start building, and what must not be lost?",
+  "At the closing bracket you have the inner text and its count. What do you do with the text you set aside?",
+  "How do you read a count that has more than one digit?"
+ ],
+ "trigger": "“Nested repeat groups” → push the work in progress when a level opens, fold it back when the level closes."
+}

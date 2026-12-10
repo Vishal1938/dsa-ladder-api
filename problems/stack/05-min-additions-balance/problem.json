@@ -1,0 +1,26 @@
+{
+ "slug": "min-additions-balance",
+ "topic": "stack",
+ "stage": 0,
+ "order": 5,
+ "title": "Brackets to Add",
+ "difficulty": "Medium",
+ "whatsNew": "You never need the stack's contents here, only how tall it is, so two counters are enough.",
+ "function": {
+  "name": "minAdditions",
+  "returns": "int",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Walk left to right. What does it mean when you meet a closing bracket with no opener waiting for it?",
+  "Such a closing bracket can never be matched later. What does it cost?",
+  "When you reach the end, what is still waiting, and what does each of those cost?"
+ ],
+ "trigger": "“Fewest insertions to balance” → count the closers that arrive too early and the openers left at the end."
+}

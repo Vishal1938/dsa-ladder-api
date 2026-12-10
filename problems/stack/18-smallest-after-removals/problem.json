@@ -1,0 +1,30 @@
+{
+ "slug": "smallest-after-removals",
+ "topic": "stack",
+ "stage": 2,
+ "order": 18,
+ "title": "Smallest Number After Removals",
+ "difficulty": "Medium",
+ "whatsNew": "Keep the kept digits increasing: whenever a digit is smaller than the one before it, that earlier digit is worth deleting.",
+ "function": {
+  "name": "removeKDigits",
+  "returns": "String",
+  "params": [
+   {
+    "name": "num",
+    "type": "String"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Compare two neighbouring digits where the left one is bigger. Which of the two is better to rub out, and why?",
+  "After rubbing one out, could that create a new pair worth looking at, further left?",
+  "If you still have rubbings left once the digits are in increasing order, where should they go?"
+ ],
+ "trigger": "“Smallest result after deleting k items, order kept” → a stack kept increasing, popped while deletions remain."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "maximal-rectangle",
+ "topic": "stack",
+ "stage": 3,
+ "order": 21,
+ "title": "Largest Block of Ones",
+ "difficulty": "Hard",
+ "whatsNew": "Every row is the floor of a skyline made of the ones standing on it, so the previous rung solves each row.",
+ "function": {
+  "name": "maximalRectangle",
+  "returns": "int",
+  "params": [
+   {
+    "name": "grid",
+    "type": "char[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Fix the bottom edge of the rectangle at some row. What does the shape above that row look like?",
+  "For one column, how tall is the run of ones ending at this row, and how do you update it for the next row?",
+  "Once each row gives you a set of heights, which problem have you already solved?"
+ ],
+ "trigger": "“Largest rectangle of equal cells in a grid” → build per-row heights and run the skyline rung on each."
+}

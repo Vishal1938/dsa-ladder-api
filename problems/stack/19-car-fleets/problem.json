@@ -1,0 +1,34 @@
+{
+ "slug": "car-fleets",
+ "topic": "stack",
+ "stage": 2,
+ "order": 19,
+ "title": "How Many Fleets Arrive",
+ "difficulty": "Medium",
+ "whatsNew": "Work backwards from the finish: a car that would arrive no later than the one ahead never passes it, so it joins that fleet.",
+ "function": {
+  "name": "carFleets",
+  "returns": "int",
+  "params": [
+   {
+    "name": "target",
+    "type": "int"
+   },
+   {
+    "name": "position",
+    "type": "int[]"
+   },
+   {
+    "name": "speed",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which car's journey is settled no matter what happens behind it?",
+  "For two cars, how do you decide whether the one behind catches the one in front before the finish?",
+  "Comparing times means comparing two fractions. How do you do that exactly, without floating point?"
+ ],
+ "trigger": "“Who catches whom before a finish line” → sort from the finish backwards and compare arrival times."
+}
