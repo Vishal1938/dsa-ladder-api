@@ -1,0 +1,26 @@
+{
+ "slug": "days-until-warmer",
+ "topic": "stack",
+ "stage": 2,
+ "order": 15,
+ "title": "Days Until It Warms Up",
+ "difficulty": "Medium",
+ "whatsNew": "Stack the positions rather than the values, so the answer can be a distance instead of a value.",
+ "function": {
+  "name": "daysUntilWarmer",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "temps",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The previous rung reported a value. What do you need to keep on the stack instead, to report a distance?",
+  "When a warmer day arrives, how do you work out the wait for each day it settles?",
+  "What should be reported for the days still waiting when the forecast runs out?"
+ ],
+ "trigger": "“How far to the next larger value” → the same monotonic stack, holding indexes."
+}

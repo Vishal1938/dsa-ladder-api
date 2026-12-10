@@ -83,6 +83,114 @@ public final class TestGen {
         }
     }
 
+    /** Values stay this far inside long so every intermediate result of a generated expression is exact. */
+    private static final long SAFE = 1_000_000_000L;
+
+    /**
+     * Appends one postfix expression and returns its value. Operators are only chosen when they are safe,
+     * so the token stream never divides by zero and never leaves long.
+     */
+    private static long postfix(List<Object> tokens, int depth, String ops, int lo, int hi, SplittableRandom r) {
+        if (depth <= 0 || r.nextInt(100) < 30) {
+            long v = between(r, lo, hi);
+            tokens.add(String.valueOf(v));
+            return v;
+        }
+        long a = postfix(tokens, depth - 1, ops, lo, hi, r);
+        long b = postfix(tokens, depth - 1, ops, lo, hi, r);
+        List<Character> safe = new ArrayList<>();
+        for (char c : ops.toCharArray()) {
+            if (c == '/' && b == 0) continue;
+            if (c == '*' && b != 0 && Math.abs(a) > SAFE / Math.abs(b)) continue;
+            if ((c == '+' || c == '-') && Math.abs(a) + Math.abs(b) > SAFE) continue;
+            safe.add(c);
+        }
+        char op = safe.isEmpty() ? '-' : safe.get(r.nextInt(safe.size()));
+        tokens.add(String.valueOf(op));
+        return switch (op) {
+            case '+' -> a + b;
+            case '-' -> a - b;
+            case '*' -> a * b;
+            default -> a / b;
+        };
+    }
+
+    /** Appends an encoded string like 3[a2[bc]] and returns how many characters it decodes to. */
+    private static long nested(StringBuilder sb, int depth, int maxRepeat, String alpha, long cap, SplittableRandom r) {
+        long produced = 0;
+        int pieces = 1 + r.nextInt(3);
+        for (int p = 0; p < pieces && produced < cap; p++) {
+            if (depth <= 0 || r.nextInt(100) < 45) {
+                int letters = 1 + r.nextInt(3);
+                for (int k = 0; k < letters && produced < cap; k++) {
+                    sb.append(alpha.charAt(r.nextInt(alpha.length())));
+                    produced++;
+                }
+            } else {
+                StringBuilder inner = new StringBuilder();
+                long innerLen = nested(inner, depth - 1, maxRepeat, alpha, Math.max(1, (cap - produced) / 2), r);
+                if (innerLen == 0) continue;
+                long room = Math.max(1, (cap - produced) / innerLen);
+                int times = 1 + r.nextInt((int) Math.min(maxRepeat, Math.min(room, Integer.MAX_VALUE)));
+                sb.append(times).append('[').append(inner).append(']');
+                produced += times * innerLen;
+            }
+        }
+        return produced;
+    }
+
+    /**
+     * Appends one infix expression and returns its value, evaluated with the usual precedence as it is built so
+     * that an operator is only used when it is safe. A unary minus is only placed where it starts a bracket.
+     */
+    private static long buildExpr(StringBuilder sb, int terms, String ops, boolean parens, boolean spaces,
+                                  int lo, int hi, int depth, boolean first, SplittableRandom r) {
+        long sum = 0, term = atom(sb, parens, spaces, lo, hi, depth, first, ops, r);
+        for (int k = 1; k < terms; k++) {
+            StringBuilder next = new StringBuilder();
+            long v = atom(next, parens, spaces, lo, hi, depth, false, ops, r);
+            List<Character> safe = new ArrayList<>();
+            for (char c : ops.toCharArray()) {
+                if (c == '/' && v == 0) continue;
+                if (c == '*' && v != 0 && Math.abs(term) > SAFE / Math.abs(v)) continue;
+                if ((c == '+' || c == '-') && Math.abs(sum) + Math.abs(term) + Math.abs(v) > SAFE) continue;
+                safe.add(c);
+            }
+            char op = safe.isEmpty() ? '-' : safe.get(r.nextInt(safe.size()));
+            if (spaces && r.nextBoolean()) sb.append(' ');
+            sb.append(op);
+            if (spaces && r.nextBoolean()) sb.append(' ');
+            sb.append(next);
+            switch (op) {
+                case '+' -> { sum += term; term = v; }
+                case '-' -> { sum += term; term = -v; }
+                case '*' -> term = term * v;
+                default -> term = term / v;
+            }
+        }
+        return sum + term;
+    }
+
+    /** A number, or a bracketed sub-expression, optionally negated when it may start one. */
+    private static long atom(StringBuilder sb, boolean parens, boolean spaces, int lo, int hi, int depth,
+                             boolean first, String ops, SplittableRandom r) {
+        boolean negate = parens && first && r.nextInt(100) < 25;
+        if (negate) {
+            sb.append('-');
+            if (spaces && r.nextBoolean()) sb.append(' ');
+        }
+        long value;
+        if (parens && depth > 0 && r.nextInt(100) < 35) {
+            sb.append('(');
+            value = buildExpr(sb, 1 + r.nextInt(3), ops, true, spaces, lo, hi, depth - 1, true, r);
+            sb.append(')');
+        } else {
+            value = between(r, lo, hi);
+            sb.append(value);
+        }
+        return negate ? -value : value;
+    }
+
     private static int lengthOf(Object arg) {
         if (arg instanceof String s) return s.length();
         if (arg instanceof List<?> l) return l.size();
@@ -171,6 +279,89 @@ public final class TestGen {
                     out.add(row);
                 }
                 return out;
+            }
+            case "bracketString": {
+                // balanced with probability balancedProb, otherwise one character is corrupted
+                int n = size(m, r) / 2 * 2;                  // a balanced string needs an even length
+                String pairs = (String) m.getOrDefault("pairs", "()[]{}");
+                int kinds = pairs.length() / 2;
+                int[] stack = new int[n / 2 + 1];
+                int depth = 0, opensLeft = n / 2;
+                StringBuilder sb = new StringBuilder(n);
+                for (int k = 0; k < n; k++) {
+                    boolean open = depth == 0 || (opensLeft > 0 && r.nextBoolean());
+                    if (open) {
+                        int which = r.nextInt(kinds);
+                        sb.append(pairs.charAt(2 * which));
+                        stack[depth++] = which;
+                        opensLeft--;
+                    } else sb.append(pairs.charAt(2 * stack[--depth] + 1));
+                }
+                if (n > 0 && r.nextDouble() >= probability(m, "balancedProb"))
+                    sb.setCharAt(r.nextInt(n), pairs.charAt(r.nextInt(pairs.length())));
+                return sb.toString();
+            }
+            case "postfixTokens": {
+                List<Object> tokens = new ArrayList<>();
+                postfix(tokens, i(m, "maxDepth", 3), (String) m.getOrDefault("ops", "+-*/"),
+                        i(m, "min", -9), i(m, "max", 9), r);
+                return tokens;
+            }
+            case "unixPath": {
+                int parts = i(m, "parts", 1);
+                List<Object> names = Json.arr(m.getOrDefault("names", List.of("a", "bin", "usr")));
+                StringBuilder sb = new StringBuilder("/");
+                for (int k = 0; k < parts; k++) {
+                    int pick = r.nextInt(10);
+                    if (pick < 6) sb.append((String) names.get(r.nextInt(names.size())));
+                    else if (pick < 8) sb.append("..");
+                    else sb.append('.');
+                    sb.append(r.nextInt(4) == 0 ? "//" : "/");
+                }
+                return sb.toString();
+            }
+            case "nestedRepeat": {
+                StringBuilder sb = new StringBuilder();
+                nested(sb, i(m, "depth", 2), i(m, "maxRepeat", 9),
+                        (String) m.getOrDefault("alphabet", "abc"), i(m, "cap", 100000), r);
+                return sb.toString();
+            }
+            case "expression": {
+                StringBuilder sb = new StringBuilder();
+                buildExpr(sb, i(m, "terms", 3), (String) m.getOrDefault("ops", "+-*/"),
+                        Boolean.TRUE.equals(m.get("parens")), Boolean.TRUE.equals(m.get("spaces")),
+                        i(m, "min", 1), i(m, "max", 99), 3, true, r);
+                return sb.toString();
+            }
+            case "ops": {
+                // A call list for a design problem. `needsSize` keeps a method out until the structure is big
+                // enough for it to be legal, and `sizeDelta` tracks how each call changes that size.
+                int count = i(m, "count", 1);
+                String ctor = (String) m.get("ctor");
+                List<Object> ctorArgs = new ArrayList<>();
+                for (Object spec : Json.arr(m.getOrDefault("ctorArgs", List.of()))) ctorArgs.add(gen(Json.obj(spec), ctorArgs, r));
+                List<Object> calls = new ArrayList<>();
+                calls.add(List.of(ctor, ctorArgs));
+                List<Map<String, Object>> methods = new ArrayList<>();
+                for (Object o : Json.arr(m.get("methods"))) methods.add(Json.obj(o));
+                int size = 0;
+                for (int k = 0; k < count; k++) {
+                    int available = 0;
+                    for (Map<String, Object> mm : methods) if (size >= i(mm, "needsSize", 0)) available += i(mm, "weight", 1);
+                    if (available == 0) break;
+                    int pick = r.nextInt(available);
+                    Map<String, Object> chosen = methods.get(0);
+                    for (Map<String, Object> mm : methods) {
+                        if (size < i(mm, "needsSize", 0)) continue;
+                        pick -= i(mm, "weight", 1);
+                        if (pick < 0) { chosen = mm; break; }
+                    }
+                    List<Object> args = new ArrayList<>();
+                    for (Object spec : Json.arr(chosen.getOrDefault("args", List.of()))) args.add(gen(Json.obj(spec), args, r));
+                    calls.add(List.of((String) chosen.get("name"), args));
+                    size = Math.max(0, size + i(chosen, "sizeDelta", 0));
+                }
+                return calls;
             }
             case "sortedPairs": {
                 // q pairs [lo, hi] with lo <= hi, for value-range queries

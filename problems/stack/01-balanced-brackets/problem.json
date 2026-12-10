@@ -1,0 +1,26 @@
+{
+ "slug": "balanced-brackets",
+ "topic": "stack",
+ "stage": 0,
+ "order": 1,
+ "title": "Balanced Brackets",
+ "difficulty": "Easy",
+ "whatsNew": "Push every opener; a closer must match the one on top, and nothing may be left over at the end.",
+ "function": {
+  "name": "isBalanced",
+  "returns": "boolean",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "When you meet a closing bracket, which of the openers before it is the only one it could possibly match?",
+  "That means you only ever need the most recent unclosed opener. What structure gives you that?",
+  "What has to be true once you reach the end of the line?"
+ ],
+ "trigger": "“Do these brackets close in the right order?” → push openers and pop on each closer."
+}

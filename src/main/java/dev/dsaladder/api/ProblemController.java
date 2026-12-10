@@ -67,10 +67,19 @@ public class ProblemController {
                 p.difficulty(), p.whatsNew(), p.statement(),
                 p.examples().stream().map(e -> new ExampleDto(e.input(), e.output(), e.explanation())).toList(),
                 p.hints(), p.trigger(), p.function().starterCode(), p.function().signature(),
-                p.function().params().stream().map(x -> new ParamDto(x.name(), x.type())).toList(),
+                p.function().inputParams().stream()
+                        .map(x -> new ParamDto(x.name(), x.type(), paramNote(p, x)))
+                        .toList(),
                 samples, p.timeLimitMs(),
                 i > 0 ? book.get(i - 1).slug() : null, i >= 0 && i < book.size() - 1 ? book.get(i + 1).slug() : null,
                 progress.current().solved().contains(p.slug()));
+    }
+
+    /** A cycle problem's extra input is not a method parameter, so say what the judge does with it. */
+    private static String paramNote(Problem p, dev.dsaladder.judge.FunctionSpec.Param param) {
+        var cycle = p.function().cycle();
+        if (cycle == null || !param.name().equals("pos")) return null;
+        return "used to build the test: tail links to index pos";
     }
 
     @PostMapping("/{slug}/run")

@@ -1,0 +1,26 @@
+{
+ "slug": "min-removals-balance",
+ "topic": "stack",
+ "stage": 0,
+ "order": 6,
+ "title": "Brackets to Remove",
+ "difficulty": "Medium",
+ "whatsNew": "Keep the INDEXES of the brackets still unmatched, because at the end those are exactly the ones to delete.",
+ "function": {
+  "name": "minRemovals",
+  "returns": "String",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which closing brackets can you tell are doomed the moment you read them?",
+  "At the end, which openers are left over, and how would you know where they were?",
+  "What do you have to remember about an opener while you are still hoping it gets closed?"
+ ],
+ "trigger": "“Delete the fewest brackets to balance” → stack the unmatched openers' indexes and drop stray closers on sight."
+}

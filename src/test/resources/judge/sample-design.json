@@ -1,0 +1,10 @@
+{
+ "className": "MinStack",
+ "constructor": [],
+ "methods": [
+  {"name": "push", "returns": "void", "params": [{"name": "x", "type": "int"}]},
+  {"name": "pop", "returns": "void", "params": []},
+  {"name": "top", "returns": "int", "params": []},
+  {"name": "getMin", "returns": "int", "params": []}
+ ]
+}

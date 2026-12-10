@@ -1,0 +1,26 @@
+{
+ "slug": "calculator-flat",
+ "topic": "stack",
+ "stage": 4,
+ "order": 25,
+ "title": "Calculator Without Brackets",
+ "difficulty": "Medium",
+ "whatsNew": "Times and divide bind tighter, so apply them to the term you are building and only push finished terms.",
+ "function": {
+  "name": "calculate",
+  "returns": "long",
+  "params": [
+   {
+    "name": "expr",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Reading left to right, when can you be sure a part of the sum is finished and will not change?",
+  "A times or divide applies to something you have just read, not to everything so far. To what, exactly?",
+  "What is left to do once you reach the end of the expression?"
+ ],
+ "trigger": "“Precedence without brackets” → carry the current term, fold it into the total when a + or − arrives."
+}

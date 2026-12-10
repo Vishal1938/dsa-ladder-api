@@ -1,0 +1,26 @@
+{
+ "slug": "sum-of-ranges",
+ "topic": "stack",
+ "stage": 3,
+ "order": 23,
+ "title": "Add Up Every Spread",
+ "difficulty": "Medium",
+ "whatsNew": "One answer made of two: the same contribution count run once for maxima and once for minima, then subtracted.",
+ "function": {
+  "name": "sumSubarrayRanges",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The spread of a run is one extreme minus the other. Can you deal with the two extremes separately?",
+  "Which quantity does the previous rung already give you?",
+  "What has to change in that method to total the maxima instead of the minima?"
+ ],
+ "trigger": "“Add up a difference of extremes over all subarrays” → total the maxima and the minima separately."
+}

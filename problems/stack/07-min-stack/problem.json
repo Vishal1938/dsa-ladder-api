@@ -1,0 +1,47 @@
+{
+ "slug": "min-stack",
+ "topic": "stack",
+ "stage": 1,
+ "order": 7,
+ "title": "Stack That Knows Its Minimum",
+ "difficulty": "Medium",
+ "whatsNew": "Store the minimum so far alongside each level, so the smallest value is always one lookup away.",
+ "design": {
+  "className": "MinStack",
+  "constructor": [],
+  "methods": [
+   {
+    "name": "push",
+    "returns": "void",
+    "params": [
+     {
+      "name": "x",
+      "type": "int"
+     }
+    ]
+   },
+   {
+    "name": "pop",
+    "returns": "void",
+    "params": []
+   },
+   {
+    "name": "top",
+    "returns": "int",
+    "params": []
+   },
+   {
+    "name": "getMin",
+    "returns": "int",
+    "params": []
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Scanning the stack on every getMin is easy but slow. What could you work out once, when a value is pushed?",
+  "When you push a value, what is the minimum of the stack you have just created?",
+  "After a pop, how do you recover the minimum of what is left without looking through it?"
+ ],
+ "trigger": "“A stack that also reports an aggregate in constant time” → keep that aggregate per level."
+}

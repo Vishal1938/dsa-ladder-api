@@ -1,0 +1,26 @@
+{
+ "slug": "simplify-path",
+ "topic": "stack",
+ "stage": 1,
+ "order": 9,
+ "title": "Tidy Up a Path",
+ "difficulty": "Medium",
+ "whatsNew": "Split on the separator and let the pieces drive the stack: a name pushes, a double dot pops.",
+ "function": {
+  "name": "simplifyPath",
+  "returns": "String",
+  "params": [
+   {
+    "name": "path",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The slashes split the path into pieces. Which kinds of piece are there, and what should each do?",
+  "What does a double dot do when there is nothing above you?",
+  "Once you know the surviving folder names in order, how do you build the answer?"
+ ],
+ "trigger": "“Resolve .. and . in a path” → split on the separator and push or pop per piece."
+}

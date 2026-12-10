@@ -122,7 +122,7 @@ public final class JudgeCli {
                     pm.put("examples", ex); pm.put("hints", p.hints()); pm.put("trigger", p.trigger());
                     pm.put("starterCode", p.function().starterCode()); pm.put("signature", p.function().signature());
                     List<Object> params = new ArrayList<>();
-                    for (var prm : p.function().params()) { Map<String, Object> x = new LinkedHashMap<>(); x.put("name", prm.name()); x.put("type", prm.type()); params.add(x); }
+                    for (var prm : p.function().inputParams()) { Map<String, Object> x = new LinkedHashMap<>(); x.put("name", prm.name()); x.put("type", prm.type()); params.add(x); }
                     pm.put("params", params);
                     List<Object> samples = new ArrayList<>();
                     for (Judge.TestCase tc : p.sampleTests()) samples.add(tc.args().stream().map(Json::stringify).toList());

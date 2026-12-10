@@ -1,0 +1,26 @@
+{
+ "slug": "postfix-eval",
+ "topic": "stack",
+ "stage": 1,
+ "order": 8,
+ "title": "Evaluate Postfix",
+ "difficulty": "Medium",
+ "whatsNew": "Numbers wait on the stack; an operator takes the two that are waiting and leaves its result in their place.",
+ "function": {
+  "name": "evalPostfix",
+  "returns": "long",
+  "params": [
+   {
+    "name": "tokens",
+    "type": "String[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "When you meet an operator, which two of the numbers you have seen does it act on?",
+  "What should happen to the result once an operator has used its two values?",
+  "Which value is the left operand and which the right, when you take them back off?"
+ ],
+ "trigger": "“Operator comes after its operands” → push numbers, and let each operator pop two."
+}

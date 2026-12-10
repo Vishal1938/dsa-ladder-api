@@ -22,7 +22,8 @@ public final class Dtos {
 
     public record ExampleDto(String input, String output, String explanation) {}
 
-    public record ParamDto(String name, String type) {}
+    /** {@code note} is null for ordinary parameters; cycle problems use it to explain their extra input. */
+    public record ParamDto(String name, String type, String note) {}
 
     public record ProblemDetail(String slug, String title, String topic, String topicName, int stage, String stageName,
                                 String difficulty, String whatsNew, String statement, List<ExampleDto> examples,

@@ -1,0 +1,26 @@
+{
+ "slug": "bracket-score",
+ "topic": "stack",
+ "stage": 1,
+ "order": 13,
+ "title": "Score the Brackets",
+ "difficulty": "Medium",
+ "whatsNew": "Push a running score for each level; closing a level folds its score into the level around it.",
+ "function": {
+  "name": "bracketScore",
+  "returns": "long",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Every level of nesting has a score of its own. What should happen to it when that level closes?",
+  "How do you tell the difference between a pair that is empty and one that wraps something?",
+  "What score does a level start out with?"
+ ],
+ "trigger": "“Score a nested structure” → one accumulator per level on the stack, folded into the parent on close."
+}

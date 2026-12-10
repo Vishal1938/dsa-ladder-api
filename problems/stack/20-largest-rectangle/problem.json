@@ -1,0 +1,26 @@
+{
+ "slug": "largest-rectangle",
+ "topic": "stack",
+ "stage": 3,
+ "order": 20,
+ "title": "Largest Rectangle in a Skyline",
+ "difficulty": "Hard",
+ "whatsNew": "Stop asking about rectangles and ask about bars: each one reaches out until a strictly smaller bar stops it.",
+ "function": {
+  "name": "largestRectangle",
+  "returns": "long",
+  "params": [
+   {
+    "name": "heights",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Every candidate rectangle has some height. Which bar decides it?",
+  "For one bar, how far left and right can a rectangle of exactly that height stretch?",
+  "As you sweep left to right, which earlier bars could still be extended, and what order are their heights in?"
+ ],
+ "trigger": "“Largest rectangle under a skyline” → for each bar find the nearer smaller bar on each side with a stack."
+}

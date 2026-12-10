@@ -1,0 +1,32 @@
+{
+ "slug": "stock-span",
+ "topic": "stack",
+ "stage": 2,
+ "order": 17,
+ "title": "Price Span",
+ "difficulty": "Medium",
+ "whatsNew": "Each level carries the span it already accounted for, so popping a level absorbs its span into the new one.",
+ "design": {
+  "className": "StockSpanner",
+  "constructor": [],
+  "methods": [
+   {
+    "name": "next",
+    "returns": "int",
+    "params": [
+     {
+      "name": "price",
+      "type": "int"
+     }
+    ]
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Walking back over every earlier price works, but what does it repeat each time?",
+  "If an earlier price is no higher than today's, can it ever be the day that stops a future span?",
+  "When you discard such a day, what do you lose unless you carry something extra with it?"
+ ],
+ "trigger": "“How far back does a run of smaller values reach?” → a stack where each level carries its own span."
+}

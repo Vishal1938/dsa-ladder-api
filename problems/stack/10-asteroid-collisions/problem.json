@@ -1,0 +1,26 @@
+{
+ "slug": "asteroid-collisions",
+ "topic": "stack",
+ "stage": 1,
+ "order": 10,
+ "title": "Asteroid Collisions",
+ "difficulty": "Medium",
+ "whatsNew": "A left-moving rock keeps destroying what is on top of the stack until it meets something it cannot beat.",
+ "function": {
+  "name": "collide",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "asteroids",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which pairs of neighbours can actually collide? What does that say about the order you should resolve things in?",
+  "A left-mover may survive one collision and then face another. Where does its next opponent come from?",
+  "When does a left-mover stop destroying things, and what happens to it then?"
+ ],
+ "trigger": "“Neighbours annihilate in a direction” → a stack of survivors, resolved as each new one arrives."
+}

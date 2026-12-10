@@ -1,0 +1,30 @@
+{
+ "slug": "k-duplicate-removal",
+ "topic": "stack",
+ "stage": 1,
+ "order": 12,
+ "title": "Remove Runs of k",
+ "difficulty": "Medium",
+ "whatsNew": "A stack level now carries a run length as well as a character, so a run can be spotted the moment it reaches k.",
+ "function": {
+  "name": "removeKDuplicates",
+  "returns": "String",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Instead of the characters themselves, what would be useful to store about each group of equal neighbours?",
+  "When a new character matches the group on top, what changes?",
+  "How do you know the moment a run has become long enough to clear?"
+ ],
+ "trigger": "“Clear runs of k equal neighbours” → a stack of (character, run length) pairs."
+}

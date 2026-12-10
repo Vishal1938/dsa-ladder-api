@@ -1,0 +1,26 @@
+{
+ "slug": "star-erases",
+ "topic": "stack",
+ "stage": 0,
+ "order": 3,
+ "title": "Stars Rub Out",
+ "difficulty": "Easy",
+ "whatsNew": "A star deletes the nearest surviving character to its left, which is exactly the top of the stack.",
+ "function": {
+  "name": "applyStars",
+  "returns": "String",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "A star does not delete the character written just before it in the input, but the nearest one still standing. Why are those different?",
+  "Which structure hands you the most recent surviving character?",
+  "What should a star do when nothing has survived so far?"
+ ],
+ "trigger": "“A delete key applied left to right” → push letters and pop on each delete."
+}
