@@ -1,0 +1,26 @@
+{
+ "slug": "remove-all-repeats",
+ "topic": "linked-list",
+ "stage": 2,
+ "order": 17,
+ "title": "Keep Only the Unique",
+ "difficulty": "Medium",
+ "whatsNew": "Sorted chain: delete EVERY value that appears more than once, using a dummy head and run skipping.",
+ "function": {
+  "name": "removeAllRepeats",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "An earlier rung kept the first node of each run. What has to change if the whole run must go instead?",
+  "Standing in front of a run, how do you find out whether it has more than one node before deciding?",
+  "Where does the node in front of a deleted run have to end up pointing?"
+ ],
+ "trigger": "“Delete every repeated value, not just the copies” → a dummy head, and skip whole runs at once."
+}

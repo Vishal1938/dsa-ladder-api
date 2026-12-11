@@ -1,0 +1,30 @@
+{
+ "slug": "reverse-k-groups",
+ "topic": "linked-list",
+ "stage": 3,
+ "order": 23,
+ "title": "Reverse Every Group of k",
+ "difficulty": "Hard",
+ "whatsNew": "Check that k nodes exist, reverse them, link the previous group's tail; a short final group stays as it is.",
+ "function": {
+  "name": "reverseKGroup",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Before you reverse anything, what do you have to find out about the nodes in front of you?",
+  "Once a group has been turned round, two links point at the wrong place. Which nodes hold them?",
+  "Which node of the group you have just finished is the one the next group has to hang off?"
+ ],
+ "trigger": "“Reverse in blocks of k” → count k ahead first, reverse the block, then sew it to the block before."
+}

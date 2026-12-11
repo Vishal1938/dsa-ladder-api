@@ -1,0 +1,30 @@
+{
+ "slug": "rotate-list",
+ "topic": "linked-list",
+ "stage": 2,
+ "order": 14,
+ "title": "Rotate the Rota",
+ "difficulty": "Medium",
+ "whatsNew": "Close the chain into a ring, then cut it n − (k % n) steps from the head.",
+ "function": {
+  "name": "rotateRight",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Rotating by the length changes nothing. What does that say about huge values of k?",
+  "The answer's first node is somewhere in the middle of the chain. Counting from the front, which one is it?",
+  "If the last node pointed at the first one, how many links would you have to change to finish the job?"
+ ],
+ "trigger": "“Rotate a chain by k” → reduce k by the length, close the chain into a ring, cut it in the right place."
+}

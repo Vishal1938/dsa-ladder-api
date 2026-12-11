@@ -1,0 +1,26 @@
+{
+ "slug": "reverse-list",
+ "topic": "linked-list",
+ "stage": 0,
+ "order": 1,
+ "title": "Reverse a Chain",
+ "difficulty": "Easy",
+ "whatsNew": "Three pointers (prev, cur, next): save next before you overwrite cur.next.",
+ "function": {
+  "name": "reverseList",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "You want each node to point at the one in front of it instead. What is lost the instant you overwrite a node's link?",
+  "Which nodes do you need to be holding at every step, and in which order do you update them?",
+  "When the walk runs out of nodes, which of your variables is the new first node?"
+ ],
+ "trigger": "“Reverse a chain of links” → walk it with prev, cur and next, turning one link per step."
+}

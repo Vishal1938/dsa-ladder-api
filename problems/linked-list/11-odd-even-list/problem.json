@@ -1,0 +1,26 @@
+{
+ "slug": "odd-even-list",
+ "topic": "linked-list",
+ "stage": 1,
+ "order": 11,
+ "title": "Split the Shuffle Apart",
+ "difficulty": "Medium",
+ "whatsNew": "Build two chains (odd positions, even positions, 1-based) in one pass and join them.",
+ "function": {
+  "name": "oddEven",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Two chains have to come out of one. What do you need to remember about each of them while you walk?",
+  "Standing on a node of the odd chain, where is the next node of the odd chain?",
+  "Which end of which chain do you have to have kept, so the two can be joined when the walk is over?"
+ ],
+ "trigger": "“Separate a chain by position” → grow two chains at once, then link the tail of one to the head of the other."
+}

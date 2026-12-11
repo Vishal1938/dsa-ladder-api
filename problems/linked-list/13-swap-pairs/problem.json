@@ -1,0 +1,26 @@
+{
+ "slug": "swap-pairs",
+ "topic": "linked-list",
+ "stage": 2,
+ "order": 13,
+ "title": "Swap Every Two Neighbours",
+ "difficulty": "Medium",
+ "whatsNew": "Rewire nodes (don't swap values) two at a time from a dummy head.",
+ "function": {
+  "name": "swapPairs",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Three links change for every pair. Which three, and what should each of them point at afterwards?",
+  "The first pair has no node in front of it. What removes that special case?",
+  "After a pair has been swapped, which node is now the one that the next pair hangs off?"
+ ],
+ "trigger": "“Swap neighbours in a chain, nodes not values” → a dummy head and three link changes per pair."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "sort-list",
+ "topic": "linked-list",
+ "stage": 3,
+ "order": 21,
+ "title": "Sort a Chain",
+ "difficulty": "Medium",
+ "whatsNew": "Merge sort on a chain: middle, sort each half, merge the two; O(n log n) with no array copy.",
+ "function": {
+  "name": "sortList",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which sorting method never needs to jump to the middle of the data, only to read it in order?",
+  "Two rungs of stage 1 already give you the two halves and the way to put two sorted chains back together.",
+  "Splitting has to actually produce two separate chains. What has to happen to the link at the split point?"
+ ],
+ "trigger": "“Sort a linked chain in O(n log n)” → merge sort: split at the middle, sort both halves, merge them."
+}

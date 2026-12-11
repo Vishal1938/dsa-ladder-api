@@ -1,0 +1,30 @@
+{
+ "slug": "remove-nth-from-end",
+ "topic": "linked-list",
+ "stage": 1,
+ "order": 7,
+ "title": "Remove the n-th From the End",
+ "difficulty": "Medium",
+ "whatsNew": "Move fast n steps ahead, then move both: when fast reaches the end, slow is just before the node to delete.",
+ "function": {
+  "name": "removeNthFromEnd",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   },
+   {
+    "name": "n",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "You cannot walk backwards. What do you know about the node to delete once you have reached the end?",
+  "Suppose two walkers are exactly n nodes apart. When the front one falls off the end, where is the other?",
+  "You have to change the link of the node *before* the victim. How does that shift the gap you want?"
+ ],
+ "trigger": "“The n-th node from the end” → two pointers n apart, moved together until the front one runs out."
+}

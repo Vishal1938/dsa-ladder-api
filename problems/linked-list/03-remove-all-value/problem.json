@@ -1,0 +1,30 @@
+{
+ "slug": "remove-all-value",
+ "topic": "linked-list",
+ "stage": 0,
+ "order": 3,
+ "title": "Remove Every Matching Node",
+ "difficulty": "Easy",
+ "whatsNew": "Dummy head again, so the first node can be deleted like any other.",
+ "function": {
+  "name": "removeAll",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   },
+   {
+    "name": "val",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "To unhook a node you have to change the link that points at it. Which node holds that link?",
+  "The first node has nobody in front of it. What would make it stop being a special case?",
+  "After unhooking a node, should you move on straight away, or look at the same place again?"
+ ],
+ "trigger": "“Delete nodes anywhere, maybe the first one” → put a dummy head in front and delete from the node before."
+}

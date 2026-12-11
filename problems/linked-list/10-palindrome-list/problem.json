@@ -1,0 +1,26 @@
+{
+ "slug": "palindrome-list",
+ "topic": "linked-list",
+ "stage": 1,
+ "order": 10,
+ "title": "Does the Chain Read Both Ways?",
+ "difficulty": "Easy",
+ "whatsNew": "O(1) memory: find the middle, reverse the second half, compare (restoring the chain afterwards is optional).",
+ "function": {
+  "name": "isPalindromeList",
+  "returns": "boolean",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "You can walk forwards only. What would have to be true of the chain for the comparison to be easy?",
+  "Which two rungs you have already done would give you a chain that *can* be walked from the far end?",
+  "Where should the reversal start, so that an odd length leaves the middle node out of the comparison?"
+ ],
+ "trigger": "“Compare a chain with itself backwards in O(1) memory” → find the middle, reverse the second half, walk both."
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "add-forward-digits",
+ "topic": "linked-list",
+ "stage": 2,
+ "order": 19,
+ "title": "Add, Most Significant First",
+ "difficulty": "Medium",
+ "whatsNew": "Digits most-significant first: reverse both (or use stacks), add, reverse back. No leading zeros except the number 0.",
+ "function": {
+  "name": "addForward",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "a",
+    "type": "ListNode"
+   },
+   {
+    "name": "b",
+    "type": "ListNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Addition starts at the units digit, which is now at the far end of each chain. What makes that awkward?",
+  "You need the digits in the other order. Which rung gives you that, and what else could hand back items in reverse?",
+  "The answer comes out units first. How can you build it the right way round without a second reversal pass?"
+ ],
+ "trigger": "“Numbers stored most significant first” → reverse both chains (or push them on stacks), add, and build the answer backwards."
+}
