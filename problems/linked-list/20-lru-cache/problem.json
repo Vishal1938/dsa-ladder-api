@@ -1,0 +1,51 @@
+{
+ "slug": "lru-cache",
+ "topic": "linked-list",
+ "stage": 3,
+ "order": 20,
+ "title": "Cache That Forgets the Oldest",
+ "difficulty": "Medium",
+ "whatsNew": "HashMap for O(1) lookup plus a doubly linked list for recency order; the chain's last node is always the next to be evicted.",
+ "design": {
+  "className": "LRUCache",
+  "constructor": [
+   {
+    "name": "capacity",
+    "type": "int"
+   }
+  ],
+  "methods": [
+   {
+    "name": "get",
+    "returns": "int",
+    "params": [
+     {
+      "name": "key",
+      "type": "int"
+     }
+    ]
+   },
+   {
+    "name": "put",
+    "returns": "void",
+    "params": [
+     {
+      "name": "key",
+      "type": "int"
+     },
+     {
+      "name": "value",
+      "type": "int"
+     }
+    ]
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Two questions have to be answered fast: where is this key, and which key is the oldest? Does one structure do both well?",
+  "Using a key has to move it to the most recent end. In a chain, what do you need in order to unhook a node in constant time?",
+  "Once a node has been unhooked and put back at the front, how do you still find it by its key next time?"
+ ],
+ "trigger": "“Constant-time lookup plus an order that keeps changing” → a hash map of nodes in a doubly linked list."
+}

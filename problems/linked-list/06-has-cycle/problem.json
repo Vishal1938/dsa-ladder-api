@@ -1,0 +1,30 @@
+{
+ "slug": "has-cycle",
+ "topic": "linked-list",
+ "stage": 0,
+ "order": 6,
+ "title": "Does the Chain Loop?",
+ "difficulty": "Easy",
+ "whatsNew": "Floyd: slow and fast meet if and only if there is a cycle, using O(1) memory.",
+ "function": {
+  "name": "hasCycle",
+  "returns": "boolean",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   }
+  ]
+ },
+ "cycle": {
+  "listArg": 0,
+  "posArg": 1
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Two walkers set off together, one twice as fast as the other. On a straight chain, what happens to them?",
+  "On a chain that loops, both walkers end up going round for ever. Does the gap between them stay the same?",
+  "If the gap changes by one every step and the track has a fixed length, can they miss each other for ever?"
+ ],
+ "trigger": "“Does following the links go round for ever?” → a slow and a fast pointer; they meet exactly when there is a loop."
+}

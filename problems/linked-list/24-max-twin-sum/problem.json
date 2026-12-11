@@ -1,0 +1,26 @@
+{
+ "slug": "max-twin-sum",
+ "topic": "linked-list",
+ "stage": 3,
+ "order": 24,
+ "title": "Best Pair From Both Ends",
+ "difficulty": "Medium",
+ "whatsNew": "Even length: node i pairs with node n−1−i. Reverse the second half and walk both halves together.",
+ "function": {
+  "name": "maxTwinSum",
+  "returns": "int",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which node is the partner of the first one, and which is the partner of the second?",
+  "Walking from the back is impossible, so what would you like the back half of the chain to look like?",
+  "Once you have both halves to walk, how many pairs are there and when do you stop?"
+ ],
+ "trigger": "“Pair the ends of a chain inwards” → split at the middle, reverse the back half, walk both halves in step."
+}

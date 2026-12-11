@@ -1,0 +1,34 @@
+{
+ "slug": "reverse-between",
+ "topic": "linked-list",
+ "stage": 2,
+ "order": 12,
+ "title": "Reverse a Stretch",
+ "difficulty": "Medium",
+ "whatsNew": "Remember the node before position left (1-based), reverse the section, reconnect both ends.",
+ "function": {
+  "name": "reverseBetween",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   },
+   {
+    "name": "left",
+    "type": "int"
+   },
+   {
+    "name": "right",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Reversing the stretch itself is the first rung again. What breaks around it?",
+  "Which two nodes end up with the wrong links once the stretch has been turned round, and what should each point at?",
+  "What if the stretch starts at the very first node? Which trick from stage 1 removes that special case?"
+ ],
+ "trigger": "“Reverse only part of a chain” → hold the node before the stretch, reverse inside it, then sew both seams."
+}

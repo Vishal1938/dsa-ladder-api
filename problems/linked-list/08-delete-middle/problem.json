@@ -1,0 +1,26 @@
+{
+ "slug": "delete-middle",
+ "topic": "linked-list",
+ "stage": 1,
+ "order": 8,
+ "title": "Delete the Middle Node",
+ "difficulty": "Medium",
+ "whatsNew": "Middle-finding with one step of delay, so slow stops BEFORE the middle (second middle for even lengths).",
+ "function": {
+  "name": "deleteMiddle",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The previous rungs can find the middle. What else do you need in hand before you can unhook it?",
+  "If the slow walker set off one node later, or the fast one one node earlier, where would slow stop?",
+  "What should happen when the chain has just one node?"
+ ],
+ "trigger": "“Delete the middle in one pass” → run the slow/fast walk one step behind, so slow stops before the middle."
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "cycle-entry",
+ "topic": "linked-list",
+ "stage": 1,
+ "order": 9,
+ "title": "Where the Loop Closes",
+ "difficulty": "Medium",
+ "whatsNew": "After slow and fast meet, restart one pointer at the head; moving both one step at a time, they meet at the entry.",
+ "function": {
+  "name": "cycleEntryValue",
+  "returns": "int",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   }
+  ]
+ },
+ "cycle": {
+  "listArg": 0,
+  "posArg": 1
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Start as in the previous cycle rung. Once the two walkers collide, what do you actually know about where they are?",
+  "Call the distance from the head to the entry d. Write down how far each walker has travelled when they meet, and compare.",
+  "The two distances differ by whole laps of the loop. What does that say about a walker starting again from the head?"
+ ],
+ "trigger": "“Which node does the loop start at?” → let slow and fast meet, then walk one pointer from the head in step with one from the meeting point."
+}

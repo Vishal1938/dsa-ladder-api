@@ -1,0 +1,30 @@
+{
+ "slug": "add-reversed-digits",
+ "topic": "linked-list",
+ "stage": 2,
+ "order": 18,
+ "title": "Add, Units Digit First",
+ "difficulty": "Medium",
+ "whatsNew": "Digits stored least-significant first: add node by node with a carry (don't forget the final carry).",
+ "function": {
+  "name": "addReversed",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "a",
+    "type": "ListNode"
+   },
+   {
+    "name": "b",
+    "type": "ListNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The digits that have to be added together are the ones at the same distance from the front. How convenient is that?",
+  "A column can produce two digits. What do you do with the second one, and when does it affect the answer's length?",
+  "What if one chain runs out before the other, and what if something is still left over at the very end?"
+ ],
+ "trigger": "“Numbers stored units first” → add column by column with a carry, building the answer as you go."
+}

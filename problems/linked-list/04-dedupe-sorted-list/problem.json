@@ -1,0 +1,26 @@
+{
+ "slug": "dedupe-sorted-list",
+ "topic": "linked-list",
+ "stage": 0,
+ "order": 4,
+ "title": "One Node per Value",
+ "difficulty": "Easy",
+ "whatsNew": "Skip next while it has the same value as the current node.",
+ "function": {
+  "name": "dedupeSorted",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Because the chain is sorted, where are all the copies of a value?",
+  "Standing on one node, how do you tell whether the node after it is a copy?",
+  "After unhooking one copy, can you move on, or might there be another?"
+ ],
+ "trigger": "“Collapse equal neighbours in a sorted chain” → from each node, skip next while it repeats the value."
+}

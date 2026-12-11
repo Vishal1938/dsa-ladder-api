@@ -1,0 +1,30 @@
+{
+ "slug": "merge-two-sorted",
+ "topic": "linked-list",
+ "stage": 0,
+ "order": 2,
+ "title": "Merge Two Sorted Chains",
+ "difficulty": "Easy",
+ "whatsNew": "A dummy head removes the “which chain starts?” special case; attach the smaller front node each step (tie: take from a first).",
+ "function": {
+  "name": "mergeTwo",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "a",
+    "type": "ListNode"
+   },
+   {
+    "name": "b",
+    "type": "ListNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The answer's first node is one of the two front nodes. How much special-case code does that cost you if you start from nothing?",
+  "What if you start from a node that is thrown away at the end? What does the rest of the loop look like then?",
+  "Once one chain runs out, how much work is left to do?"
+ ],
+ "trigger": "“Merge two sorted chains” → a dummy head, then attach the smaller of the two fronts each step."
+}

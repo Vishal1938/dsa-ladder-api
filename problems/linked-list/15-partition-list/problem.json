@@ -1,0 +1,30 @@
+{
+ "slug": "partition-list",
+ "topic": "linked-list",
+ "stage": 2,
+ "order": 15,
+ "title": "Light Parcels First",
+ "difficulty": "Medium",
+ "whatsNew": "Two dummy chains, values < x and values >= x, keep relative order, then join.",
+ "function": {
+  "name": "partition",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   },
+   {
+    "name": "x",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Each node belongs to one of two groups. What if you simply grew both groups as you walked?",
+  "Order has to be kept inside each group. Which end of each group do you therefore add to?",
+  "What is left to do once the walk is over, and which group's end do you need for it?"
+ ],
+ "trigger": "“Split a chain in two by a test, keeping order” → two chains with dummy heads, joined at the end."
+}

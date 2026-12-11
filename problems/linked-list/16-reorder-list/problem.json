@@ -1,0 +1,27 @@
+{
+ "slug": "reorder-list",
+ "topic": "linked-list",
+ "stage": 2,
+ "order": 16,
+ "title": "Alternate From Both Ends",
+ "difficulty": "Medium",
+ "whatsNew": "Three skills combined: middle, reverse the second half, merge alternately (L0 → Ln → L1 → Ln−1 …).",
+ "function": {
+  "name": "reorder",
+  "returns": "void",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   }
+  ],
+  "outputArg": 0
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which three things that earlier rungs taught you would make this easy if you had them?",
+  "Walking from the end is impossible, but you have already turned a half of a chain round once before.",
+  "When the two halves are woven together, how do you make sure the chain ends instead of looping back?"
+ ],
+ "trigger": "“First, last, second, second to last …” → split at the middle, reverse the back half, weave the two together."
+}

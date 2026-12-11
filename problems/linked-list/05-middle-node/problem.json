@@ -1,0 +1,26 @@
+{
+ "slug": "middle-node",
+ "topic": "linked-list",
+ "stage": 0,
+ "order": 5,
+ "title": "Jump to the Middle",
+ "difficulty": "Easy",
+ "whatsNew": "Slow moves 1, fast moves 2; when fast stops, slow is the middle (the SECOND middle for even lengths).",
+ "function": {
+  "name": "middle",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "head",
+    "type": "ListNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Counting the nodes first and then walking half of them works. What does it cost you?",
+  "If one walker takes two steps for every one step of another, where is the slow one when the fast one runs out?",
+  "What exactly should stop the fast walker, so that an even length lands on the second middle?"
+ ],
+ "trigger": "“Find the middle in one pass” → a slow pointer and a fast pointer moving two steps at a time."
+}

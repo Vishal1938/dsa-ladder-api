@@ -1,0 +1,26 @@
+{
+ "slug": "merge-k-lists",
+ "topic": "linked-list",
+ "stage": 3,
+ "order": 22,
+ "title": "Merge Many Sorted Chains",
+ "difficulty": "Hard",
+ "whatsNew": "A min-heap of the k current front nodes (or merging in pairs) gives O(N log k) instead of O(N k).",
+ "function": {
+  "name": "mergeK",
+  "returns": "ListNode",
+  "params": [
+   {
+    "name": "lists",
+    "type": "ListNode[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The next node of the answer is always one of the chains' front nodes. How many candidates is that, and what do you need from them?",
+  "Which structure hands you the smallest of a changing collection, and how does the collection change after you take one?",
+  "Merging two chains at a time is already solved. If you did it in pairs instead of one by one, how many rounds would you need?"
+ ],
+ "trigger": "“Merge k sorted sequences” → a heap of the k current fronts, or halve the number of chains round by round."
+}
