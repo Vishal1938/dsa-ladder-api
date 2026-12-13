@@ -1,0 +1,26 @@
+{
+ "slug": "mirror-tree",
+ "topic": "trees",
+ "stage": 0,
+ "order": 2,
+ "title": "Mirror the Tree",
+ "difficulty": "Easy",
+ "whatsNew": "Swap a node's two children, then do the same to both of them.",
+ "function": {
+  "name": "invert",
+  "returns": "TreeNode",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "What has to happen at the root for the printed picture to come out mirrored?",
+  "Once the root's two children have traded places, what is still wrong further down?",
+  "Does the order of 'swap here' and 'mirror the children' matter?"
+ ],
+ "trigger": "“Mirror / flip a tree” → swap the two children of every node."
+}

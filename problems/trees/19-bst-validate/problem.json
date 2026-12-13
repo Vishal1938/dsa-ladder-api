@@ -1,0 +1,26 @@
+{
+ "slug": "bst-validate",
+ "topic": "trees",
+ "stage": 3,
+ "order": 19,
+ "title": "Is It Really a Search Tree?",
+ "difficulty": "Medium",
+ "whatsNew": "Pass the allowed (low, high) range down; comparing a node only with its own children is the classic trap.",
+ "function": {
+  "name": "isValidBST",
+  "returns": "boolean",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Checking each node against its two children is not enough. Can you draw a small tree where every such check passes but the tree is still wrong?",
+  "A node deep on the left of the root is still bounded by the root. What exactly bounds it?",
+  "What are those bounds at the root, and how do they change when you step left or right? Watch the extremes of int."
+ ],
+ "trigger": "“Is every node in the right place, not just next to the right ones?” → push a permitted range down the tree."
+}

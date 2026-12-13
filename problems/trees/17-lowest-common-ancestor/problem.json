@@ -1,0 +1,34 @@
+{
+ "slug": "lowest-common-ancestor",
+ "topic": "trees",
+ "stage": 2,
+ "order": 17,
+ "title": "Where Two Paths Meet",
+ "difficulty": "Medium",
+ "whatsNew": "If the two nodes come back from different sides, this node is the meeting point; otherwise pass the answer up.",
+ "function": {
+  "name": "lca",
+  "returns": "int",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   },
+   {
+    "name": "p",
+    "type": "int"
+   },
+   {
+    "name": "q",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Suppose one of them turns up in the left subtree and the other in the right. What does that make the current node?",
+  "What should a subtree report upwards when it contains neither, or only one, of them?",
+  "What if one of the two is an ancestor of the other?"
+ ],
+ "trigger": "“Deepest node with both of these below it” → report finds upwards and stop where the two sides meet."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "symmetric",
+ "topic": "trees",
+ "stage": 0,
+ "order": 4,
+ "title": "Is the Tree Symmetric?",
+ "difficulty": "Easy",
+ "whatsNew": "Is the left subtree a mirror of the right one? The same two-argument recursion, but crossed over.",
+ "function": {
+  "name": "isSymmetric",
+  "returns": "boolean",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Folding the picture puts the root's left child onto its right child. Which node does the left child's own left child land on?",
+  "The previous rung compared two trees position by position. What changes if one of them has to be read mirrored?",
+  "Which pairs of nodes do you end up comparing, and what makes a pair fine?"
+ ],
+ "trigger": "“Is this tree a mirror of itself?” → compare left against right with the recursion crossed over."
+}

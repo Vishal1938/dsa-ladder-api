@@ -1,0 +1,26 @@
+{
+ "slug": "sorted-to-bst",
+ "topic": "trees",
+ "stage": 3,
+ "order": 23,
+ "title": "Build a Balanced Search Tree",
+ "difficulty": "Easy",
+ "whatsNew": "The middle value becomes the root, and each half becomes a subtree the same way.",
+ "function": {
+  "name": "sortedToBST",
+  "returns": "TreeNode",
+  "params": [
+   {
+    "name": "sorted",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "For the tree to be as shallow as it can be, how many values should end up on each side of the root?",
+  "Once the root is chosen, what is left to do and how is it the same problem again?",
+  "With an even number of values there are two candidates for the middle. Which does `(lo + hi) / 2` give you?"
+ ],
+ "trigger": "“Balanced tree from sorted data” → take the middle as the root and repeat on both halves."
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "build-pre-in",
+ "topic": "trees",
+ "stage": 4,
+ "order": 24,
+ "title": "Rebuild From Two Walks",
+ "difficulty": "Medium",
+ "whatsNew": "Preorder's first value is the root; finding it in inorder splits the two subtrees, and a value → index map makes that instant.",
+ "function": {
+  "name": "buildPreIn",
+  "returns": "TreeNode",
+  "params": [
+   {
+    "name": "preorder",
+    "type": "int[]"
+   },
+   {
+    "name": "inorder",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which node does the preorder array tell you about straight away?",
+  "Once you know the root, what does its place in the inorder array tell you about the rest?",
+  "How many values are in the left subtree, and where does that leave the right one in each array?"
+ ],
+ "trigger": "“Rebuild a tree from two traversals” → take the root from preorder and split inorder around it."
+}

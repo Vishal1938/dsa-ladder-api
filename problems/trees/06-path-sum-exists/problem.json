@@ -1,0 +1,30 @@
+{
+ "slug": "path-sum-exists",
+ "topic": "trees",
+ "stage": 0,
+ "order": 6,
+ "title": "Is There a Path That Adds Up?",
+ "difficulty": "Easy",
+ "whatsNew": "Pass the remaining total DOWN the recursion and check it at the leaves.",
+ "function": {
+  "name": "hasPathSum",
+  "returns": "boolean",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   },
+   {
+    "name": "target",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Standing at the root, having spent its value, what question is left for the left subtree?",
+  "A path has to finish at a leaf. Where exactly do you decide that the budget worked out?",
+  "Values can be large and trees can be deep. What can go wrong with a running total in an int?"
+ ],
+ "trigger": "“Is there a root-to-leaf path with property X?” → carry what is left of X down to the leaves."
+}

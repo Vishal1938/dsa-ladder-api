@@ -1,0 +1,26 @@
+{
+ "slug": "balanced",
+ "topic": "trees",
+ "stage": 0,
+ "order": 7,
+ "title": "Is the Tree Balanced?",
+ "difficulty": "Easy",
+ "whatsNew": "Return the height, or −1 to mean 'already out of balance', so one walk answers it instead of n walks.",
+ "function": {
+  "name": "isBalanced",
+  "returns": "boolean",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The obvious method asks for a height at every node. How much of that work gets done over and over?",
+  "While you are computing a node's height you already know both children's heights. What else could the same return value tell you?",
+  "Once some node is out of balance, does anything above it still need measuring?"
+ ],
+ "trigger": "“Check a height condition at every node” → have the height recursion carry the verdict too, so one pass does it."
+}

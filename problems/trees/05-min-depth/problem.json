@@ -1,0 +1,26 @@
+{
+ "slug": "min-depth",
+ "topic": "trees",
+ "stage": 0,
+ "order": 5,
+ "title": "The Nearest Leaf",
+ "difficulty": "Easy",
+ "whatsNew": "A node with ONE child is not a leaf, so the answer is not simply min(left, right).",
+ "function": {
+  "name": "minDepth",
+  "returns": "int",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Write down what a leaf is, exactly. Is a node with one child a leaf?",
+  "Take a node whose left side is empty. Is the shortest route through the left side really of length 0?",
+  "So which children should actually be considered at a node, and what if there are none?"
+ ],
+ "trigger": "“Shortest root-to-leaf route” → the same recursion as the height, but a missing child must not count as an exit."
+}
