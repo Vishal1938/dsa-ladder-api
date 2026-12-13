@@ -1,7 +1,9 @@
 package dev.dsaladder.judge;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -191,6 +193,163 @@ public final class TestGen {
         return negate ? -value : value;
     }
 
+    /** A generated tree: one entry per node, with -1 in {@code left}/{@code right} for "no child". Node 0 is the root. */
+    private record Tree(int[] left, int[] right, List<Object> values, int size) {}
+
+    /**
+     * Compact level-order array of a generated tree: the root, then two slots for every node in breadth-first
+     * order, with trailing nulls trimmed. The children of a null are never listed, which is exactly what the
+     * harness's {@code toTreeNode} reads back, so a skewed tree of 10^5 nodes stays about 2 * 10^5 entries
+     * instead of the 2^100000 a heap-indexed array would need.
+     */
+    private static List<Object> levelOrder(Tree t) {
+        List<Object> out = new ArrayList<>();
+        if (t.size() == 0) return out;
+        out.add(t.values().get(0));
+        ArrayDeque<Integer> queue = new ArrayDeque<>();
+        queue.add(0);
+        while (!queue.isEmpty()) {
+            int node = queue.poll();
+            for (int child : new int[]{t.left()[node], t.right()[node]}) {
+                if (child < 0) {
+                    out.add(null);
+                } else {
+                    out.add(t.values().get(child));
+                    queue.add(child);
+                }
+            }
+        }
+        int end = out.size();
+        while (end > 0 && out.get(end - 1) == null) end--;
+        return new ArrayList<>(out.subList(0, end));
+    }
+
+    /** Values of a generated tree in pre-, in- or postorder, with an explicit stack so a 10^5-deep tree is fine. */
+    private static List<Object> traversal(Tree t, String order) {
+        List<Object> out = new ArrayList<>();
+        if (t.size() == 0) return out;
+        ArrayDeque<int[]> stack = new ArrayDeque<>();           // {node, how far through that node we are}
+        stack.push(new int[]{0, 0});
+        while (!stack.isEmpty()) {
+            int[] top = stack.peek();
+            int node = top[0];
+            if (top[1] == 0) {
+                top[1] = 1;
+                if (order.equals("preorder")) out.add(t.values().get(node));
+                if (t.left()[node] >= 0) stack.push(new int[]{t.left()[node], 0});
+            } else if (top[1] == 1) {
+                top[1] = 2;
+                if (order.equals("inorder")) out.add(t.values().get(node));
+                if (t.right()[node] >= 0) stack.push(new int[]{t.right()[node], 0});
+            } else {
+                stack.pop();
+                if (order.equals("postorder")) out.add(t.values().get(node));
+            }
+        }
+        return out;
+    }
+
+    /**
+     * One of the shapes {@code binaryTree} understands: {@code complete}, {@code skewed} (a chain, with
+     * {@code "skewed": "left"} or {@code "right"} to force the direction instead of mixing them) or
+     * {@code random}, which hangs each new node off a random node that still has a free side. A random shape
+     * honours {@code "maxDepth"} (nodes on a root-to-leaf path) and then stops growing if nowhere is left.
+     */
+    private static Tree shapedTree(Map<String, Object> m, SplittableRandom r) {
+        int n = size(m, r);
+        int[] left = new int[Math.max(n, 1)], right = new int[Math.max(n, 1)];
+        Arrays.fill(left, -1);
+        Arrays.fill(right, -1);
+        List<Object> values = values(n, i(m, "min", 0), i(m, "max", 0), Boolean.TRUE.equals(m.get("distinct")), r);
+        String shape = (String) m.getOrDefault("shape", "random");
+        int size = n;
+        if (shape.equals("complete")) {
+            for (int k = 0; k < n; k++) {
+                if (2 * k + 1 < n) left[k] = 2 * k + 1;
+                if (2 * k + 2 < n) right[k] = 2 * k + 2;
+            }
+        } else if (shape.equals("skewed")) {
+            Object side = m.get("skewed");
+            for (int k = 1; k < n; k++) {
+                if ("left".equals(side) || (side == null && r.nextBoolean())) left[k - 1] = k;
+                else right[k - 1] = k;
+            }
+        } else {
+            int maxDepth = i(m, "maxDepth", Integer.MAX_VALUE);
+            int[] depth = new int[Math.max(n, 1)];
+            List<Integer> open = new ArrayList<>();             // nodes that may still take a child
+            if (n > 0) open.add(0);
+            for (int k = 1; k < n; k++) {
+                if (open.isEmpty()) {
+                    size = k;
+                    break;
+                }
+                int pick = r.nextInt(open.size());
+                int parent = open.get(pick);
+                if (left[parent] < 0 && (right[parent] >= 0 || r.nextBoolean())) left[parent] = k;
+                else right[parent] = k;
+                depth[k] = depth[parent] + 1;
+                if (left[parent] >= 0 && right[parent] >= 0) {
+                    open.set(pick, open.get(open.size() - 1));
+                    open.remove(open.size() - 1);
+                }
+                if (depth[k] + 1 < maxDepth) open.add(k);
+            }
+        }
+        return new Tree(left, right, values, size);
+    }
+
+    /**
+     * Distinct values inserted into a binary search tree. A random insertion order gives a random BST; the
+     * {@code skewed} shape is the sorted chain, built directly because inserting sorted values one at a time
+     * would make generating the tree quadratic.
+     */
+    private static Tree bstTree(Map<String, Object> m, SplittableRandom r) {
+        int n = size(m, r);
+        int[] left = new int[Math.max(n, 1)], right = new int[Math.max(n, 1)];
+        Arrays.fill(left, -1);
+        Arrays.fill(right, -1);
+        List<Object> sorted = values(n, i(m, "min", 0), i(m, "max", 0), true, r);
+        sortAscending(sorted);
+        if ("skewed".equals(m.getOrDefault("shape", "random"))) {
+            boolean descending = "left".equals(m.get("skewed"));
+            List<Object> chain = new ArrayList<>(sorted);
+            if (descending) Collections.reverse(chain);
+            for (int k = 1; k < n; k++) {
+                if (descending) left[k - 1] = k;
+                else right[k - 1] = k;
+            }
+            return new Tree(left, right, chain, n);
+        }
+        List<Object> order = new ArrayList<>(sorted);
+        shuffle(order, r);
+        List<Object> placed = new ArrayList<>(Math.max(n, 1));
+        for (int k = 0; k < n; k++) placed.add(0L);
+        if (n > 0) placed.set(0, order.get(0));
+        int used = 1;
+        for (int k = 1; k < n; k++) {
+            long v = (Long) order.get(k);
+            int at = 0;
+            while (true) {
+                if (v < (Long) placed.get(at)) {
+                    if (left[at] < 0) {
+                        left[at] = used;
+                        break;
+                    }
+                    at = left[at];
+                } else {
+                    if (right[at] < 0) {
+                        right[at] = used;
+                        break;
+                    }
+                    at = right[at];
+                }
+            }
+            placed.set(used++, v);
+        }
+        return new Tree(left, right, placed, n);
+    }
+
     private static int lengthOf(Object arg) {
         if (arg instanceof String s) return s.length();
         if (arg instanceof List<?> l) return l.size();
@@ -362,6 +521,37 @@ public final class TestGen {
                     size = Math.max(0, size + i(chosen, "sizeDelta", 0));
                 }
                 return calls;
+            }
+            case "binaryTree": return levelOrder(shapedTree(m, r));
+            case "bst": return levelOrder(bstTree(m, r));
+            case "treeTraversal": {
+                // Both arguments of a "rebuild the tree from two traversals" problem have to describe the *same*
+                // tree, so the tree comes from its own "treeSeed" rather than from the case's random stream:
+                // two specs with the same treeSeed, n and shape are two orderings of one tree.
+                Map<String, Object> spec = new HashMap<>(m);
+                spec.put("distinct", Boolean.TRUE);              // traversals only pin down a tree if values differ
+                Tree t = shapedTree(spec, new SplittableRandom(i(m, "treeSeed", 1)));
+                return traversal(t, (String) m.getOrDefault("order", "preorder"));
+            }
+            case "treeValue": {
+                // A value taken from an earlier tree argument, or (with probability 1 - "exists") one that is not
+                // in it, drawn from "min"/"max" so it still obeys the problem's constraints.
+                List<?> tree = (List<?>) prev.get(i(m, "of", 0));
+                List<Long> present = new ArrayList<>();
+                for (Object x : tree) if (x != null) present.add(((Number) x).longValue());
+                Object wanted = m.get("exists");
+                double keep = wanted == null ? 1 : ((Number) wanted).doubleValue();
+                if (present.isEmpty()) return between(r, i(m, "min", 0), i(m, "max", 0));
+                if (r.nextDouble() < keep) return present.get(r.nextInt(present.size()));
+                Set<Long> seen = new HashSet<>(present);
+                int lo = i(m, "min", (int) (long) Collections.min(present));
+                int hi = i(m, "max", (int) (long) Collections.max(present));
+                for (int attempt = 0; attempt < 200; attempt++) {
+                    long v = between(r, lo, hi);
+                    if (!seen.contains(v)) return v;
+                }
+                for (long v = lo; v <= hi; v++) if (!seen.contains(v)) return v;
+                return present.get(r.nextInt(present.size()));   // every value in the range is in the tree
             }
             case "sortedPairs": {
                 // q pairs [lo, hi] with lo <= hi, for value-range queries
