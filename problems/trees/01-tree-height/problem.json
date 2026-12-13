@@ -1,0 +1,26 @@
+{
+ "slug": "tree-height",
+ "topic": "trees",
+ "stage": 0,
+ "order": 1,
+ "title": "How Deep Is the Tree",
+ "difficulty": "Easy",
+ "whatsNew": "depth(node) = 1 + max(depth(left), depth(right)): work out the children's answers first and trust them.",
+ "function": {
+  "name": "maxDepth",
+  "returns": "int",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Suppose someone has already told you how deep the left subtree and the right subtree are. What is the answer for the whole tree?",
+  "What is the depth of a tree with no nodes at all?",
+  "Does it matter what the values are?"
+ ],
+ "trigger": "“How deep / how big is this tree?” → ask both children and combine their answers."
+}

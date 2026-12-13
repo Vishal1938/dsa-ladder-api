@@ -1,0 +1,26 @@
+{
+ "slug": "level-order",
+ "topic": "trees",
+ "stage": 1,
+ "order": 9,
+ "title": "Read the Tree Level by Level",
+ "difficulty": "Medium",
+ "whatsNew": "A queue, taking exactly queue.size() nodes each round, which is one whole level.",
+ "function": {
+  "name": "levelOrder",
+  "returns": "List<List<Integer>>",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Plain recursion dives all the way down one side first. What order do you actually want the nodes handled in?",
+  "If you keep nodes waiting in a queue, in what order do their children arrive?",
+  "How do you know where one level stops and the next begins?"
+ ],
+ "trigger": "“Level by level / shortest number of steps in a tree” → a queue, one level per round."
+}

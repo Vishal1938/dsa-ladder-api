@@ -1,0 +1,26 @@
+{
+ "slug": "root-to-leaf-numbers",
+ "topic": "trees",
+ "stage": 2,
+ "order": 15,
+ "title": "Add Up the Branch Numbers",
+ "difficulty": "Medium",
+ "whatsNew": "Carry the number built so far down the recursion: cur * 10 + digit.",
+ "function": {
+  "name": "sumNumbers",
+  "returns": "long",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Reading 4 then 9 then 5 gives 495. How do you get from the 49 you had to the 495 you want?",
+  "So what is worth passing down to a child?",
+  "Where in the walk does a finished number get added to the total?"
+ ],
+ "trigger": "“Each root-to-leaf path spells something out” → build it on the way down, use it at the leaf."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "zigzag",
+ "topic": "trees",
+ "stage": 1,
+ "order": 12,
+ "title": "Zigzag Down the Levels",
+ "difficulty": "Medium",
+ "whatsNew": "Level order, with every second level read backwards (level 0 left to right).",
+ "function": {
+  "name": "zigzag",
+  "returns": "List<List<Integer>>",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "How much of this is the ordinary level loop?",
+  "Which levels come out the wrong way round, and how would you know which ones they are?",
+  "Is there anything you have to change about the order children are put in the queue?"
+ ],
+ "trigger": "“Alternating direction per level” → ordinary level order, reversing the odd levels."
+}

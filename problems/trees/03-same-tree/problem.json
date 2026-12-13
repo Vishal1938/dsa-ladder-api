@@ -1,0 +1,30 @@
+{
+ "slug": "same-tree",
+ "topic": "trees",
+ "stage": 0,
+ "order": 3,
+ "title": "Are These the Same Tree?",
+ "difficulty": "Easy",
+ "whatsNew": "Compare two trees at once: a recursion with TWO arguments, stepping through both in step.",
+ "function": {
+  "name": "sameTree",
+  "returns": "boolean",
+  "params": [
+   {
+    "name": "a",
+    "type": "TreeNode"
+   },
+   {
+    "name": "b",
+    "type": "TreeNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "If the two roots disagree, how much of the rest do you need to look at?",
+  "If they agree, which two smaller questions are left?",
+  "What are all the ways one side can run out before the other?"
+ ],
+ "trigger": "“Do these two trees match?” → one recursion that walks both trees together."
+}

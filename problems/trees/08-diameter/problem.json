@@ -1,0 +1,26 @@
+{
+ "slug": "diameter",
+ "topic": "trees",
+ "stage": 0,
+ "order": 8,
+ "title": "The Longest Route",
+ "difficulty": "Easy",
+ "whatsNew": "The longest path through a node is left height + right height. The answer is NOT what the recursion returns, so keep it separately.",
+ "function": {
+  "name": "diameter",
+  "returns": "int",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Every route has a highest node on it. What does the route look like on each side of that node?",
+  "For a fixed highest node, how long is the best route through it, in terms of its two subtrees?",
+  "A node's own recursion has to return something useful to its parent. Is that the same as the answer you want?"
+ ],
+ "trigger": "“Longest path anywhere in a tree” → height recursion, with the best answer recorded on the side."
+}

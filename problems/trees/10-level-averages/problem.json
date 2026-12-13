@@ -1,0 +1,27 @@
+{
+ "slug": "level-averages",
+ "topic": "trees",
+ "stage": 1,
+ "order": 10,
+ "title": "Average of Each Level",
+ "difficulty": "Easy",
+ "whatsNew": "The same level loop, but each level is reduced to one number (keep the sum in long).",
+ "function": {
+  "name": "levelAverages",
+  "returns": "double[]",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "You already know how to take a level at a time. What do you do with the values once you have them?",
+  "A level can hold a lot of large readings. What happens to a running total in an int?",
+  "When do you divide, and by what?"
+ ],
+ "trigger": "“One number per level” → the level loop, with the level folded into a single value.",
+ "compare": "FLOAT"
+}

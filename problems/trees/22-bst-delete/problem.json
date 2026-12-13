@@ -1,0 +1,30 @@
+{
+ "slug": "bst-delete",
+ "topic": "trees",
+ "stage": 3,
+ "order": 22,
+ "title": "Delete From a Search Tree",
+ "difficulty": "Medium",
+ "whatsNew": "Three cases; a node with two children takes its in-order successor's value, which is then deleted from the right subtree.",
+ "function": {
+  "name": "delete",
+  "returns": "TreeNode",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   },
+   {
+    "name": "key",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "How many children can the doomed node have, and which of those cases are easy?",
+  "When both children exist you cannot just promote one of them. Which value could sit there without breaking the order?",
+  "Once that value has been copied up, what is left to tidy away, and where?"
+ ],
+ "trigger": "“Delete a key from a BST” → leaf, one child, or swap with the in-order successor."
+}

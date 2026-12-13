@@ -1,0 +1,26 @@
+{
+ "slug": "good-nodes",
+ "topic": "trees",
+ "stage": 2,
+ "order": 14,
+ "title": "Nodes You Can See From the Root",
+ "difficulty": "Medium",
+ "whatsNew": "Pass the largest value seen so far DOWN the recursion; a node is good when nothing on its root path beats it.",
+ "function": {
+  "name": "goodNodes",
+  "returns": "int",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "To judge one node, how much of the tree do you actually need to know about?",
+  "Walking downwards, what single number is worth carrying with you?",
+  "What should that number be when you start, and how does it change as you step down?"
+ ],
+ "trigger": "“Compare each node with its ancestors” → carry the running answer down instead of looking back up."
+}

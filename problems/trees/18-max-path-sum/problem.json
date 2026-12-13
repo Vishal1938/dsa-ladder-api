@@ -1,0 +1,26 @@
+{
+ "slug": "max-path-sum",
+ "topic": "trees",
+ "stage": 2,
+ "order": 18,
+ "title": "The Richest Route",
+ "difficulty": "Hard",
+ "whatsNew": "Return the best ONE-sided total upwards, but score the answer with both sides joined through the node.",
+ "function": {
+  "name": "maxPathSum",
+  "returns": "long",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Every path has a highest junction. What do the two halves hanging off it look like?",
+  "A subtree has to report something to its parent. Can that report be a path that already turned around?",
+  "What should a subtree report when everything in it loses money?"
+ ],
+ "trigger": "“Best path through a tree” → return the best one-sided total, score the turn separately."
+}

@@ -1,0 +1,34 @@
+{
+ "slug": "nodes-at-distance",
+ "topic": "trees",
+ "stage": 4,
+ "order": 25,
+ "title": "Everything k Steps Away",
+ "difficulty": "Medium",
+ "whatsNew": "Add parent links so the tree becomes a graph, then walk out k steps from the target.",
+ "function": {
+  "name": "distanceK",
+  "returns": "List<Integer>",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   },
+   {
+    "name": "target",
+    "type": "int"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Steps can go downwards but also upwards. What does a tree's wiring stop you doing?",
+  "If a node knew its parent as well as its children, what kind of thing would the tree become?",
+  "Once every step costs the same, what is the usual way to find everything exactly k steps out?"
+ ],
+ "trigger": "“Distance k from a node, in any direction” → give nodes parent links and treat the tree as a graph."
+}

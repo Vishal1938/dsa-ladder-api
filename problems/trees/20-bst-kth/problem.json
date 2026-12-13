@@ -1,0 +1,30 @@
+{
+ "slug": "bst-kth",
+ "topic": "trees",
+ "stage": 3,
+ "order": 20,
+ "title": "The k-th Smallest Key",
+ "difficulty": "Medium",
+ "whatsNew": "An inorder walk of a search tree comes out sorted, so stop at the k-th node it visits.",
+ "function": {
+  "name": "kthSmallest",
+  "returns": "int",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "In what order would you have to visit the nodes for the values to come out smallest first?",
+  "Which subtree holds all the values smaller than the root?",
+  "Do you have to finish the walk to answer?"
+ ],
+ "trigger": "“k-th smallest / sorted order in a BST” → walk it inorder and count."
+}

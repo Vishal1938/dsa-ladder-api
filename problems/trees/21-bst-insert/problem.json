@@ -1,0 +1,30 @@
+{
+ "slug": "bst-insert",
+ "topic": "trees",
+ "stage": 3,
+ "order": 21,
+ "title": "Insert Into a Search Tree",
+ "difficulty": "Medium",
+ "whatsNew": "Walk down left or right until the spot is empty, and hang the new leaf there.",
+ "function": {
+  "name": "insert",
+  "returns": "TreeNode",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   },
+   {
+    "name": "val",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "If you searched for `val` in this tree, where would the search stop?",
+  "What do you have to be holding when you notice the next step is into nothing?",
+  "What if there is no tree at all yet?"
+ ],
+ "trigger": "“Add a key to a BST without reshaping it” → walk the search path and attach a leaf at its end."
+}

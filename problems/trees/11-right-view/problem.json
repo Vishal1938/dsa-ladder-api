@@ -1,0 +1,26 @@
+{
+ "slug": "right-view",
+ "topic": "trees",
+ "stage": 1,
+ "order": 11,
+ "title": "The Tree From the Right",
+ "difficulty": "Medium",
+ "whatsNew": "Only the last node of each level is visible.",
+ "function": {
+  "name": "rightView",
+  "returns": "List<Integer>",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which node of a given generation is the one that can be seen?",
+  "The level loop hands you a whole level at a time. Which member of it do you want?",
+  "What if a generation has only one person, drawn on the left?"
+ ],
+ "trigger": "“What can you see from one side of a tree?” → the level loop, keeping one node per level."
+}

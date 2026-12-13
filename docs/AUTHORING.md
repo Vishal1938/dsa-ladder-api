@@ -69,6 +69,13 @@ sorted; `"descending": true` to flip it) and `sortedPairs` (`[lo, hi]` value ran
 `ranges`/`rects`/`updates` accept `"wide": true` for near-full ranges, which is what makes naive per-query loops time out.
 `intArray` accepts `"maxIsN": true` (with an optional `"maxOffset"`) for the "values are 1..n" problems, plus
 `"sorted": true` and `"distinct": true`; `string` also accepts `"sorted": true`.
+`binaryTree` (`"shape"`: `random`, `skewed` or `complete`, with `"skewed": "left"`/`"right"` to force a chain's
+direction, `"maxDepth"` to cap a random shape and `"distinct": true`), `bst` (distinct values inserted into a search
+tree, `"shape"`: `random` or `skewed`) and `treeTraversal` (`"order"`: `preorder`, `inorder` or `postorder` of a tree
+built from its own `"treeSeed"`, so two arguments can describe the same tree) all emit **compact** level-order arrays,
+the format `toTreeNode` reads: children of a null are not listed and trailing nulls are trimmed, so a skewed tree of
+10^5 nodes is ~2 * 10^5 entries. `treeValue` (`"of"`: a tree argument's index, `"exists"`: the probability the value is
+in that tree, plus `"min"`/`"max"` to draw a missing one from) picks a node value to pass as `p`, `q` or a target.
 
 ## Rules of thumb for a good ladder
 

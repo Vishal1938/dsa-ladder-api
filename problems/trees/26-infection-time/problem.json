@@ -1,0 +1,30 @@
+{
+ "slug": "infection-time",
+ "topic": "trees",
+ "stage": 4,
+ "order": 26,
+ "title": "How Long Until Everyone Knows",
+ "difficulty": "Medium",
+ "whatsNew": "The same tree-as-graph trick: the answer is how many steps the furthest node is away.",
+ "function": {
+  "name": "infectionTime",
+  "returns": "int",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   },
+   {
+    "name": "start",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The previous rung found everything exactly k steps away. What is being asked for now?",
+  "Which node decides the answer?",
+  "If you walk outwards one minute at a time, what have you counted when nothing is left to visit?"
+ ],
+ "trigger": "“Time for something to spread through a tree” → parent links, then the distance to the furthest node."
+}

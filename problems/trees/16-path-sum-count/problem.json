@@ -1,0 +1,30 @@
+{
+ "slug": "path-sum-count",
+ "topic": "trees",
+ "stage": 2,
+ "order": 16,
+ "title": "Count the Downward Paths",
+ "difficulty": "Medium",
+ "whatsNew": "Prefix sums along the current root path in a hashmap, with each node's entry removed again on the way back up.",
+ "function": {
+  "name": "countPathSums",
+  "returns": "long",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   },
+   {
+    "name": "target",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Fix the deepest node of a path. Where can the path have started?",
+  "Along the route from the root to this node, what would you need to know about the running totals above you?",
+  "A hashmap of those totals helps, but the route changes as you walk. What has to happen when you step back up?"
+ ],
+ "trigger": "“Count paths with a given sum” → prefix sums in a map, added when you step down and removed when you step back."
+}

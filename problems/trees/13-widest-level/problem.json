@@ -1,0 +1,26 @@
+{
+ "slug": "widest-level",
+ "topic": "trees",
+ "stage": 1,
+ "order": 13,
+ "title": "The Widest Level",
+ "difficulty": "Medium",
+ "whatsNew": "Number the positions as in a full tree (children of i at 2i and 2i+1); a level's width is last − first + 1, so the gaps count.",
+ "function": {
+  "name": "maxWidth",
+  "returns": "long",
+  "params": [
+   {
+    "name": "root",
+    "type": "TreeNode"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Counting the nodes on a level is not the same as its width. What is being left out?",
+  "If you give the root position 0 and say a node at position p has children at 2p and 2p+1, what is a level's width?",
+  "Those numbers double every level. What can you subtract, once per level, to keep them small?"
+ ],
+ "trigger": "“Width of a level, gaps included” → give nodes positions in a full tree and subtract the first of each level."
+}
