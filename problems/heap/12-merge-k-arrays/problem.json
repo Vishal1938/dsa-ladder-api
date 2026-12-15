@@ -1,0 +1,26 @@
+{
+ "slug": "merge-k-arrays",
+ "topic": "heap",
+ "stage": 2,
+ "order": 12,
+ "title": "Merge Many Sorted Lists",
+ "difficulty": "Medium",
+ "whatsNew": "A heap holding the current front of each list, so each value costs log k rather than k.",
+ "function": {
+  "name": "mergeKArrays",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "arrays",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The next value of the answer is the front of one of the lists. How many candidates is that?",
+  "After taking one, how does the set of candidates change?",
+  "Merging two lists at a time is easy — what does it cost you when there are ten thousand of them?"
+ ],
+ "trigger": "“Merge k sorted things” → a heap of the k fronts."
+}

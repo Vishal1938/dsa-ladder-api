@@ -1,0 +1,34 @@
+{
+ "slug": "happy-string",
+ "topic": "heap",
+ "stage": 1,
+ "order": 8,
+ "title": "Never Three in a Row",
+ "difficulty": "Medium",
+ "whatsNew": "Take the letter with the most left, unless using it would make three in a row — then take the next best.",
+ "function": {
+  "name": "longestHappy",
+  "returns": "String",
+  "params": [
+   {
+    "name": "a",
+    "type": "int"
+   },
+   {
+    "name": "b",
+    "type": "int"
+   },
+   {
+    "name": "c",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which kind is most at risk of being left over at the end?",
+  "What should you check before placing the kind you have most of?",
+  "When is it time to stop, even with flowers still in the bucket?"
+ ],
+ "trigger": "“No three equal in a row” → take the commonest, falling back to the next when it would make a triple."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "course-deadlines",
+ "topic": "heap",
+ "stage": 3,
+ "order": 19,
+ "title": "How Many Courses Fit",
+ "difficulty": "Hard",
+ "whatsNew": "Go through the deadlines in order and, whenever the total runs over, drop the longest course taken so far.",
+ "function": {
+  "name": "maxCourses",
+  "returns": "int",
+  "params": [
+   {
+    "name": "courses",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "In what order is it safe to consider the courses? What would a valid timetable look like if you sorted them?",
+  "Suppose you have taken some courses and the next one pushes you past its deadline. Does giving it up help most?",
+  "If instead you drop one of the courses already taken, which one buys you the most time, and what does the count do?"
+ ],
+ "trigger": "“Fit as many deadline jobs as possible” → sort by deadline and undo the longest when you overrun."
+}

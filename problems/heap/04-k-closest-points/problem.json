@@ -1,0 +1,30 @@
+{
+ "slug": "k-closest-points",
+ "topic": "heap",
+ "stage": 0,
+ "order": 4,
+ "title": "The k Nearest Sites",
+ "difficulty": "Medium",
+ "whatsNew": "A max-heap of size k, so the farthest of the k kept is the one that leaves.",
+ "function": {
+  "name": "kClosest",
+  "returns": "int[][]",
+  "params": [
+   {
+    "name": "points",
+    "type": "int[][]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Comparing distances needs no square root. What can you compare instead?",
+  "If you are holding the k nearest found so far and a new site arrives, which of the k + 1 is certainly not needed?",
+  "Which end of your k sites do you therefore need to reach quickly?"
+ ],
+ "trigger": "“k closest / k smallest by a score” → a heap of size k ordered so the worst kept item is on top."
+}

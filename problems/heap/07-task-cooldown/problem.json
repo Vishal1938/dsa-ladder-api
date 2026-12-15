@@ -1,0 +1,30 @@
+{
+ "slug": "task-cooldown",
+ "topic": "heap",
+ "stage": 1,
+ "order": 7,
+ "title": "Jobs With a Cooldown",
+ "difficulty": "Medium",
+ "whatsNew": "The commonest job decides the schedule: it sets a frame of (maxCount − 1) gaps that everything else fills.",
+ "function": {
+  "name": "leastIntervals",
+  "returns": "int",
+  "params": [
+   {
+    "name": "tasks",
+    "type": "char[]"
+   },
+   {
+    "name": "n",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which kind of job is the hardest to fit in, and why?",
+  "Think of the commonest job laid out with exactly n minutes between its runs. How many minutes does that frame span, and what can go in the gaps?",
+  "What if there are so many other jobs that the gaps overflow?"
+ ],
+ "trigger": "“Same item needs a cooldown” → count the commonest, lay out its frame, fill the gaps."
+}

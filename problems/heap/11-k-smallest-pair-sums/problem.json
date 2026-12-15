@@ -1,0 +1,34 @@
+{
+ "slug": "k-smallest-pair-sums",
+ "topic": "heap",
+ "stage": 2,
+ "order": 11,
+ "title": "The k Smallest Pair Sums",
+ "difficulty": "Medium",
+ "whatsNew": "Only n of the n·m pairs can be next: start with each a paired to b's front, and step that b along when a pair is taken.",
+ "function": {
+  "name": "kSmallestPairs",
+  "returns": "List<List<Integer>>",
+  "params": [
+   {
+    "name": "a",
+    "type": "int[]"
+   },
+   {
+    "name": "b",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "There can be ten billion pairs. How many of them could possibly be the very cheapest?",
+  "Once you have taken the pair (i, j), which pair becomes a candidate that was not one before?",
+  "What should the collection of candidates be, so the cheapest is always to hand?"
+ ],
+ "trigger": "“k smallest combinations of two sorted lists” → a heap of candidates, each taken pair pushing its successor."
+}

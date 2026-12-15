@@ -1,0 +1,35 @@
+{
+ "slug": "hire-workers",
+ "topic": "heap",
+ "stage": 3,
+ "order": 21,
+ "title": "Cheapest Team of k",
+ "difficulty": "Hard",
+ "whatsNew": "Sort by what each worker charges per unit of work; for each rate, keep the k smallest workloads in a max-heap.",
+ "function": {
+  "name": "minHireCost",
+  "returns": "double",
+  "params": [
+   {
+    "name": "quality",
+    "type": "int[]"
+   },
+   {
+    "name": "wage",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "One shared rate has to satisfy everybody hired. What does each worker demand of that rate?",
+  "So, for a team, which worker decides the rate, and what is the total pay in terms of that rate?",
+  "If you fix the worker who sets the rate, who else may be hired, and which of them do you want?"
+ ],
+ "trigger": "“One shared rate, pick k” → sort by each item's required rate and keep the k cheapest of the rest.",
+ "compare": "FLOAT"
+}

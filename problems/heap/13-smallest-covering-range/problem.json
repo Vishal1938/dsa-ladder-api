@@ -1,0 +1,26 @@
+{
+ "slug": "smallest-covering-range",
+ "topic": "heap",
+ "stage": 2,
+ "order": 13,
+ "title": "The Tightest Covering Range",
+ "difficulty": "Hard",
+ "whatsNew": "One pointer per list in a min-heap plus the largest value in play: the window is [heap top, that largest].",
+ "function": {
+  "name": "smallestRange",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "lists",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "A window has to contain a value from each list. Given its start, what is the best possible end?",
+  "If you hold one value from every list, what are the ends of the window they form?",
+  "To make the window tighter you must move one of the values. Which one, and why is there no choice?"
+ ],
+ "trigger": "“Smallest window covering one item from each list” → a heap of one pointer per list, advancing the smallest."
+}

@@ -1,0 +1,38 @@
+{
+ "slug": "running-median",
+ "topic": "heap",
+ "stage": 2,
+ "order": 10,
+ "title": "Median of a Stream",
+ "difficulty": "Hard",
+ "whatsNew": "Two heaps: a max-heap for the lower half and a min-heap for the upper half, kept within one of each other.",
+ "design": {
+  "className": "MedianFinder",
+  "constructor": [],
+  "methods": [
+   {
+    "name": "addNum",
+    "returns": "void",
+    "params": [
+     {
+      "name": "num",
+      "type": "int"
+     }
+    ]
+   },
+   {
+    "name": "findMedian",
+    "returns": "double",
+    "params": []
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Sorting everything on every question works. Which part of the order do you actually need?",
+  "If you could always see the largest of the smaller half and the smallest of the larger half, could you answer?",
+  "What has to be true about the two halves' sizes, and how do you restore it after an insert?"
+ ],
+ "trigger": "“Median / middle of a growing stream” → one heap for each half, kept balanced.",
+ "compare": "FLOAT"
+}

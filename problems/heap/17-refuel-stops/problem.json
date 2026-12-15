@@ -1,0 +1,34 @@
+{
+ "slug": "refuel-stops",
+ "topic": "heap",
+ "stage": 3,
+ "order": 17,
+ "title": "Fewest Refuelling Stops",
+ "difficulty": "Hard",
+ "whatsNew": "Drive past the stations remembering their fuel in a max-heap, and only refuel — from the biggest — when you would otherwise stop.",
+ "function": {
+  "name": "minRefuelStops",
+  "returns": "int",
+  "params": [
+   {
+    "name": "target",
+    "type": "int"
+   },
+   {
+    "name": "startFuel",
+    "type": "int"
+   },
+   {
+    "name": "stations",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "You never have to decide at a station whether to fill up there and then. Why not?",
+  "Suppose you are about to run out. Of all the stations you have driven past, which one do you wish you had used?",
+  "So what should you be carrying as you drive, and when do you reach into it?"
+ ],
+ "trigger": "“Fewest top-ups to get somewhere” → pass everything by, heap what you skipped, take the best only when stuck."
+}
