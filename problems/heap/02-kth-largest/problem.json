@@ -1,0 +1,30 @@
+{
+ "slug": "kth-largest",
+ "topic": "heap",
+ "stage": 0,
+ "order": 2,
+ "title": "The k-th Largest Reading",
+ "difficulty": "Medium",
+ "whatsNew": "A MIN-heap holding only k values: once it is full, its top is the k-th largest.",
+ "function": {
+  "name": "kthLargest",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Sorting everything answers it. Which part of that work is wasted if k is small?",
+  "Suppose you keep only k values as you walk the list. Which k should they be?",
+  "If you are holding the k largest so far, which one of them is the answer, and which should leave when a new value arrives?"
+ ],
+ "trigger": "“k-th largest / k smallest” → a heap holding only k items, with the losing end on top."
+}

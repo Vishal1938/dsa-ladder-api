@@ -1,0 +1,26 @@
+{
+ "slug": "smash-stones",
+ "topic": "heap",
+ "stage": 0,
+ "order": 1,
+ "title": "Smash the Two Heaviest",
+ "difficulty": "Easy",
+ "whatsNew": "Simulate with a max-heap: take the two heaviest, put the difference back if it is not zero.",
+ "function": {
+  "name": "lastStone",
+  "returns": "int",
+  "params": [
+   {
+    "name": "stones",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which two blocks does the next smash involve, and how would you get hold of them quickly?",
+  "After a smash, what goes back into the yard?",
+  "When does the process stop, and what are the two possible endings?"
+ ],
+ "trigger": "“Repeatedly take the largest (and modify)” → keep everything in a max-heap."
+}

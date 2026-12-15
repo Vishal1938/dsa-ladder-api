@@ -1,0 +1,34 @@
+{
+ "slug": "best-subsequence-score",
+ "topic": "heap",
+ "stage": 3,
+ "order": 20,
+ "title": "Best Sum Times Smallest",
+ "difficulty": "Medium",
+ "whatsNew": "Walk the second list from the biggest down, so the value in hand is the minimum, and keep the k largest first-list values in a min-heap.",
+ "function": {
+  "name": "maxScore",
+  "returns": "long",
+  "params": [
+   {
+    "name": "a",
+    "type": "int[]"
+   },
+   {
+    "name": "b",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Whoever has the smallest reliability on the team fixes the multiplier. What is left to decide after that?",
+  "If you go through the pool from the most reliable downwards, what can you say about the person you have just reached?",
+  "Among everyone at least that reliable, which k outputs do you want, and which one should leave when a better arrives?"
+ ],
+ "trigger": "“Maximise a sum times a minimum” → sort by the minimum's field and keep the best k of the other."
+}

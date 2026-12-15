@@ -1,0 +1,26 @@
+{
+ "slug": "cpu-order",
+ "topic": "heap",
+ "stage": 3,
+ "order": 14,
+ "title": "Which Job Runs Next",
+ "difficulty": "Medium",
+ "whatsNew": "Sort by arrival, let everything that has arrived wait in a heap, and jump the clock forward when nothing has.",
+ "function": {
+  "name": "cpuOrder",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "tasks",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "At the moment the processor frees up, which jobs are candidates?",
+  "That set grows as the clock advances. What structure gives you the shortest of it cheaply?",
+  "What should happen when the processor is free but nothing has arrived yet?"
+ ],
+ "trigger": "“Serve whatever has arrived, best first” → sort by arrival time and keep the arrivals in a heap."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "rope-join-cost",
+ "topic": "heap",
+ "stage": 1,
+ "order": 9,
+ "title": "Cheapest Way to Join the Ropes",
+ "difficulty": "Medium",
+ "whatsNew": "Always join the two shortest pieces, and put the join back in with the rest.",
+ "function": {
+  "name": "minJoinCost",
+  "returns": "long",
+  "params": [
+   {
+    "name": "ropes",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Every splice pays for both pieces. A piece spliced early is therefore paid for how many times?",
+  "So which two pieces should you splice first?",
+  "The piece you create has to take part in later splices too. Where does it belong?"
+ ],
+ "trigger": "“Repeatedly combine two items, paying their sum” → a min-heap, joining the two smallest."
+}

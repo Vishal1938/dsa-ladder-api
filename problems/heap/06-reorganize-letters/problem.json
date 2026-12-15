@@ -1,0 +1,26 @@
+{
+ "slug": "reorganize-letters",
+ "topic": "heap",
+ "stage": 1,
+ "order": 6,
+ "title": "No Two Neighbours Alike",
+ "difficulty": "Medium",
+ "whatsNew": "Always place the commonest letter that is not the one you just placed.",
+ "function": {
+  "name": "reorganize",
+  "returns": "String",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which letter is the one that causes trouble, and what does that say about where it has to go?",
+  "At each position you want the commonest letter that is not the previous one. How do you get it quickly?",
+  "When is it simply impossible, and how would your method notice?"
+ ],
+ "trigger": "“Spread equal items apart” → repeatedly take the commonest one that is not the last placed."
+}

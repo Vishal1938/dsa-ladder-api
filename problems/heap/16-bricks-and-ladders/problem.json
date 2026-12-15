@@ -1,0 +1,34 @@
+{
+ "slug": "bricks-and-ladders",
+ "topic": "heap",
+ "stage": 3,
+ "order": 16,
+ "title": "Bricks or a Ladder",
+ "difficulty": "Medium",
+ "whatsNew": "Spend ladders on the biggest climbs by keeping the laddered climbs in a min-heap and paying the smallest with bricks.",
+ "function": {
+  "name": "furthestBuilding",
+  "returns": "int",
+  "params": [
+   {
+    "name": "heights",
+    "type": "int[]"
+   },
+   {
+    "name": "bricks",
+    "type": "int"
+   },
+   {
+    "name": "ladders",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Ladders do not care how big a climb is. Which climbs are they worth saving for?",
+  "You only learn a climb is small once you have met a bigger one later. Can a decision be changed afterwards?",
+  "If you have used all the ladders and meet a bigger climb, which of your laddered climbs should be paid for with bricks instead?"
+ ],
+ "trigger": "“Spend a limited number of free passes on the biggest costs” → heap the passes used and swap the smallest out."
+}

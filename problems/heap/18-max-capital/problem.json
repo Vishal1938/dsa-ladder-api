@@ -1,0 +1,38 @@
+{
+ "slug": "max-capital",
+ "topic": "heap",
+ "stage": 3,
+ "order": 18,
+ "title": "Pick the Best Projects",
+ "difficulty": "Hard",
+ "whatsNew": "Sort projects by what they cost to start, unlock everything affordable into a max-heap of profits, and take the best.",
+ "function": {
+  "name": "maxCapital",
+  "returns": "long",
+  "params": [
+   {
+    "name": "k",
+    "type": "int"
+   },
+   {
+    "name": "w",
+    "type": "int"
+   },
+   {
+    "name": "profits",
+    "type": "int[]"
+   },
+   {
+    "name": "capital",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "At any moment, which projects are available, and what happens to that set as the capital grows?",
+  "Among the available ones, which should the fund pick, and does picking it ever make a later pick impossible?",
+  "In what order should the projects be considered so that the available set only ever grows?"
+ ],
+ "trigger": "“Unlock options as a budget grows, take the best” → sort by requirement, heap the unlocked by value."
+}

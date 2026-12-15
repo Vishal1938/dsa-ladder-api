@@ -1,0 +1,41 @@
+{
+ "slug": "kth-largest-stream",
+ "topic": "heap",
+ "stage": 0,
+ "order": 3,
+ "title": "k-th Largest as Scores Arrive",
+ "difficulty": "Easy",
+ "whatsNew": "The same size-k min-heap, kept alive between calls instead of rebuilt.",
+ "design": {
+  "className": "KthLargest",
+  "constructor": [
+   {
+    "name": "k",
+    "type": "int"
+   },
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ],
+  "methods": [
+   {
+    "name": "add",
+    "returns": "int",
+    "params": [
+     {
+      "name": "val",
+      "type": "int"
+     }
+    ]
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Re-sorting the whole board on every result works. What does it repeat that it already knew?",
+  "Which scores could ever become the answer later, and which can be thrown away for good?",
+  "If you keep exactly k scores between calls, what does a new score have to do to get in?"
+ ],
+ "trigger": "“k-th largest of a growing stream” → keep a size-k heap alive across the calls."
+}

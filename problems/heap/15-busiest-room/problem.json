@@ -1,0 +1,30 @@
+{
+ "slug": "busiest-room",
+ "topic": "heap",
+ "stage": 3,
+ "order": 15,
+ "title": "The Busiest Room",
+ "difficulty": "Hard",
+ "whatsNew": "Two heaps: free rooms by number and busy rooms by when they free up, with a delayed booking keeping its length.",
+ "function": {
+  "name": "busiestRoom",
+  "returns": "int",
+  "params": [
+   {
+    "name": "n",
+    "type": "int"
+   },
+   {
+    "name": "meetings",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Bookings have to be handled in start order. What do you need to know at each one?",
+  "Two different questions come up: which rooms are free, and which frees up soonest. Can one structure answer both well?",
+  "A delayed booking does not get shortened. What exactly does it occupy, and until when?"
+ ],
+ "trigger": "“Assign arrivals to the first free server” → a heap of free ones and a heap of busy ones by release time."
+}

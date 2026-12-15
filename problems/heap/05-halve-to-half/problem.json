@@ -1,0 +1,26 @@
+{
+ "slug": "halve-to-half",
+ "topic": "heap",
+ "stage": 0,
+ "order": 5,
+ "title": "Halve the Biggest Load",
+ "difficulty": "Medium",
+ "whatsNew": "Each step halves the current largest value, so the heap has to be re-ordered after every change.",
+ "function": {
+  "name": "minHalvings",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "One move reduces the total by half of whatever job you picked. Which job gives you the biggest reduction?",
+  "After a job is halved it may still be the biggest. What does that mean for how you store the jobs?",
+  "Halves need not be whole numbers; what should you keep the loads in?"
+ ],
+ "trigger": "“Repeatedly change the largest item until a total is reached” → a max-heap, pushing the changed value back."
+}
