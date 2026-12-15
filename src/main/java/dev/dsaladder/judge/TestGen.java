@@ -764,6 +764,19 @@ public final class TestGen {
                 }
                 return l;
             }
+            case "meetings": {
+                // [start, end] pairs whose starts strictly increase, so they are all different, and whose lengths
+                // may run well past the next start, which is what makes rooms pile up.
+                int q = i(m, "q", 1), maxGap = Math.max(1, i(m, "maxGap", 1));
+                int minLen = Math.max(1, i(m, "minLen", 1)), maxLen = Math.max(minLen, i(m, "maxLen", 10));
+                List<Object> l = new ArrayList<>(q);
+                long at = 0;
+                for (int k = 0; k < q; k++) {
+                    at += 1 + r.nextInt(maxGap);
+                    l.add(List.of(at, at + minLen + r.nextInt(maxLen - minLen + 1)));
+                }
+                return l;
+            }
             case "intervals": {
                 int q = i(m, "q", 1), maxT = i(m, "maxTime", 100);
                 List<Object> l = new ArrayList<>(q);

@@ -76,6 +76,8 @@ built from its own `"treeSeed"`, so two arguments can describe the same tree) al
 the format `toTreeNode` reads: children of a null are not listed and trailing nulls are trimmed, so a skewed tree of
 10^5 nodes is ~2 * 10^5 entries. `treeValue` (`"of"`: a tree argument's index, `"exists"`: the probability the value is
 in that tree, plus `"min"`/`"max"` to draw a missing one from) picks a node value to pass as `p`, `q` or a target.
+`meetings` (`"q"`, `"maxGap"`, `"minLen"`, `"maxLen"`) gives `[start, end]` pairs whose starts strictly increase — so
+they are all distinct — and whose lengths may reach past the next start, for the "book a room" scheduling problems.
 
 ## Rules of thumb for a good ladder
 
