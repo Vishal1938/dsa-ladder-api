@@ -1,0 +1,30 @@
+{
+ "slug": "row-range-queries",
+ "topic": "prefix-sum",
+ "stage": 2,
+ "order": 24,
+ "title": "Sums Along One Row",
+ "difficulty": "Easy",
+ "whatsNew": "A bridge to Grid Region Sums: one 1D prefix per row already answers questions about a single row's segment.",
+ "function": {
+  "name": "rowSegmentSums",
+  "returns": "long[]",
+  "params": [
+   {
+    "name": "grid",
+    "type": "int[][]"
+   },
+   {
+    "name": "queries",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Every question stays inside one row. Does a question about row 3 tell you anything about row 4?",
+  "What would you build for a single row, if every question were about that row?",
+  "How many of those do you need, and when should you build them?"
+ ],
+ "trigger": "“Range sums inside one row” → a prefix array per row, built once."
+}

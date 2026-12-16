@@ -1,0 +1,30 @@
+{
+ "slug": "range-product-sign",
+ "topic": "prefix-sum",
+ "stage": 4,
+ "order": 40,
+ "title": "Sign of a Range Product",
+ "difficulty": "Medium",
+ "whatsNew": "A product cannot be undone once a zero appears, but its SIGN can: prefix COUNTS of zeros and of negatives answer every range.",
+ "function": {
+  "name": "rangeProductSign",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "queries",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Multiplying a range out is hopeless, and dividing one prefix product by another breaks. Why exactly?",
+  "What makes a product zero, and what makes it negative? Do you need the sizes of the numbers for either?",
+  "Both of those are “how many in this range”, which you have already built before."
+ ],
+ "trigger": "“Sign of a range product” → prefix counts of zeros and of negative factors."
+}

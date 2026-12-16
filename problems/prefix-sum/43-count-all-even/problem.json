@@ -1,0 +1,26 @@
+{
+ "slug": "count-all-even",
+ "topic": "prefix-sum",
+ "stage": 4,
+ "order": 43,
+ "title": "Count the All-Even Stretches",
+ "difficulty": "Medium",
+ "whatsNew": "Same mask idea as Even Vowels Longest, but COUNT the stretches instead of measuring the longest, so the map holds how often each mask appeared.",
+ "function": {
+  "name": "countAllEven",
+  "returns": "long",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "For one letter, what has to be true of its count at the two ends of a balancing stretch?",
+  "Ten letters means ten such facts. How do you carry all of them in one value?",
+  "Counting rather than measuring: what do you store against each value you have seen?"
+ ],
+ "trigger": "“Every letter an even number of times” → a parity mask, with a count of how often each mask occurred."
+}

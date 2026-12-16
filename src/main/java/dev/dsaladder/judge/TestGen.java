@@ -742,9 +742,39 @@ public final class TestGen {
                 }
                 return l;
             }
+            case "rowRanges": {
+                // [row, c1, c2] with c1 <= c2: one segment of one row, for the "a 1D prefix per row" problems
+                List<?> rowGrid = (List<?>) prev.get(i(m, "of", 0));
+                int gridRows = rowGrid.size(), gridCols = lengthOf(rowGrid.get(0)), rowQ = i(m, "q", 1);
+                List<Object> rowOut = new ArrayList<>(rowQ);
+                boolean rowWide = Boolean.TRUE.equals(m.get("wide"));
+                for (int k = 0; k < rowQ; k++) {
+                    int c1 = rowWide ? r.nextInt(Math.max(1, gridCols / 10)) : r.nextInt(gridCols);
+                    int c2 = rowWide ? gridCols - 1 - r.nextInt(Math.max(1, gridCols / 10)) : r.nextInt(gridCols);
+                    rowOut.add(List.of((long) r.nextInt(gridRows), (long) Math.min(c1, c2), (long) Math.max(c1, c2)));
+                }
+                return rowOut;
+            }
+            case "rectUpdates": {
+                // [r1, c1, r2, c2, v] over an explicit rows x cols grid, for 2D difference arrays, which have
+                // no grid argument to measure.
+                int upRows = i(m, "rows", 1), upCols = i(m, "cols", 1), upQ = i(m, "q", 1);
+                boolean upWide = Boolean.TRUE.equals(m.get("wide"));
+                List<Object> upOut = new ArrayList<>(upQ);
+                for (int k = 0; k < upQ; k++) {
+                    int r1 = upWide ? r.nextInt(Math.max(1, upRows / 10)) : r.nextInt(upRows);
+                    int r2 = upWide ? upRows - 1 - r.nextInt(Math.max(1, upRows / 10)) : r.nextInt(upRows);
+                    int c1 = upWide ? r.nextInt(Math.max(1, upCols / 10)) : r.nextInt(upCols);
+                    int c2 = upWide ? upCols - 1 - r.nextInt(Math.max(1, upCols / 10)) : r.nextInt(upCols);
+                    upOut.add(List.of((long) Math.min(r1, r2), (long) Math.min(c1, c2), (long) Math.max(r1, r2),
+                            (long) Math.max(c1, c2), between(r, i(m, "min", 0), i(m, "max", 0))));
+                }
+                return upOut;
+            }
             case "rects": {
                 List<?> grid = (List<?>) prev.get(i(m, "of", 0));
-                int rows = grid.size(), cols = ((List<?>) grid.get(0)).size(), q = i(m, "q", 1);
+                // lengthOf, so a grid whose rows are strings (a char[][] from wordArray) works too
+                int rows = grid.size(), cols = lengthOf(grid.get(0)), q = i(m, "q", 1);
                 List<Object> l = new ArrayList<>(q);
                 boolean wide = Boolean.TRUE.equals(m.get("wide"));
                 for (int k = 0; k < q; k++) {

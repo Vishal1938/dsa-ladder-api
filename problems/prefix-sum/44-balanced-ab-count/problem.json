@@ -1,0 +1,26 @@
+{
+ "slug": "balanced-ab-count",
+ "topic": "prefix-sum",
+ "stage": 5,
+ "order": 44,
+ "title": "As Many A's as B's",
+ "difficulty": "Medium",
+ "whatsNew": "Mixed review: the same ±1 transform and map of counts as Count the Even Splits, with a third letter that simply leaves the balance alone.",
+ "function": {
+  "name": "countBalancedAB",
+  "returns": "long",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "What single running number could capture “A is this far ahead”?",
+  "What should a let do to that number?",
+  "Two positions where that number is the same say what about the rallies between them?"
+ ],
+ "trigger": "“Equally many of two things, a third irrelevant” → ±1 and 0, then count the repeats of each running total."
+}

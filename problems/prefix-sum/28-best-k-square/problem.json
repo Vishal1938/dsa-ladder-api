@@ -1,0 +1,30 @@
+{
+ "slug": "best-k-square",
+ "topic": "prefix-sum",
+ "stage": 2,
+ "order": 28,
+ "title": "Best Square Block",
+ "difficulty": "Medium",
+ "whatsNew": "Best K Window in two dimensions, and a bridge to Largest Square Budget: each k by k block's total is one four-corner lookup.",
+ "function": {
+  "name": "bestSquareSum",
+  "returns": "long",
+  "params": [
+   {
+    "name": "grid",
+    "type": "int[][]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "How many k by k blocks are there, and what do you need from each one?",
+  "In one dimension, a window's total was the difference of two prefix values. What is the two-dimensional version?",
+  "Does the sign of the values change which blocks you have to look at?"
+ ],
+ "trigger": "“Best fixed-size block in a grid” → a 2D prefix, then one lookup per block."
+}

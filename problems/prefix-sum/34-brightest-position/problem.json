@@ -1,0 +1,26 @@
+{
+ "slug": "brightest-position",
+ "topic": "prefix-sum",
+ "stage": 3,
+ "order": 34,
+ "title": "The Brightest Spot",
+ "difficulty": "Medium",
+ "whatsNew": "A difference array with no array behind it: the coordinates are far too large, so keep only the positions where the brightness changes.",
+ "function": {
+  "name": "brightestPosition",
+  "returns": "long",
+  "params": [
+   {
+    "name": "lamps",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "A lamp lights a range. What are the only two positions where its contribution changes?",
+  "The street is far too long for one slot per position. What is there instead only a few of?",
+  "Once the change points are in order, how do you walk them, and which one do you report on a tie?"
+ ],
+ "trigger": "“Overlapping ranges on a huge line” → collect the change points, sort them, sweep."
+}

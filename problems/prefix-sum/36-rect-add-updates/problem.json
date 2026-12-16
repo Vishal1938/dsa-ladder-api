@@ -1,0 +1,34 @@
+{
+ "slug": "rect-add-updates",
+ "topic": "prefix-sum",
+ "stage": 3,
+ "order": 36,
+ "title": "Rectangle Add Updates",
+ "difficulty": "Medium",
+ "whatsNew": "Stage 2 and stage 3 together: a two-dimensional difference array, where each rectangle touches four corners and two prefix passes rebuild the grid.",
+ "function": {
+  "name": "apply2DAdds",
+  "returns": "long[][]",
+  "params": [
+   {
+    "name": "rows",
+    "type": "int"
+   },
+   {
+    "name": "cols",
+    "type": "int"
+   },
+   {
+    "name": "updates",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "In one dimension a range add needed two marks. How many corners does a rectangle need?",
+  "After marking the corners, one prefix pass is not enough. What is the second pass over?",
+  "Which corner marks cancel the overshoot, and what sign do they take?"
+ ],
+ "trigger": "“Add to many rectangles, then read the grid” → a 2D difference array and two prefix passes."
+}

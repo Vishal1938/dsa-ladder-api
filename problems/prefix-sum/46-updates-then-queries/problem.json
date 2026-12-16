@@ -1,0 +1,34 @@
+{
+ "slug": "updates-then-queries",
+ "topic": "prefix-sum",
+ "stage": 5,
+ "order": 46,
+ "title": "Adjust, Then Total",
+ "difficulty": "Medium",
+ "whatsNew": "Mixed review: Range Add Updates to build the array, then Range Sum Queries on top of it — a difference array, then a prefix sum of the result.",
+ "function": {
+  "name": "updatesThenQueries",
+  "returns": "long[]",
+  "params": [
+   {
+    "name": "n",
+    "type": "int"
+   },
+   {
+    "name": "updates",
+    "type": "int[][]"
+   },
+   {
+    "name": "queries",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The instructions all come before the questions. Does that let you treat them as two separate jobs?",
+  "Which earlier rung writes to ranges, and which one reads from them?",
+  "What do you have to build between the two, and how many passes is that?"
+ ],
+ "trigger": "“Range writes, then range reads” → a difference array to settle the values, then prefix sums over them."
+}

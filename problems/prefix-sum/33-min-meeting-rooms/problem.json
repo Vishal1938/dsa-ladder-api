@@ -1,0 +1,26 @@
+{
+ "slug": "min-meeting-rooms",
+ "topic": "prefix-sum",
+ "stage": 3,
+ "order": 33,
+ "title": "How Many Rooms Are Needed",
+ "difficulty": "Medium",
+ "whatsNew": "Same peak-overlap question as Peak Visitors, but the times are far too large for an array, so sort the +1 and −1 events instead.",
+ "function": {
+  "name": "minRooms",
+  "returns": "int",
+  "params": [
+   {
+    "name": "meetings",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "How many rooms are in use at one instant, and what does the answer have to do with that?",
+  "Peak Visitors marked every minute in an array. Why can that not work here?",
+  "You only care about the moments when the count changes. Which moments are those?"
+ ],
+ "trigger": "“Peak overlap with huge times” → sort the start and end events instead of filling an array."
+}

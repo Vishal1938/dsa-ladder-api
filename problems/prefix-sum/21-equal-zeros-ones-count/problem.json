@@ -1,0 +1,26 @@
+{
+ "slug": "equal-zeros-ones-count",
+ "topic": "prefix-sum",
+ "stage": 1,
+ "order": 21,
+ "title": "Count the Even Splits",
+ "difficulty": "Medium",
+ "whatsNew": "Same ±1 transform as Balanced Moves, but COUNT the balanced stretches instead of measuring the longest, so the map holds counts again.",
+ "function": {
+  "name": "countEqual01",
+  "returns": "long",
+  "params": [
+   {
+    "name": "bits",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "“Equally many of each” is awkward to count directly. What could you add up instead so that it becomes one number?",
+  "If a sound item counts as +1 and a faulty one as −1, what is true of an even run?",
+  "Which earlier rung counted runs adding to zero?"
+ ],
+ "trigger": "“Equally many of two kinds” → count one as +1 and the other as −1, then count runs summing to zero."
+}

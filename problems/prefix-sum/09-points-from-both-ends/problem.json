@@ -1,0 +1,30 @@
+{
+ "slug": "points-from-both-ends",
+ "topic": "prefix-sum",
+ "stage": 0,
+ "order": 9,
+ "title": "Cards From Both Ends",
+ "difficulty": "Medium",
+ "whatsNew": "New shape: the run you keep is at the two ENDS, not in the middle — i cards off the left and k − i off the right, each total a prefix or a suffix sum.",
+ "function": {
+  "name": "maxEndsScore",
+  "returns": "long",
+  "params": [
+   {
+    "name": "cards",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Whatever the player does, how many cards come off the left and how many off the right?",
+  "How many different left/right splits are there, and how quickly can you score one of them?",
+  "What is the total of the first i cards, and of the last k − i?"
+ ],
+ "trigger": "“Take k items from either end” → try every split, with a prefix sum and a suffix sum."
+}

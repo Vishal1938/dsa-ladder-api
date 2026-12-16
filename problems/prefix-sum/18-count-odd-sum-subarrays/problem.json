@@ -1,0 +1,26 @@
+{
+ "slug": "count-odd-sum-subarrays",
+ "topic": "prefix-sum",
+ "stage": 1,
+ "order": 18,
+ "title": "Runs With an Odd Total",
+ "difficulty": "Medium",
+ "whatsNew": "Same parity counting as Even Sum Subarrays, except the two running totals now have to be of OPPOSITE parity.",
+ "function": {
+  "name": "countOddSums",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "A run's total is one running total minus another. When is such a difference odd?",
+  "So you do not need the running totals themselves — what do you need instead?",
+  "If you know how many running totals are even and how many are odd, how many pairs give an odd difference?"
+ ],
+ "trigger": "“Odd / even total over a run” → count the running totals of each parity and pair them off."
+}

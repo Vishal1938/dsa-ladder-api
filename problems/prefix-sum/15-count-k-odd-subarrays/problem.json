@@ -1,0 +1,30 @@
+{
+ "slug": "count-k-odd-subarrays",
+ "topic": "prefix-sum",
+ "stage": 1,
+ "order": 15,
+ "title": "Runs With k Odd Readings",
+ "difficulty": "Medium",
+ "whatsNew": "Same as Count Sum K once you transform first: odd becomes 1 and even becomes 0, so “exactly k odd readings” turns into “sum k”.",
+ "function": {
+  "name": "countWithKOdd",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Does the actual size of a reading matter here, or only one fact about it?",
+  "If you replaced every reading by 0 or 1, which earlier rung would this become?",
+  "What should the running total mean once you have made that swap?"
+ ],
+ "trigger": "“Exactly k items with a property” → map the property to 1, everything else to 0, then count runs with sum k."
+}

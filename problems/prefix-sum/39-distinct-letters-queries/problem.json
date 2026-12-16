@@ -1,0 +1,30 @@
+{
+ "slug": "distinct-letters-queries",
+ "topic": "prefix-sum",
+ "stage": 4,
+ "order": 39,
+ "title": "Distinct Letters in a Range",
+ "difficulty": "Medium",
+ "whatsNew": "Same per-position counting as Vowel Count Queries, but with 26 prefix arrays at once, so a range can be asked which letters it contains at all.",
+ "function": {
+  "name": "distinctInRange",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   },
+   {
+    "name": "queries",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Vowel Count Queries counted positions with one property. How many properties are there here?",
+  "For a single letter, how would you tell whether it appears anywhere in l..r?",
+  "How much work is one question once you can answer that for one letter?"
+ ],
+ "trigger": "“Which of a small alphabet appears in this range?” → one prefix count per letter."
+}

@@ -938,6 +938,39 @@
       "note": "Remove the shortest subarray so total % p == 0. It's prefix mod + a map of last indexes."
      }
     ]
+   },
+   {
+    "name": "Mixed review",
+    "exam": [
+     {
+      "id": 2270,
+      "title": "Number of Ways to Split Array",
+      "slug": "number-of-ways-to-split-array",
+      "rating": 0,
+      "note": "The split walk again: one running prefix against the total."
+     },
+     {
+      "id": 1749,
+      "title": "Maximum Absolute Sum of Any Subarray",
+      "slug": "maximum-absolute-sum-of-any-subarray",
+      "rating": 0,
+      "note": "The largest prefix minus the smallest is the biggest swing either way."
+     },
+     {
+      "id": 1658,
+      "title": "Minimum Operations to Reduce X to Zero",
+      "slug": "minimum-operations-to-reduce-x-to-zero",
+      "rating": 0,
+      "note": "Taking from both ends: turn it round into the longest middle stretch summing to total - x."
+     },
+     {
+      "id": 2559,
+      "title": "Count Vowel Strings in Ranges",
+      "slug": "count-vowel-strings-in-ranges",
+      "rating": 0,
+      "note": "Prefix counts of a yes/no property, one word at a time."
+     }
+    ]
    }
   ]
  },

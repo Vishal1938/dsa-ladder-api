@@ -1,0 +1,31 @@
+{
+ "slug": "range-average-queries",
+ "topic": "prefix-sum",
+ "stage": 0,
+ "order": 3,
+ "title": "Range Average Queries",
+ "difficulty": "Easy",
+ "whatsNew": "Same as Range Sum Queries, but each answer is a mean: the range sum divided by how many numbers the range holds.",
+ "function": {
+  "name": "rangeAverages",
+  "returns": "double[]",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "queries",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which earlier rung already answers the sum of a range in constant time?",
+  "Once you have the sum of nums[l..r], what else do you need to turn it into an average?",
+  "How many numbers does the range l..r contain?"
+ ],
+ "trigger": "“Average over a range, many times” → prefix sums, then divide by the length.",
+ "compare": "FLOAT"
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "count-sum-k-binary",
+ "topic": "prefix-sum",
+ "stage": 1,
+ "order": 14,
+ "title": "Switches Adding to a Goal",
+ "difficulty": "Medium",
+ "whatsNew": "Same map of prefix counts as Count Sum K, with the values cut down to 0 and 1 — watch what happens when the goal is 0.",
+ "function": {
+  "name": "countBinarySum",
+  "returns": "long",
+  "params": [
+   {
+    "name": "bits",
+    "type": "int[]"
+   },
+   {
+    "name": "goal",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which earlier rung counted the runs adding to a given total, and does anything about it change here?",
+  "The running total only ever goes up by 0 or 1. Does that make the method simpler or just faster?",
+  "What does a goal of 0 ask for, and does your method still answer it?"
+ ],
+ "trigger": "“How many runs add up to the goal?” → a map counting how often each running total has been seen."
+}

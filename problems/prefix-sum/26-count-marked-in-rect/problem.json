@@ -1,0 +1,30 @@
+{
+ "slug": "count-marked-in-rect",
+ "topic": "prefix-sum",
+ "stage": 2,
+ "order": 26,
+ "title": "Count the Marked Cells",
+ "difficulty": "Medium",
+ "whatsNew": "Same four-corner lookup as Grid Region Sums, but the prefix counts a yes/no property rather than adding values.",
+ "function": {
+  "name": "countMarked",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "grid",
+    "type": "char[][]"
+   },
+   {
+    "name": "queries",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The cells hold letters, not numbers. What number could stand in for each one?",
+  "Once every cell is a 0 or a 1, which earlier rung answers a rectangle question?",
+  "Does anything about the four-corner formula change?"
+ ],
+ "trigger": "“How many cells in this rectangle satisfy X?” → a 2D prefix over 1 for yes and 0 for no."
+}
