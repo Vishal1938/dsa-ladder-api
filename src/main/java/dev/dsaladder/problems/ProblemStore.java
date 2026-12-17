@@ -5,6 +5,7 @@ import dev.dsaladder.judge.FunctionSpec;
 import dev.dsaladder.judge.Json;
 import dev.dsaladder.judge.Judge;
 import dev.dsaladder.judge.TestGen;
+import dev.dsaladder.judge.TestSuite;
 import dev.dsaladder.problems.ProblemModel.Example;
 import dev.dsaladder.problems.ProblemModel.ExamProblem;
 import dev.dsaladder.problems.ProblemModel.Problem;
@@ -15,8 +16,10 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.BitSet;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -39,9 +42,21 @@ public final class ProblemStore {
     private final List<Topic> topics = new ArrayList<>();
     private final Map<String, Problem> bySlug = new LinkedHashMap<>();
     private final List<String> errors = Collections.synchronizedList(new ArrayList<>());
+    private Path testsDir;
 
     public static ProblemStore load(Path root, Judge judge, int threads) throws IOException {
+        Path testsDir = Files.createTempDirectory("dsa-ladder-tests-");
+        testsDir.toFile().deleteOnExit();
+        return load(root, judge, threads, testsDir);
+    }
+
+    /**
+     * Loads every book and verifies it against its reference solutions. Each problem's full test suite is written
+     * under {@code testsDir} (see {@link TestSuite}); only the examples stay in memory.
+     */
+    public static ProblemStore load(Path root, Judge judge, int threads, Path testsDir) throws IOException {
         ProblemStore s = new ProblemStore();
+        s.testsDir = testsDir;
         s.loadTopics(root);
         List<Path> dirs = new ArrayList<>();
         for (Topic t : s.topics) {
@@ -113,47 +128,67 @@ public final class ProblemStore {
         String ref = Files.readString(dir.resolve("Solution.java"));
         Map<String, Object> tests = Json.obj(Json.parse(Files.readString(dir.resolve("tests.json"))));
 
-        List<Map<String, Object>> raw = new ArrayList<>(); // {args, expected?, hidden, explanation?}
+        // Hand-written cases keep their expected answers; generated ones only exist as JSON lines until the
+        // reference solution has answered them. Nothing large stays on the heap after this method.
+        List<String> argLines = new ArrayList<>();
+        BitSet hidden = new BitSet();
+        Map<Integer, Object> handExpected = new HashMap<>();
+        Map<Integer, String> explanations = new HashMap<>();
         for (Object o : Json.arr(tests.getOrDefault("examples", List.of()))) {
             Map<String, Object> m = Json.obj(o);
-            raw.add(Map.of("args", m.get("input"), "hidden", false, "expected", m.getOrDefault("output", Missing.M),
-                    "explanation", m.getOrDefault("explanation", "")));
+            if (m.containsKey("output")) handExpected.put(argLines.size(), m.get("output"));
+            explanations.put(argLines.size(), (String) m.getOrDefault("explanation", ""));
+            argLines.add(Json.stringify(m.get("input")));
         }
         for (Object o : Json.arr(tests.getOrDefault("tests", List.of()))) {
             Map<String, Object> m = Json.obj(o);
-            raw.add(Map.of("args", m.get("input"), "hidden", true, "expected", m.getOrDefault("output", Missing.M), "explanation", ""));
+            if (m.containsKey("output")) handExpected.put(argLines.size(), m.get("output"));
+            hidden.set(argLines.size());
+            argLines.add(Json.stringify(m.get("input")));
         }
         for (Object o : Json.arr(tests.getOrDefault("generated", List.of()))) {
-            for (List<Object> args : TestGen.expand(Json.obj(o))) raw.add(Map.of("args", args, "hidden", true, "expected", Missing.M, "explanation", ""));
+            for (List<Object> args : TestGen.expand(Json.obj(o))) {
+                hidden.set(argLines.size());
+                argLines.add(Json.stringify(args));
+            }
         }
+        tests = null;
+        int n = argLines.size();
+        Path suiteDir = testsDir.resolve(slug);
+        Path inputFile = TestSuite.writeInput(suiteDir, argLines);
+
         // Run the reference solution on everything: fills generated answers and verifies hand-written ones.
         Judge.Compiled c = judge.compile(fn, ref);
         if (!c.ok()) throw new IllegalStateException(slug + ": reference solution does not compile:\n" + c.output());
-        List<List<Object>> inputs = new ArrayList<>();
-        for (Map<String, Object> r : raw) inputs.add(Json.arr(r.get("args")));
-        Judge.RunOutput out = judge.run(c, inputs, Math.max(20_000, tl * 10));
+        Judge.RunOutput out = judge.run(c, inputFile, n, Math.max(20_000, tl * 10));
         try { java.nio.file.Files.walk(c.dir()).sorted(Comparator.reverseOrder()).forEach(p -> p.toFile().delete()); } catch (IOException ignored) { }
-        if (out.results().size() != inputs.size()) {
+        if (out.results().size() != n) {
             throw new IllegalStateException(slug + ": reference solution failed on test " + out.results().size() + ": "
                     + (out.error() != null ? out.error() : out.timedOut() ? "timed out" : out.internal()));
         }
-        List<Judge.TestCase> samples = new ArrayList<>(), all = new ArrayList<>();
+        List<Judge.TestCase> samples = new ArrayList<>();
         List<Example> examples = new ArrayList<>();
-        for (int i = 0; i < raw.size(); i++) {
-            Map<String, Object> r = raw.get(i);
-            Object exp = r.get("expected");
+        List<String> expectedLines = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) {
             Object refAns = out.results().get(i);
-            if (exp != Missing.M && !cmp.equal(exp, refAns)) {
-                errors.add(slug + ": test " + i + " expects " + Json.stringify(exp) + " but the reference returns " + Json.stringify(refAns));
+            Object use = refAns;
+            if (handExpected.containsKey(i)) {
+                Object exp = handExpected.get(i);
+                if (!cmp.equal(exp, refAns)) {
+                    errors.add(slug + ": test " + i + " expects " + Json.stringify(exp) + " but the reference returns " + Json.stringify(refAns));
+                }
+                use = exp;
             }
-            Object use = exp == Missing.M ? refAns : exp;
-            Judge.TestCase tc = new Judge.TestCase(Json.arr(r.get("args")), use, (Boolean) r.get("hidden"));
-            all.add(tc);
-            if (!(Boolean) r.get("hidden")) {
+            expectedLines.add(Json.stringify(use));
+            if (!hidden.get(i)) {
+                Judge.TestCase tc = new Judge.TestCase(Json.arr(Json.parse(argLines.get(i))), use, false);
                 samples.add(tc);
-                examples.add(new Example(describeArgs(fn, tc.args()), Json.stringify(use), (String) r.get("explanation")));
+                examples.add(new Example(describeArgs(fn, tc.args()), Json.stringify(use), explanations.getOrDefault(i, "")));
             }
         }
+        argLines = null;
+        out = null;
+        TestSuite all = TestSuite.finish(suiteDir, n, hidden, expectedLines);
         List<String> hints = new ArrayList<>();
         for (Object h : Json.arr(meta.getOrDefault("hints", List.of()))) hints.add((String) h);
         return new Problem(slug, (String) meta.get("topic"), ((Number) meta.get("stage")).intValue(),
@@ -173,8 +208,6 @@ public final class ProblemStore {
         }
         return sb.toString();
     }
-
-    private enum Missing { M }
 
     public List<Topic> topics() { return topics; }
     public Topic topic(String id) { return topics.stream().filter(t -> t.id().equals(id)).findFirst().orElse(null); }

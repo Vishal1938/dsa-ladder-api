@@ -170,7 +170,9 @@ public final class JudgeCli {
             Problem p = store.problem(args[2]);
             String code = new String(System.in.readAllBytes(), StandardCharsets.UTF_8);
             boolean submit = args.length > 3 && args[3].equals("submit");
-            Verdict v = judge.judge(p.function(), code, submit ? p.allTests() : p.sampleTests(), p.compare(), p.timeLimitMs(), submit);
+            Verdict v = submit
+                    ? judge.judge(p.function(), code, p.allTests(), p.compare(), p.timeLimitMs(), true)
+                    : judge.judge(p.function(), code, p.sampleTests(), p.compare(), p.timeLimitMs(), false);
             System.out.println(Json.stringify(toMap(v)));
         }
     }

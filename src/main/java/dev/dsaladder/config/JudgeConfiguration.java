@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
@@ -31,13 +32,26 @@ public class JudgeConfiguration {
     public ProblemStore problemStore(AppProperties props, Judge judge) throws IOException {
         long t0 = System.currentTimeMillis();
         Path dir = Path.of(props.problemsDir()).toAbsolutePath().normalize();
-        ProblemStore store = ProblemStore.load(dir, judge, Math.max(2, Runtime.getRuntime().availableProcessors()));
+        // Each verification thread holds one problem's tests and runs a reference JVM, so keep this small on
+        // small machines (JUDGE_VERIFY_THREADS overrides it).
+        int threads = verifyThreads(System.getenv("JUDGE_VERIFY_THREADS"));
+        Path testsDir = Files.createTempDirectory("dsa-ladder-tests-");
+        ProblemStore store = ProblemStore.load(dir, judge, threads, testsDir);
         if (!store.errors().isEmpty()) {
             store.errors().forEach(e -> log.error("Problem error: {}", e));
             throw new IllegalStateException(store.errors().size() + " problem(s) failed verification; see the log above.");
         }
-        log.info("Loaded {} topics and {} problems from {} in {} ms", store.topics().size(), store.problems().size(), dir,
-                System.currentTimeMillis() - t0);
+        log.info("Loaded {} topics and {} problems from {} in {} ms ({} verification threads, tests in {})", store.topics().size(),
+                store.problems().size(), dir, System.currentTimeMillis() - t0, threads, testsDir);
         return store;
+    }
+
+    static int verifyThreads(String env) {
+        if (env != null && !env.isBlank()) {
+            try {
+                return Math.max(1, Integer.parseInt(env.trim()));
+            } catch (NumberFormatException ignored) { /* fall through to the default */ }
+        }
+        return Math.max(1, Math.min(2, Runtime.getRuntime().availableProcessors()));
     }
 }

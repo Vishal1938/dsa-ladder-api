@@ -32,7 +32,11 @@ separately from **dsa-ladder-web** and talks to this API over HTTPS.
 
 * **≥ 1.5 GB RAM**: the API JVM plus one JVM per running submission.
 * The platform must run your **Dockerfile** (the judge needs a full JDK and starts child processes).
-* Health check path: `/actuator/health`. First start takes ~30–60 s because every problem is verified.
+* Health check path: `/actuator/health`. Every problem is verified at start-up, so the first start takes a few
+  minutes; allow for that in the health-check timeout.
+* Start-up verification writes each problem's full test suite to a temp directory (a few hundred MB of disk) and keeps
+  only the examples in memory. `JUDGE_VERIFY_THREADS` (default 2) sets how many problems are verified at once:
+  raise it on a machine with more CPUs and RAM, lower it to 1 if start-up runs out of memory.
 
 ## Option A: a small VM
 

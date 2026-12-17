@@ -3,6 +3,7 @@ package dev.dsaladder.problems;
 import dev.dsaladder.judge.Compare;
 import dev.dsaladder.judge.FunctionSpec;
 import dev.dsaladder.judge.Judge;
+import dev.dsaladder.judge.TestSuite;
 
 import java.util.List;
 
@@ -25,5 +26,5 @@ public final class ProblemModel {
             String slug, String topic, int stage, int order, String title, String difficulty,
             String whatsNew, String statement, List<Example> examples, List<String> hints, String trigger,
             FunctionSpec function, Compare compare, long timeLimitMs,
-            String referenceSolution, List<Judge.TestCase> sampleTests, List<Judge.TestCase> allTests) {}
+            String referenceSolution, List<Judge.TestCase> sampleTests, TestSuite allTests) {}
 }
