@@ -21,6 +21,32 @@ class JudgeTest {
         return judge.judge(sum, "class Solution { public long total(int[] nums) { " + body + " } }", cases, Compare.EXACT, 1000, true);
     }
 
+    /** The same two cases, stored on disk the way ProblemStore stores every problem's full suite. */
+    private TestSuite suiteOnDisk() throws java.io.IOException {
+        java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("suite-test");
+        TestSuite.writeInput(dir, List.of("[[1,2,3]]", "[[-5]]"));
+        java.util.BitSet hidden = new java.util.BitSet();
+        hidden.set(1);
+        return TestSuite.finish(dir, 2, hidden, List.of("6", "-5"));
+    }
+
+    @Test
+    void suiteOnDiskJudgesLikeAList() throws Exception {
+        TestSuite suite = suiteOnDisk();
+        String ok = "class Solution { public long total(int[] nums) { long s = 0; for (int x : nums) s += x; return s; } }";
+        Verdict v = judge.judge(sum, ok, suite, Compare.EXACT, 1000, true);
+        assertEquals(Verdict.Status.ACCEPTED, v.status());
+        assertEquals(2, v.passed());
+        String bad = "class Solution { public long total(int[] nums) { long s = 0; for (int x : nums) s += Math.abs(x); return s; } }";
+        Verdict w = judge.judge(sum, bad, suite, Compare.EXACT, 1000, true);
+        assertEquals(Verdict.Status.WRONG_ANSWER, w.status());
+        Verdict.CaseResult last = w.cases().get(w.cases().size() - 1);
+        assertTrue(last.hidden());
+        assertEquals("[[-5]]", last.input());
+        assertEquals("-5", last.expected());
+        assertEquals("5", last.actual());
+    }
+
     @Test
     void accepted() {
         Verdict v = judge("long s = 0; for (int x : nums) s += x; return s;");

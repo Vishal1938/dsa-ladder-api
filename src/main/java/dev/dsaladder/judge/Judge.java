@@ -233,7 +233,22 @@ public final class Judge {
         StringBuilder in = new StringBuilder().append(inputs.size()).append('\n');
         for (List<Object> a : inputs) in.append(Json.stringify(a)).append('\n');
         byte[] stdin = in.toString().getBytes(StandardCharsets.UTF_8);
+        return run(c, os -> os.write(stdin), inputs.size(), timeLimitMs);
+    }
 
+    /** Runs on a suite stored on disk, streaming its input file to the program instead of building it in memory. */
+    public RunOutput run(Compiled c, TestSuite suite, long timeLimitMs) {
+        return run(c, suite.inputFile(), suite.size(), timeLimitMs);
+    }
+
+    /** Runs with {@code stdinFile} (count line + one args line per test, see {@link TestSuite}) as the program's input. */
+    public RunOutput run(Compiled c, Path stdinFile, int testCount, long timeLimitMs) {
+        return run(c, os -> Files.copy(stdinFile, os), testCount, timeLimitMs);
+    }
+
+    private interface StdinFeeder { void feed(OutputStream os) throws IOException; }
+
+    private RunOutput run(Compiled c, StdinFeeder stdin, int testCount, long timeLimitMs) {
         List<String> cmd = new ArrayList<>(cfg.sandboxPrefix());
         cmd.add(cfg.javaBin());
         cmd.add("-Xmx" + cfg.memoryMb() + "m");
@@ -258,7 +273,7 @@ public final class Judge {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         ByteArrayOutputStream err = new ByteArrayOutputStream();
         Thread tin = Thread.ofVirtual().start(() -> {
-            try (OutputStream os = p.getOutputStream()) { os.write(stdin); } catch (IOException ignored) { }
+            try (OutputStream os = p.getOutputStream()) { stdin.feed(os); } catch (IOException ignored) { }
         });
         boolean[] overflow = {false};
         Thread tout = Thread.ofVirtual().start(() -> pump(p.getInputStream(), out, cfg.maxOutputBytes(), overflow, p));
@@ -273,8 +288,8 @@ public final class Judge {
             Thread.currentThread().interrupt();
             return new RunOutput(List.of(), List.of(), List.of(), null, null, false, false, "Interrupted");
         }
-        RunOutput parsed = parse(out.toString(StandardCharsets.UTF_8), inputs.size(), !finished, overflow[0]);
-        if (finished && parsed.results().size() < inputs.size() && parsed.errorAt() == null && !overflow[0]) {
+        RunOutput parsed = parse(out.toString(StandardCharsets.UTF_8), testCount, !finished, overflow[0]);
+        if (finished && parsed.results().size() < testCount && parsed.errorAt() == null && !overflow[0]) {
             String e = err.toString(StandardCharsets.UTF_8);
             String msg = e.contains("OutOfMemoryError") ? "java.lang.OutOfMemoryError: Java heap space (memory limit " + cfg.memoryMb() + " MB)"
                     : e.isBlank() ? "The program exited early (exit code " + p.exitValue() + ")" : e.strip();
@@ -346,25 +361,76 @@ public final class Judge {
         }
     }
 
+    /** Judges {@code code} on a suite stored on disk (see {@link TestSuite}). */
+    public Verdict judge(FunctionSpec spec, String code, TestSuite suite, Compare compare, long timeLimitMs, boolean stopOnFail) {
+        Compiled c = compile(spec, code);
+        try {
+            if (!c.ok()) {
+                Verdict.Status st = c.output().startsWith("INTERNAL") ? Verdict.Status.INTERNAL_ERROR : Verdict.Status.COMPILE_ERROR;
+                return new Verdict(st, 0, suite.size(), 0, c.output(), null, List.of());
+            }
+            RunOutput r = run(c, suite, timeLimitMs);
+            try (TestSuite.Cursor cur = suite.open()) {
+                return grade(r, suite.size(), new Cases() {
+                    Object parsed;
+                    boolean parsedSet;
+                    public boolean next() { parsedSet = false; return cur.next(); }
+                    public String input() { return cur.input; }
+                    public String expectedJson() { return cur.expectedJson; }
+                    public Object expected() {
+                        if (!parsedSet) { parsed = Json.parse(cur.expectedJson); parsedSet = true; }
+                        return parsed;
+                    }
+                    public boolean hasExpected() { return true; }
+                    public boolean hidden() { return cur.hidden(); }
+                }, compare, timeLimitMs, stopOnFail);
+            } catch (IOException e) {
+                return new Verdict(Verdict.Status.INTERNAL_ERROR, 0, suite.size(), 0, null, "Could not read the tests: " + e.getMessage(), List.of());
+            }
+        } finally {
+            cleanup(c.dir());
+        }
+    }
+
+    /** Sequential view of the cases being graded, so a suite on disk is read one line at a time. */
+    private interface Cases {
+        boolean next();
+        String input();
+        String expectedJson();
+        Object expected();
+        boolean hasExpected();
+        boolean hidden();
+    }
+
     Verdict grade(RunOutput r, List<TestCase> cases, Compare compare, long timeLimitMs, boolean stopOnFail) {
-        if (r.internal() != null) return new Verdict(Verdict.Status.INTERNAL_ERROR, 0, cases.size(), 0, null, r.internal(), List.of());
+        return grade(r, cases.size(), new Cases() {
+            int i = -1;
+            public boolean next() { return ++i < cases.size(); }
+            public String input() { return Json.stringify(cases.get(i).args()); }
+            public String expectedJson() { return cases.get(i).expected() == null ? null : Json.stringify(cases.get(i).expected()); }
+            public Object expected() { return cases.get(i).expected(); }
+            public boolean hasExpected() { return cases.get(i).expected() != null; }
+            public boolean hidden() { return cases.get(i).hidden(); }
+        }, compare, timeLimitMs, stopOnFail);
+    }
+
+    private Verdict grade(RunOutput r, int total, Cases cases, Compare compare, long timeLimitMs, boolean stopOnFail) {
+        if (r.internal() != null) return new Verdict(Verdict.Status.INTERNAL_ERROR, 0, total, 0, null, r.internal(), List.of());
         List<Verdict.CaseResult> out = new ArrayList<>();
         int passed = 0;
         long totalNanos = 0;
         Verdict.Status status = Verdict.Status.ACCEPTED;
         String error = null;
-        for (int i = 0; i < cases.size(); i++) {
-            TestCase tc = cases.get(i);
-            String in = Json.stringify(tc.args());
-            String exp = tc.expected() == null ? null : Json.stringify(tc.expected());
+        for (int i = 0; i < total && cases.next(); i++) {
+            boolean hidden = cases.hidden();
             if (i < r.results().size()) {
                 Object actual = r.results().get(i);
                 long ns = r.nanos().get(i);
                 totalNanos += ns;
-                boolean ok = tc.expected() == null || compare.equal(tc.expected(), actual);
+                boolean ok = !cases.hasExpected() || compare.equal(cases.expected(), actual);
                 if (ok) passed++;
-                boolean show = !tc.hidden() || !ok;
-                out.add(new Verdict.CaseResult(i, ok, tc.hidden(), show ? in : null, show ? exp : null,
+                boolean show = !hidden || !ok;
+                out.add(new Verdict.CaseResult(i, ok, hidden, show ? cases.input() : null, show ? cases.expectedJson() : null,
                         show ? Json.stringify(actual) : null, show ? r.stdout().get(i) : null, ns / 1000));
                 if (!ok && status == Verdict.Status.ACCEPTED) status = Verdict.Status.WRONG_ANSWER;
                 if (!ok && stopOnFail) break;
@@ -382,7 +448,8 @@ public final class Judge {
                     status = Verdict.Status.RUNTIME_ERROR;
                     error = r.error() == null ? "The program stopped before finishing all tests." : r.error();
                 }
-                out.add(new Verdict.CaseResult(i, false, tc.hidden(), in, exp, null, r.stdout().size() > i ? r.stdout().get(i) : null, null));
+                out.add(new Verdict.CaseResult(i, false, hidden, cases.input(), cases.expectedJson(), null,
+                        r.stdout().size() > i ? r.stdout().get(i) : null, null));
                 break;
             }
         }
@@ -390,7 +457,7 @@ public final class Judge {
             status = Verdict.Status.TIME_LIMIT_EXCEEDED;
             error = "All answers were right, but the total time " + totalNanos / 1_000_000 + " ms is over the " + timeLimitMs + " ms limit.";
         }
-        return new Verdict(status, passed, cases.size(), totalNanos / 1_000_000, null, error, out);
+        return new Verdict(status, passed, total, totalNanos / 1_000_000, null, error, out);
     }
 
     static void cleanup(Path dir) {
