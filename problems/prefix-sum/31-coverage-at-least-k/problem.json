@@ -1,0 +1,34 @@
+{
+ "slug": "coverage-at-least-k",
+ "topic": "prefix-sum",
+ "stage": 3,
+ "order": 31,
+ "title": "Painted at Least k Times",
+ "difficulty": "Easy",
+ "whatsNew": "Same difference array as Range Add Updates, but instead of returning the counts you ask how many positions reached k.",
+ "function": {
+  "name": "coveredAtLeastK",
+  "returns": "int",
+  "params": [
+   {
+    "name": "n",
+    "type": "int"
+   },
+   {
+    "name": "paints",
+    "type": "int[][]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Coating each plank of each range one at a time is too slow. What could you record at just the two ends of a range?",
+  "Once every range is recorded that way, how do you recover how many coats a plank actually has?",
+  "What do you do with those counts to get the answer?"
+ ],
+ "trigger": "“Many overlapping ranges, then a question about the totals” → mark both ends, prefix sum, then read off."
+}

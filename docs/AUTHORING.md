@@ -78,6 +78,10 @@ the format `toTreeNode` reads: children of a null are not listed and trailing nu
 in that tree, plus `"min"`/`"max"` to draw a missing one from) picks a node value to pass as `p`, `q` or a target.
 `meetings` (`"q"`, `"maxGap"`, `"minLen"`, `"maxLen"`) gives `[start, end]` pairs whose starts strictly increase — so
 they are all distinct — and whose lengths may reach past the next start, for the "book a room" scheduling problems.
+`rowRanges` (`"of"` a grid argument, `"q"`, `"wide"`) gives `[row, c1, c2]` — one segment of one row — and
+`rectUpdates` (`"rows"`, `"cols"`, `"q"`, `"min"`, `"max"`, `"wide"`) gives `[r1, c1, r2, c2, v]` over a grid stated by
+size rather than by argument, which is what a 2D difference array needs. `rects` measures a row with `lengthOf`, so it
+also works on a `char[][]` grid built from `wordArray`.
 
 ## Rules of thumb for a good ladder
 

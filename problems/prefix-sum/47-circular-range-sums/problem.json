@@ -1,0 +1,30 @@
+{
+ "slug": "circular-range-sums",
+ "topic": "prefix-sum",
+ "stage": 5,
+ "order": 47,
+ "title": "Totals Round a Ring",
+ "difficulty": "Medium",
+ "whatsNew": "Mixed review: Range Sum Queries once more, except a question that runs off the end carries on from the start, so it is two ranges added together.",
+ "function": {
+  "name": "circularRangeSums",
+  "returns": "long[]",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "queries",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "When l is at most r, which earlier rung is this exactly?",
+  "When l is greater than r, which sensors does the walk actually cover?",
+  "Can you describe that set as one range, or as two?"
+ ],
+ "trigger": "“A range that wraps round the end” → split it into the tail and the head, and add the two."
+}

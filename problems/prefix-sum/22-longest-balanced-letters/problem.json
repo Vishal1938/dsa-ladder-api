@@ -1,0 +1,26 @@
+{
+ "slug": "longest-balanced-letters",
+ "topic": "prefix-sum",
+ "stage": 1,
+ "order": 22,
+ "title": "Longest Balanced Spell",
+ "difficulty": "Medium",
+ "whatsNew": "Same ±1 transform and first-position map as Balanced Moves, with vowels counting +1 and consonants −1.",
+ "function": {
+  "name": "longestBalanced",
+  "returns": "int",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "How would you turn “as many vowels as consonants” into a single running number?",
+  "Once it is a running number, which earlier rung is this exactly?",
+  "For the longest stretch, which occurrence of a repeated running value do you want?"
+ ],
+ "trigger": "“As many of one kind as the other” → +1 and −1, then the longest stretch summing to zero."
+}

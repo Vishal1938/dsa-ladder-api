@@ -1,0 +1,30 @@
+{
+ "slug": "palindrome-rearrange-queries",
+ "topic": "prefix-sum",
+ "stage": 4,
+ "order": 41,
+ "title": "Could This Range Be a Palindrome?",
+ "difficulty": "Medium",
+ "whatsNew": "A bridge to Even Vowels Longest: the same parity mask, here over all 26 letters and compared between the two ends of a range.",
+ "function": {
+  "name": "canRearrange",
+  "returns": "boolean[]",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   },
+   {
+    "name": "queries",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Forget the order: what has to be true of the letter counts for a palindrome to be possible?",
+  "Do you need the counts themselves, or only something smaller about each one?",
+  "How would you hold 26 of those facts in one value, and compare two positions of the string?"
+ ],
+ "trigger": "“Can this range be rearranged into a palindrome?” → prefix parity masks, then count the set bits of their difference."
+}

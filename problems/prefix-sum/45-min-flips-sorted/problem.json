@@ -1,0 +1,26 @@
+{
+ "slug": "min-flips-sorted",
+ "topic": "prefix-sum",
+ "stage": 5,
+ "order": 45,
+ "title": "Tidy the Switch Row",
+ "difficulty": "Medium",
+ "whatsNew": "Mixed review: the split walk of Good Split Points again — for every cut, the 1s on the left plus the 0s on the right.",
+ "function": {
+  "name": "minFlipsToSorted",
+  "returns": "int",
+  "params": [
+   {
+    "name": "bits",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "A tidy row is described by one number. Which?",
+  "Once you fix where the 0s stop and the 1s begin, which switches are in the wrong place?",
+  "As that boundary slides along, what do the two counts do?"
+ ],
+ "trigger": "“Make it all X then all Y” → try every boundary with a count from each side."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "longest-zero-sum",
+ "topic": "prefix-sum",
+ "stage": 1,
+ "order": 12,
+ "title": "Longest Stretch That Cancels Out",
+ "difficulty": "Medium",
+ "whatsNew": "Same prefix map as Count Zero Sum, but remember where each prefix appeared FIRST instead of how often — the step before Longest Sum K.",
+ "function": {
+  "name": "longestZeroSum",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Two positions where the running total is the same say something about the strokes in between. What?",
+  "For the longest such stretch, which of the two positions matters — the earliest or the latest?",
+  "What running total has been reached before any stroke at all, and where does that sit?"
+ ],
+ "trigger": "“Longest stretch summing to zero” → remember the first position of each running total."
+}

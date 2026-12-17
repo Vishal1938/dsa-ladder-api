@@ -1,0 +1,26 @@
+{
+ "slug": "min-split-difference",
+ "topic": "prefix-sum",
+ "stage": 0,
+ "order": 7,
+ "title": "Fairest Split",
+ "difficulty": "Easy",
+ "whatsNew": "Same split walk as Good Split Points, but instead of counting the good splits you keep the smallest gap between the two sides.",
+ "function": {
+  "name": "minSplitDiff",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "If you know the total of everything and the total to the left of the cut, do you need a second pass for the right side?",
+  "What does the difference between the two sides look like in terms of the left total and the whole total?",
+  "Which cuts are allowed, given that both sides have to hold at least one parcel?"
+ ],
+ "trigger": "“Cut the line into two parts and compare them” → one running prefix against the total."
+}
