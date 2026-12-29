@@ -1,0 +1,30 @@
+{
+ "slug": "unique-pair-sums",
+ "topic": "two-pointers",
+ "stage": 2,
+ "order": 24,
+ "title": "Distinct Pairs With a Total",
+ "difficulty": "Medium",
+ "whatsNew": "Pair With a Given Sum, Sorted turned into a listing job: sort, squeeze, and step past equal values on both sides so each pair of VALUES is reported once — the skipping Triples That Cancel Out needs at two levels at once.",
+ "function": {
+  "name": "uniquePairs",
+  "returns": "List<List<Integer>>",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "target",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The list is unsorted and the answer has to come out in order. What does that suggest doing first?",
+  "Once sorted, which earlier rung finds one such pair?",
+  "You have just recorded a pair. What must the pointers do before they look for the next one?"
+ ],
+ "trigger": "“List the distinct pairs with a given sum” → sort, squeeze, and skip runs of equal values after each hit."
+}

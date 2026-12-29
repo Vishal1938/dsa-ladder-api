@@ -1,0 +1,34 @@
+{
+ "slug": "common-in-three",
+ "topic": "two-pointers",
+ "stage": 4,
+ "order": 45,
+ "title": "In All Three Lists",
+ "difficulty": "Easy",
+ "whatsNew": "Closest Pair From Two Lists advanced whichever pointer was lagging; with three lists the same rule reads: move every pointer that is not already showing the largest of the three.",
+ "function": {
+  "name": "commonInThree",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "a",
+    "type": "int[]"
+   },
+   {
+    "name": "b",
+    "type": "int[]"
+   },
+   {
+    "name": "c",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Look at the three front entries. If they are not all the same, which of them can never be the answer?",
+  "So which pointers should move, and which should stay put?",
+  "A code can appear several times in a list. What stops it being reported twice?"
+ ],
+ "trigger": "“Common to several sorted lists” → one pointer each, advancing everything behind the current largest."
+}

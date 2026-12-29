@@ -525,6 +525,39 @@
       "note": "Pointer per array; widen j while the condition holds."
      }
     ]
+   },
+   {
+    "name": "Mixed review",
+    "exam": [
+     {
+      "id": 948,
+      "title": "Bag of Tokens",
+      "slug": "bag-of-tokens",
+      "rating": 1762,
+      "note": "Sort, then spend the cheapest token for score and cash in the dearest for power."
+     },
+     {
+      "id": 922,
+      "title": "Sort Array By Parity II",
+      "slug": "sort-array-by-parity-ii",
+      "rating": 1174,
+      "note": "One pointer down the even slots, one down the odd ones; swap the two that are wrong."
+     },
+     {
+      "id": 1498,
+      "title": "Number of Subsequences That Satisfy the Given Sum Condition",
+      "slug": "number-of-subsequences-that-satisfy-the-given-sum-condition",
+      "rating": 2276,
+      "note": "Sort, squeeze the ends, and every fitting left end contributes 2^(r - l) subsequences."
+     },
+     {
+      "id": 838,
+      "title": "Push Dominoes",
+      "slug": "push-dominoes",
+      "rating": 1638,
+      "note": "Walk between each pair of standing forces and let the two ends decide the middle."
+     }
+    ]
    }
   ]
  },

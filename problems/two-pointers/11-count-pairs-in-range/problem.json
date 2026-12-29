@@ -1,0 +1,34 @@
+{
+ "slug": "count-pairs-in-range",
+ "topic": "two-pointers",
+ "stage": 0,
+ "order": 11,
+ "title": "Pairs Inside a Range",
+ "difficulty": "Medium",
+ "whatsNew": "Count Pairs Below a Total run twice: the input turns up unsorted, and “between lo and hi” is the count under hi minus the count under lo.",
+ "function": {
+  "name": "countPairsInRange",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "lo",
+    "type": "long"
+   },
+   {
+    "name": "hi",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The earlier rung needed the list in order. What is the very first thing to do here?",
+  "Counting pairs below a limit is already solved. How do you turn “at most hi” and “at least lo” into two of those?",
+  "If you count the pairs at most hi and the pairs at most lo − 1, what does the difference give you?"
+ ],
+ "trigger": "“Count pairs inside a range” → sort, then the count-below squeeze at each end of the band and subtract."
+}

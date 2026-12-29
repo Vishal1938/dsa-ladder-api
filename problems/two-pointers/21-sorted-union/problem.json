@@ -1,0 +1,30 @@
+{
+ "slug": "sorted-union",
+ "topic": "two-pointers",
+ "stage": 1,
+ "order": 21,
+ "title": "Union of Two Sorted Lists",
+ "difficulty": "Easy",
+ "whatsNew": "Merge Into the Free Space walked two sorted lists at once; add Dedupe a Sorted List's “compare with what you wrote last” and that merge becomes a union.",
+ "function": {
+  "name": "sortedUnion",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "a",
+    "type": "int[]"
+   },
+   {
+    "name": "b",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Both lists are in order. Which of the two front entries belongs in the answer first?",
+  "Which earlier rung already walks two sorted lists in step?",
+  "A number can turn up in both lists, and twice in one of them. What single check keeps it from being written twice?"
+ ],
+ "trigger": "“Union of sorted lists” → merge the two, writing a value only when it differs from the last one written."
+}

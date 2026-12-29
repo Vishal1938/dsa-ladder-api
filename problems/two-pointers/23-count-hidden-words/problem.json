@@ -1,0 +1,30 @@
+{
+ "slug": "count-hidden-words",
+ "topic": "two-pointers",
+ "stage": 1,
+ "order": 23,
+ "title": "How Many Words Are Hidden",
+ "difficulty": "Medium",
+ "whatsNew": "Does the Word Appear in Order? answered one word with one walk of the text; doing that per word would mean a walk each, so instead every word queues on the letter it is waiting for and a single walk serves them all.",
+ "function": {
+  "name": "countHiddenWords",
+  "returns": "int",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   },
+   {
+    "name": "words",
+    "type": "String[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Checking one word is the earlier rung. What does checking all of them cost if you do each separately?",
+  "At any moment a word is waiting for one particular letter. How many different letters can be waited for?",
+  "So when you read a letter of s, which words should move forward — and where do they wait next?"
+ ],
+ "trigger": "“How many of these are subsequences?” → park each word on the letter it needs, then walk the text once."
+}

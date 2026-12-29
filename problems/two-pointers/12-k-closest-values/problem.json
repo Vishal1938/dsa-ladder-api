@@ -1,0 +1,34 @@
+{
+ "slug": "k-closest-values",
+ "topic": "two-pointers",
+ "stage": 0,
+ "order": 12,
+ "title": "The k Closest Values",
+ "difficulty": "Medium",
+ "whatsNew": "Squares of a Sorted List read a sorted array from both ends; here the two ends form a window you shrink, throwing away whichever end is further from x until only k values remain.",
+ "function": {
+  "name": "kClosest",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "sorted",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   },
+   {
+    "name": "x",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Because the list is sorted, what shape must the answer have inside it?",
+  "Start with the whole list as your window. Which single value is the easiest one to rule out?",
+  "The two ends are the same distance from x. Which one goes, given the tie rule?"
+ ],
+ "trigger": "“The k closest values in a sorted array” → start with everything and drop the worse end until k are left."
+}

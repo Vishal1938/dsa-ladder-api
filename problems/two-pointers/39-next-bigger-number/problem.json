@@ -1,0 +1,26 @@
+{
+ "slug": "next-bigger-number",
+ "topic": "two-pointers",
+ "stage": 3,
+ "order": 39,
+ "title": "Next Number With the Same Digits",
+ "difficulty": "Medium",
+ "whatsNew": "Next Arrangement applied to the digits of a number: the same search for the last rise, the same swap and the same reversal, with the answer read back as a number.",
+ "function": {
+  "name": "nextBigger",
+  "returns": "long",
+  "params": [
+   {
+    "name": "n",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which earlier rung does exactly this job, if you think of the number as a row of digits?",
+  "Reading the digits from the right, when do you know a larger arrangement exists?",
+  "After the swap, what should be done with the digits to the right so the result is the smallest of all the larger ones?"
+ ],
+ "trigger": "“Next larger number with the same digits” → the next-arrangement walk over the digit string."
+}

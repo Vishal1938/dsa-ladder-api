@@ -1,0 +1,26 @@
+{
+ "slug": "merge-to-palindrome",
+ "topic": "two-pointers",
+ "stage": 3,
+ "order": 34,
+ "title": "Merge Until It Mirrors",
+ "difficulty": "Medium",
+ "whatsNew": "Palindrome After Cleaning squeezed two pointers inwards comparing what it found; here a mismatch is not fatal — the smaller side swallows its neighbour and the squeeze carries on, which is the greedy move this stage is about.",
+ "function": {
+  "name": "minMerges",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Compare the two ends. If they already match, what is left to worry about?",
+  "They do not match, so one of them has to grow. Which one, and why is there no choice?",
+  "Why can fusing on the smaller side never turn out to be the wrong move?"
+ ],
+ "trigger": "“Fuse neighbours until it mirrors” → squeeze from both ends, growing whichever side is behind."
+}

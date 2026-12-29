@@ -71,9 +71,10 @@ sorted; `"descending": true` to flip it) and `sortedPairs` (`[lo, hi]` value ran
 `"sorted": true` and `"distinct": true`; `string` also accepts `"sorted": true`.
 `permutationWithRepeat` (needs `n >= 2`) shuffles 1..n and overwrites one entry with a copy of another, so exactly one
 value appears twice and exactly one is missing — `intArray` with `"maxIsN"` draws freely from 1..n and cannot promise
-that shape. `sentence` (`"minWord"`, `"maxWord"`, `"alphabet"`) joins words with single spaces into **one** string of
-length `n`, with no leading or trailing space: `sentenceFor` needs an earlier pattern argument to copy, so it cannot be
-the only argument a method takes, which is what the "reverse the words in place" shape needs.
+that shape. `sentence` (`"minWord"`, `"maxWord"`, `"alphabet"`, `"separator"`) joins words with a single separator
+(default `" "`) into **one** string of length `n`, with none at either end: `sentenceFor` needs an earlier pattern
+argument to copy, so it cannot be the only argument a method takes, which is what the "reverse the words in place"
+shape needs. `"separator": "."` over a digit alphabet gives a well-formed dotted version string, every part non-empty.
 `binaryTree` (`"shape"`: `random`, `skewed` or `complete`, with `"skewed": "left"`/`"right"` to force a chain's
 direction, `"maxDepth"` to cap a random shape and `"distinct": true`), `bst` (distinct values inserted into a search
 tree, `"shape"`: `random` or `skewed`) and `treeTraversal` (`"order"`: `preorder`, `inorder` or `postorder` of a tree

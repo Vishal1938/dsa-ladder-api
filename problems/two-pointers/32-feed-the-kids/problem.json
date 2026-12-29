@@ -1,0 +1,30 @@
+{
+ "slug": "feed-the-kids",
+ "topic": "two-pointers",
+ "stage": 2,
+ "order": 32,
+ "title": "Feeding the Children",
+ "difficulty": "Easy",
+ "whatsNew": "Fewest Boats' sorted walk over two ends becomes a sorted walk over two LISTS: the smallest appetite takes the smallest portion that still covers it.",
+ "function": {
+  "name": "maxFed",
+  "returns": "int",
+  "params": [
+   {
+    "name": "appetite",
+    "type": "int[]"
+   },
+   {
+    "name": "portions",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Take the child with the smallest appetite. Which portion would you rather give them — the smallest that works, or a bigger one?",
+  "What does that choice cost you later, compared with any other choice?",
+  "If both lists were in order, how would you walk them?"
+ ],
+ "trigger": "“Match two lists under a ≥ rule, as many as possible” → sort both and walk them together."
+}

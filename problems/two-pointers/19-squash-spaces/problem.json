@@ -1,0 +1,26 @@
+{
+ "slug": "squash-spaces",
+ "topic": "two-pointers",
+ "stage": 1,
+ "order": 19,
+ "title": "Squash the Spaces",
+ "difficulty": "Easy",
+ "whatsNew": "Zeros to the End used a writer that only advances on a keeper; here the keep-rule looks at what the writer put down LAST, so a whole run of spaces collapses into one.",
+ "function": {
+  "name": "squashSpaces",
+  "returns": "String",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Walk the text once with a writer index. When should a letter be written?",
+  "You are looking at a space. What do you need to know about what you wrote last to decide?",
+  "Which spaces does that rule still let through that the question does not want?"
+ ],
+ "trigger": "“Collapse runs / trim in one pass” → a writer index whose rule looks at the last character written."
+}

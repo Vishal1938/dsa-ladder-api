@@ -707,19 +707,21 @@ public final class TestGen {
                 return String.join(" ", out);
             }
             case "sentence": {
-                // words joined by single spaces, with no leading or trailing space, as ONE string - what the
+                // words joined by a single separator, with none at either end, as ONE string - what the
                 // "reverse the words" problems take as a char[]. sentenceFor needs a pattern argument to copy; this
-                // kind stands on its own, so it can be the only argument a method has.
+                // kind stands on its own, so it can be the only argument a method has. "separator": "." with a digit
+                // alphabet gives a well-formed dotted version string, every part non-empty.
                 int n = size(m, r);
                 int lo = i(m, "minWord", 1), hi = i(m, "maxWord", lo);
                 String alpha = (String) m.getOrDefault("alphabet", "abcdefghijklmnopqrstuvwxyz");
+                char gap = ((String) m.getOrDefault("separator", " ")).charAt(0);
                 StringBuilder sb = new StringBuilder(n + hi);
                 while (sb.length() < n) {
-                    if (sb.length() > 0) sb.append(' ');
+                    if (sb.length() > 0) sb.append(gap);
                     sb.append(word(alpha, r.nextInt(lo, hi + 1), r));
                 }
                 sb.setLength(n);                                             // cut to the asked-for length, which
-                while (sb.length() > 0 && sb.charAt(sb.length() - 1) == ' ') // can leave a space dangling
+                while (sb.length() > 0 && sb.charAt(sb.length() - 1) == gap) // can leave a separator dangling
                     sb.setLength(sb.length() - 1);
                 return sb.toString();
             }

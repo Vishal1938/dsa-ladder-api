@@ -1,0 +1,30 @@
+{
+ "slug": "interval-union",
+ "topic": "two-pointers",
+ "stage": 4,
+ "order": 43,
+ "title": "Union of Two Timetables",
+ "difficulty": "Medium",
+ "whatsNew": "Where Two Timetables Overlap kept only what the two lists share; this keeps everything either of them covers, so the pointer that moves is whichever list offers the earlier start.",
+ "function": {
+  "name": "intervalUnion",
+  "returns": "int[][]",
+  "params": [
+   {
+    "name": "a",
+    "type": "int[][]"
+   },
+   {
+    "name": "b",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which of the two lists offers the period that must be reported first?",
+  "You are holding the period you reported last. When does the next one join on to it instead of starting afresh?",
+  "Joining on may or may not push the end further out. Which end should the joined period keep?"
+ ],
+ "trigger": "“Union of two sorted interval lists” → merge-walk them, extending the last period when the next one touches it."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "first-mismatch",
+ "topic": "two-pointers",
+ "stage": 0,
+ "order": 4,
+ "title": "Where the Mirror Breaks",
+ "difficulty": "Easy",
+ "whatsNew": "The squeeze of Palindrome After Cleaning stopped at a yes or a no; this one reports WHERE the two sides first disagree, which is exactly the fact Palindrome After One Deletion has to act on.",
+ "function": {
+  "name": "firstMismatch",
+  "returns": "int",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which pairs of positions does a palindrome check actually compare?",
+  "The earlier rung returned false at the first disagreement. What would you return instead?",
+  "What is the answer when the two pointers meet without ever disagreeing?"
+ ],
+ "trigger": "“Where does the mirror first break?” → the palindrome squeeze, returning the left index on the first clash."
+}
