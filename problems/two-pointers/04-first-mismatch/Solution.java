@@ -1,0 +1,13 @@
+import java.util.*;
+
+class Solution {
+    public int firstMismatch(String s) {
+        int left = 0, right = s.length() - 1;
+        while (left < right) {
+            if (s.charAt(left) != s.charAt(right)) return left;
+            left++;
+            right--;
+        }
+        return -1;
+    }
+}

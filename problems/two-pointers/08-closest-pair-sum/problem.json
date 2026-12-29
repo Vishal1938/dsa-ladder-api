@@ -1,0 +1,30 @@
+{
+ "slug": "closest-pair-sum",
+ "topic": "two-pointers",
+ "stage": 0,
+ "order": 8,
+ "title": "Pair Closest to a Total",
+ "difficulty": "Medium",
+ "whatsNew": "Count Pairs With an Exact Total settled only for exact hits; here every step also records the best near miss, which is the idea Triple Closest to a Target is built on.",
+ "function": {
+  "name": "closestPairSum",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "sorted",
+    "type": "int[]"
+   },
+   {
+    "name": "target",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Start with the cheapest and the dearest item. If their total overshoots, which pointer has to move, and why is that safe?",
+  "You can no longer stop at the first exact hit. What do you have to carry along as the pointers move?",
+  "Two different pairs can be equally close. Which of them does the question ask you to report?"
+ ],
+ "trigger": "“Pair closest to a total in a sorted array” → the same squeeze, keeping the best near miss as you go."
+}

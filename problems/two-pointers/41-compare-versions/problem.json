@@ -1,0 +1,30 @@
+{
+ "slug": "compare-versions",
+ "topic": "two-pointers",
+ "stage": 4,
+ "order": 41,
+ "title": "Compare Two Versions",
+ "difficulty": "Easy",
+ "whatsNew": "Same After Backspaces walked two strings with a pointer each, decoding as it went; here each pointer decodes the next dotted part into a number before the comparison.",
+ "function": {
+  "name": "compareVersions",
+  "returns": "int",
+  "params": [
+   {
+    "name": "a",
+    "type": "String"
+   },
+   {
+    "name": "b",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The strings may have different numbers of parts. What should happen once one of them runs out?",
+  "What turns the characters of one part into the number it stands for?",
+  "Why does comparing the parts as text go wrong — what pair of versions would it get wrong?"
+ ],
+ "trigger": "“Compare two dotted / segmented strings” → a pointer per string, decoding one segment at a time."
+}

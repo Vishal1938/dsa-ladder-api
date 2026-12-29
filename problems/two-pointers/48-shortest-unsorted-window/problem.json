@@ -1,0 +1,26 @@
+{
+ "slug": "shortest-unsorted-window",
+ "topic": "two-pointers",
+ "stage": 5,
+ "order": 48,
+ "title": "The Window That Needs Sorting",
+ "difficulty": "Medium",
+ "whatsNew": "Mixed review: Squares of a Sorted List read an array from both ends at once; here two sweeps carry a running maximum in from the left and a running minimum in from the right.",
+ "function": {
+  "name": "shortestUnsorted",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Walk from the left keeping the largest book seen so far. What does it mean when a book is smaller than that?",
+  "Which of those out-of-place books tells you where the run has to end?",
+  "What does the matching walk from the right tell you?"
+ ],
+ "trigger": "“Shortest run that needs sorting” → sweep both ways, tracking the running max and the running min."
+}

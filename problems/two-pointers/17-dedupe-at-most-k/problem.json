@@ -1,0 +1,30 @@
+{
+ "slug": "dedupe-at-most-k",
+ "topic": "two-pointers",
+ "stage": 1,
+ "order": 17,
+ "title": "Keep at Most k of Each",
+ "difficulty": "Medium",
+ "whatsNew": "Keep at Most Two of Each with the look-back distance turned into a parameter: compare with the value k slots back in the kept part instead of exactly two.",
+ "function": {
+  "name": "dedupeAtMostK",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "sorted",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The earlier rung looked two slots back in the part it had already kept. Why two?",
+  "If you want to keep at most k copies, how far back should the comparison reach?",
+  "What has to happen while the kept part is still shorter than k?"
+ ],
+ "trigger": "“Keep at most k copies of each value in sorted data” → writer index, compared with the value k slots back."
+}

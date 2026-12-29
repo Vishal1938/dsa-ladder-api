@@ -1,0 +1,26 @@
+{
+ "slug": "longest-mountain",
+ "topic": "two-pointers",
+ "stage": 5,
+ "order": 47,
+ "title": "The Longest Climb and Descent",
+ "difficulty": "Medium",
+ "whatsNew": "Mixed review: Trapped Rain's habit of asking what lies to the left and to the right of a position, here applied to a peak that you then grow outwards in both directions.",
+ "function": {
+  "name": "longestMountain",
+  "returns": "int",
+  "params": [
+   {
+    "name": "heights",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "A ridge has exactly one highest point. What does that point look like compared with its two neighbours?",
+  "Once you have found such a point, how far does the ridge reach on each side?",
+  "After measuring one ridge, where is it safe to carry on looking from?"
+ ],
+ "trigger": "“Longest up-then-down stretch” → find each peak and grow outwards while the slope holds."
+}

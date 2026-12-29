@@ -1,0 +1,26 @@
+{
+ "slug": "two-squares",
+ "topic": "two-pointers",
+ "stage": 5,
+ "order": 50,
+ "title": "Sum of Two Squares",
+ "difficulty": "Medium",
+ "whatsNew": "Mixed review: Pair With a Given Sum, Sorted over a list nobody wrote down — the squares from 0 upwards are already in order, so the two ends can squeeze towards each other.",
+ "function": {
+  "name": "isTwoSquares",
+  "returns": "boolean",
+  "params": [
+   {
+    "name": "c",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "If you fixed one of the two squares, what would you have to recognise about what is left?",
+  "The squares 0, 1, 4, 9, … come in order. Which earlier rung works on an ordered list like that?",
+  "Where should the two ends start, and why is `Math.sqrt` on its own not safe here?"
+ ],
+ "trigger": "“Is it a sum of two squares?” → two pointers over 0 … floor(sqrt(c)), with an exact integer square root."
+}

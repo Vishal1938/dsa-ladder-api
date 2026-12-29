@@ -1,0 +1,30 @@
+{
+ "slug": "count-triples-below",
+ "topic": "two-pointers",
+ "stage": 2,
+ "order": 27,
+ "title": "Triples Under a Total",
+ "difficulty": "Medium",
+ "whatsNew": "Count Pairs Below a Total with one more number fixed in front, exactly the way Triples That Cancel Out does it: sort, fix the first, then squeeze what is left.",
+ "function": {
+  "name": "countTriplesBelow",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "target",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Three nested loops is the obvious plan. What does sorting first let you replace?",
+  "Fix the smallest of the three. What question is left about the rest of the list?",
+  "When a triple fits, how many other triples does that one discovery settle?"
+ ],
+ "trigger": "“Count triples under a limit” → sort, fix one, then the count-pairs-below squeeze on the rest."
+}

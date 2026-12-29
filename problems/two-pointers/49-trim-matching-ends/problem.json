@@ -1,0 +1,26 @@
+{
+ "slug": "trim-matching-ends",
+ "topic": "two-pointers",
+ "stage": 5,
+ "order": 49,
+ "title": "Trimming Both Ends",
+ "difficulty": "Medium",
+ "whatsNew": "Mixed review: the inward squeeze of Palindrome After Cleaning, except a match does not step one place — it eats the whole run of that character off both ends at once.",
+ "function": {
+  "name": "minLengthAfterTrims",
+  "returns": "int",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "What exactly has to be true before a step can happen at all?",
+  "When it does happen, how much comes off the front — one character, or more?",
+  "When does the trimming stop, and what is left in the middle?"
+ ],
+ "trigger": "“Trim equal runs off both ends until you cannot” → one pointer at each end, each eating a whole run."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "min-max-pair-sum",
+ "topic": "two-pointers",
+ "stage": 2,
+ "order": 30,
+ "title": "Fairest Pairing",
+ "difficulty": "Medium",
+ "whatsNew": "Fewest Boats' greedy pairing of the two ends, measured rather than counted: the lightest goes with the heaviest, and the worst of those totals is the answer.",
+ "function": {
+  "name": "minMaxPairSum",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Think about the heaviest member. Who should they be paired with, and why could nothing else be better?",
+  "Once the heaviest is settled, what does the rest of the problem look like?",
+  "If you sort the weights, which pairs does that rule actually produce?"
+ ],
+ "trigger": "“Pair everything up, minimise the worst pair” → sort, then pair the two ends inwards."
+}

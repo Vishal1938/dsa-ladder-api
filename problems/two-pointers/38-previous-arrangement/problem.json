@@ -1,0 +1,27 @@
+{
+ "slug": "previous-arrangement",
+ "topic": "two-pointers",
+ "stage": 3,
+ "order": 38,
+ "title": "Previous Arrangement",
+ "difficulty": "Medium",
+ "whatsNew": "Next Arrangement with every comparison turned round: find the last place that can be made SMALLER, swap in the largest value still below it, and then make the tail as large as possible.",
+ "function": {
+  "name": "prevPermutation",
+  "returns": "void",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ],
+  "outputArg": 0
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Next Arrangement looked for the last position that could be made bigger. What is the matching question here?",
+  "Once you have found that position, which of the values to its right should move into it?",
+  "After the swap, should the tail end up as small as possible or as large as possible?"
+ ],
+ "trigger": "“The previous arrangement in order” → Next Arrangement with every comparison reversed."
+}

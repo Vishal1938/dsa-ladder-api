@@ -1,0 +1,34 @@
+{
+ "slug": "remove-range",
+ "topic": "two-pointers",
+ "stage": 1,
+ "order": 14,
+ "title": "Remove a Range of Values",
+ "difficulty": "Easy",
+ "whatsNew": "Remove a Value with a wider keep-rule: the writer advances when an entry falls OUTSIDE [lo, hi], instead of when it differs from one number.",
+ "function": {
+  "name": "removeInRange",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "lo",
+    "type": "int"
+   },
+   {
+    "name": "hi",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which earlier rung is this, if the band held exactly one value?",
+  "Only one line of that rung has to change. Which line, and into what?",
+  "Does the writer ever overtake the reader?"
+ ],
+ "trigger": "“Filter in place on a condition, order preserved” → a reader index and a writer index moving together."
+}

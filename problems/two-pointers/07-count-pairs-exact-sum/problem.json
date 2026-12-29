@@ -1,0 +1,30 @@
+{
+ "slug": "count-pairs-exact-sum",
+ "topic": "two-pointers",
+ "stage": 0,
+ "order": 7,
+ "title": "Count Pairs With an Exact Total",
+ "difficulty": "Medium",
+ "whatsNew": "Pair With a Given Sum, Sorted stopped at the first hit; counting them all means measuring the run of equal values at each end — and spotting when both pointers sit inside the SAME run.",
+ "function": {
+  "name": "countPairsWithSum",
+  "returns": "long",
+  "params": [
+   {
+    "name": "sorted",
+    "type": "int[]"
+   },
+   {
+    "name": "target",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The two ends add up to the target. How many pairs does that single discovery actually account for?",
+  "Count how many copies of each of the two values sit at the two ends. What do you do with those two counts?",
+  "What goes wrong with that multiplication when the value at the left end equals the value at the right end?"
+ ],
+ "trigger": "“Count pairs with an exact sum in a sorted array” → squeeze, and on a hit multiply the two runs of equal values."
+}

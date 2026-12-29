@@ -1,0 +1,26 @@
+{
+ "slug": "reverse-vowels",
+ "topic": "two-pointers",
+ "stage": 0,
+ "order": 2,
+ "title": "Reverse the Vowels",
+ "difficulty": "Easy",
+ "whatsNew": "Reverse in Place, except each pointer first walks past every character it is not allowed to touch, so only the vowels trade places.",
+ "function": {
+  "name": "reverseVowels",
+  "returns": "String",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "If the word were nothing but vowels, which earlier rung would this be?",
+  "A pointer has landed on a consonant. Should it take part in the swap, or do something else first?",
+  "What stops the two pointers from swapping the same vowel twice?"
+ ],
+ "trigger": "“Reverse only the characters that satisfy X” → a pointer at each end, each skipping the rest."
+}

@@ -1,0 +1,34 @@
+{
+ "slug": "cross-pairs-at-most",
+ "topic": "two-pointers",
+ "stage": 4,
+ "order": 46,
+ "title": "Cross Pairs Under a Total",
+ "difficulty": "Medium",
+ "whatsNew": "Count Pairs Below a Total with the two pointers in different lists: one starts at the front of a and the other at the BACK of b, and a fitting pair ticks off everything b still has to the left.",
+ "function": {
+  "name": "countCrossAtMost",
+  "returns": "long",
+  "params": [
+   {
+    "name": "a",
+    "type": "int[]"
+   },
+   {
+    "name": "b",
+    "type": "int[]"
+   },
+   {
+    "name": "t",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Take the lightest starter. How many puddings go with it, and where do they sit in the second menu?",
+  "Now move to the next starter up. Can the number of puddings that fit ever grow?",
+  "So which way does the second pointer ever travel?"
+ ],
+ "trigger": "“Count cross pairs under a limit in two sorted lists” → walk one list forwards and the other backwards, never resetting."
+}
