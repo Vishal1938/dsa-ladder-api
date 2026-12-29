@@ -1,0 +1,26 @@
+{
+ "slug": "same-shape-rectangles",
+ "topic": "hashing",
+ "stage": 3,
+ "order": 35,
+ "title": "Rectangles of the Same Shape",
+ "difficulty": "Medium",
+ "whatsNew": "A computed key as in Best Pair With Equal Digit Sums, except this one must be REDUCED before it can be hashed: divide both sides by their greatest common divisor, because 2 by 3 and 4 by 6 are the same shape.",
+ "function": {
+  "name": "sameShapePairs",
+  "returns": "long",
+  "params": [
+   {
+    "name": "rects",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Two frames are the same shape when one proportion equals another. How do you compare two proportions without ever dividing?",
+  "You want a key, though, not a comparison. What is the smallest frame of each shape?",
+  "Which number, divided out of both sides, gets you there?"
+ ],
+ "trigger": "“Group things by a ratio” → divide both parts by their gcd and key on the reduced pair, never on a double."
+}

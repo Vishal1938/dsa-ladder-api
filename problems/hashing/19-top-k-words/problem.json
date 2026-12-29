@@ -1,0 +1,30 @@
+{
+ "slug": "top-k-words",
+ "topic": "hashing",
+ "stage": 1,
+ "order": 19,
+ "title": "Top k Words",
+ "difficulty": "Medium",
+ "whatsNew": "Top k Most Frequent with words in place of numbers: the same count-then-order, with the tie going to the alphabetically smaller word instead of the smaller id.",
+ "function": {
+  "name": "topKWords",
+  "returns": "List<String>",
+  "params": [
+   {
+    "name": "words",
+    "type": "String[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "What do you need in hand before the phrase “most common” means anything?",
+  "Once you have the counts, how many things are actually left to put in order?",
+  "Two words said the same number of times have to come out in a fixed order. Where does that rule belong?"
+ ],
+ "trigger": "“Top k by frequency” → count into a map first, then order the distinct keys."
+}

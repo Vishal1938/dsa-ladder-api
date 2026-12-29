@@ -1,0 +1,30 @@
+{
+ "slug": "longest-with-diff",
+ "topic": "hashing",
+ "stage": 2,
+ "order": 29,
+ "title": "Longest Chain With a Fixed Step",
+ "difficulty": "Medium",
+ "whatsNew": "Longest Run of Consecutive Values asked a set “is x − 1 here?”; this asks a map “how long was the best chain ending at x − d?”, so the map now stores a length rather than mere membership.",
+ "function": {
+  "name": "longestWithDiff",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "d",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Think about the hold where a chain ends. What single earlier value could the hold before it have had?",
+  "Suppose you already knew, for every altitude, the longest chain ending there. How would you extend that to the hold you are looking at now?",
+  "What should the map hold at the end, and what does a step of zero do to your reasoning?"
+ ],
+ "trigger": "“Longest run with a fixed step, keeping order” → map value → best chain ending there, built left to right."
+}

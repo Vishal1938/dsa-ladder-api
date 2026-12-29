@@ -1,0 +1,34 @@
+{
+ "slug": "cross-list-pairs",
+ "topic": "hashing",
+ "stage": 3,
+ "order": 36,
+ "title": "One From Each of Two Lists",
+ "difficulty": "Easy",
+ "whatsNew": "Count Pairs With a Given Sum split over two lists, and the step before One From Each of Four Lists: hash one list and scan the other. Four lists is this same move, once each half has been folded down into its sums.",
+ "function": {
+  "name": "countCrossPairs",
+  "returns": "long",
+  "params": [
+   {
+    "name": "a",
+    "type": "int[]"
+   },
+   {
+    "name": "b",
+    "type": "int[]"
+   },
+   {
+    "name": "target",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Trying every bundle means one loop per list. How many steps is that when both lists are long?",
+  "Fix the price you take from the second list. What is the only price that would complete the bundle?",
+  "Which earlier rung already answers “how many of this exact value have I got?” in one step?"
+ ],
+ "trigger": "“One from each of two lists summing to T” → tally one list, then look up target − y for each y in the other."
+}

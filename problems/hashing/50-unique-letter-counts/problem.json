@@ -1,0 +1,26 @@
+{
+ "slug": "unique-letter-counts",
+ "topic": "hashing",
+ "stage": 5,
+ "order": 50,
+ "title": "No Two Letters Alike",
+ "difficulty": "Medium",
+ "whatsNew": "Mixed review: a tally of 26 counts as in Letter Budget, and then a set of the counts themselves — the keys you look things up by do not have to be the letters.",
+ "function": {
+  "name": "minDeletions",
+  "returns": "int",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "What exactly has to end up all different, and how many of those things are there at most?",
+  "Deal with the biggest count first. If the count you are holding has already been claimed, what is the cheapest thing to do with it?",
+  "Which earlier chapter answers “has this number been claimed already?” in one step?"
+ ],
+ "trigger": "“Make the counts themselves unique” → tally the letters, then walk the counts biggest first against a set of the ones already taken."
+}

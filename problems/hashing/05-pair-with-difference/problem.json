@@ -1,0 +1,30 @@
+{
+ "slug": "pair-with-difference",
+ "topic": "hashing",
+ "stage": 0,
+ "order": 5,
+ "title": "Pair With a Given Difference",
+ "difficulty": "Medium",
+ "whatsNew": "Same map of value to first index as Pair With a Given Sum, except a value now has TWO possible partners — one d below it and one d above — so you look both up and keep the better.",
+ "function": {
+  "name": "pairWithDiff",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "d",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Fix the later position j. Which values could possibly sit at i, now that the difference may fall either way?",
+  "So while walking j from left to right, what should the map already hold about everything to the left?",
+  "What happens to those two partner values when d is 0, and does your answer still obey the tie rule?"
+ ],
+ "trigger": "“Find a pair differing by d” → map value → first index, then look up both x − d and x + d."
+}

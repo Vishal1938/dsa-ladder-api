@@ -1,0 +1,30 @@
+{
+ "slug": "count-pairs-with-diff",
+ "topic": "hashing",
+ "stage": 0,
+ "order": 10,
+ "title": "Count Pairs With a Given Difference",
+ "difficulty": "Medium",
+ "whatsNew": "Count Pairs With a Given Sum again, on the difference: ask the map how many partners you have already passed — and notice that when d is 0 there is only one partner value, not two.",
+ "function": {
+  "name": "countPairsWithDiff",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "d",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "In Pair With a Given Difference you stopped at the first pair. What does the map have to count instead if you must not stop?",
+  "For the reading at j, how many valid partners sit to its left?",
+  "Write out what your method does when d is 0. Is each pair counted once, or twice?"
+ ],
+ "trigger": "“Count pairs differing by d” → frequency map of what you passed, add count[x − d] and count[x + d]."
+}

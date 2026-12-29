@@ -1,0 +1,26 @@
+{
+ "slug": "equal-distance-triples",
+ "topic": "hashing",
+ "stage": 5,
+ "order": 51,
+ "title": "Equally Far Apart",
+ "difficulty": "Medium",
+ "whatsNew": "Mixed review: grouping by a computed key and counting the pairs inside each group, as in Pairs With a Divisible Sum — only the key is a distance and the grouping starts afresh for every point.",
+ "function": {
+  "name": "countEqualDistanceTriples",
+  "returns": "long",
+  "params": [
+   {
+    "name": "points",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The first marker of a triple plays a different part from the other two. So what should you fix first?",
+  "With marker i fixed, what do you need to know about the rest — and which earlier chapter gives you “how many share this key?”",
+  "If m markers all stand the same distance from i, how many sightings does that give? And should you compare distances, or something you can hold exactly?"
+ ],
+ "trigger": "“Count triples where two distances match” → fix the first point, tally the squared distances, and pair up inside each tally."
+}

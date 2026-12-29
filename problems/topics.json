@@ -251,6 +251,46 @@
       "note": "Three families of sets: rows, columns, boxes (box = r//3, c//3)."
      }
     ]
+   },
+   {
+    "name": "Mixed review",
+    "exam": [
+     {
+      "id": 1207,
+      "title": "Unique Number of Occurrences",
+      "slug": "unique-number-of-occurrences",
+      "rating": 1196,
+      "note": "Count the values, then ask whether the counts themselves are all different."
+     },
+     {
+      "id": 2225,
+      "title": "Find Players With Zero or One Losses",
+      "slug": "find-players-with-zero-or-one-losses",
+      "rating": 1316,
+      "note": "One map of losses per player; everyone who ever played but never lost twice."
+     },
+     {
+      "id": 2260,
+      "title": "Minimum Consecutive Cards to Pick Up",
+      "slug": "minimum-consecutive-cards-to-pick-up",
+      "rating": 1365,
+      "note": "Map each value to its last index and keep the smallest gap between two equal cards."
+     },
+     {
+      "id": 594,
+      "title": "Longest Harmonious Subsequence",
+      "slug": "longest-harmonious-subsequence",
+      "rating": 0,
+      "note": "Frequency map, then the best count[x] + count[x + 1] over every x."
+     },
+     {
+      "id": 554,
+      "title": "Brick Wall",
+      "slug": "brick-wall",
+      "rating": 0,
+      "note": "Count where the seams fall: the running width per row is the key, and the busiest seam wins."
+     }
+    ]
    }
   ]
  },

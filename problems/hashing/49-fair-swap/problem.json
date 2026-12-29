@@ -1,0 +1,30 @@
+{
+ "slug": "fair-swap",
+ "topic": "hashing",
+ "stage": 5,
+ "order": 49,
+ "title": "Make the Totals Match",
+ "difficulty": "Easy",
+ "whatsNew": "Mixed review: rearranging a condition until one side names only the value you are holding, then asking a set for the other side — the move behind Steady Pairs and Pair With a Given Sum both.",
+ "function": {
+  "name": "fairSwap",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "a",
+    "type": "int[]"
+   },
+   {
+    "name": "b",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Write down the two totals after the swap, in terms of the old totals and of x and y. When are they equal?",
+  "That boils down to one fixed quantity. So once you have picked x, how much choice is left over y?",
+  "What happens when the two totals differ by an odd amount?"
+ ],
+ "trigger": "“Swap one item from each side to level two totals” → work out the required difference, then look it up in a set."
+}

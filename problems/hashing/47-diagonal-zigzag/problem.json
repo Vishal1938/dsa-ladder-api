@@ -1,0 +1,26 @@
+{
+ "slug": "diagonal-zigzag",
+ "topic": "hashing",
+ "stage": 4,
+ "order": 47,
+ "title": "Zigzag Along the Diagonals",
+ "difficulty": "Medium",
+ "whatsNew": "Spiral Walk crossed a grid by shrinking four boundaries; this groups its cells instead — every cell on one anti-diagonal shares the same r + c, and the direction of travel flips from one diagonal to the next.",
+ "function": {
+  "name": "diagonalZigzag",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "grid",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Write out the row and column of a few cells on the same diagonal. What do they have in common?",
+  "For one diagonal, where does it start and where does it stop — and how does that change once the diagonal runs off an edge?",
+  "Which diagonals are read upwards and which downwards?"
+ ],
+ "trigger": "“Read a grid diagonally” → group cells by r + c, and reverse every other group."
+}

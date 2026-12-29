@@ -1,0 +1,26 @@
+{
+ "slug": "digit-anagram-pairs",
+ "topic": "hashing",
+ "stage": 3,
+ "order": 34,
+ "title": "Tickets With the Same Digits",
+ "difficulty": "Medium",
+ "whatsNew": "Best Pair With Equal Digit Sums keyed on the digit SUM; the digit TALLY is a sharper key, and this time you count every pair rather than keeping the best one.",
+ "function": {
+  "name": "countDigitAnagramPairs",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Two cousins need not be equal, but something built from them must be. What?",
+  "Best Pair With Equal Digit Sums boiled a number down to one number. Why is a digit sum too blunt here — which non-cousins would it lump together?",
+  "Once every ticket has a key, which earlier rung does the counting?"
+ ],
+ "trigger": "“Pairs whose digits are rearrangements” → key on the digit tally (or the sorted digits), then count equal keys."
+}

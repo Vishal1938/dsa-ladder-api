@@ -1,0 +1,30 @@
+{
+ "slug": "distinct-in-windows",
+ "topic": "hashing",
+ "stage": 0,
+ "order": 11,
+ "title": "Different Values in Every Window",
+ "difficulty": "Medium",
+ "whatsNew": "Count Equal Pairs kept a map of counts that only ever grew; this is the first one you take OUT of as well, and a key whose count falls to zero has to be deleted or the map's size stops meaning “how many different values”.",
+ "function": {
+  "name": "distinctInWindows",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Two windows next to each other differ by two tracks only. Which ones?",
+  "A count map tells you how often each id is in the window. What do you want to read off it, and when is that reading wrong?",
+  "An id whose count drops to zero is still a key in the map. Why does that matter here, when it never did before?"
+ ],
+ "trigger": "“How many different values in every window” → a count map you add to and remove from, deleting keys that reach zero."
+}
