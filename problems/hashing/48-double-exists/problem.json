@@ -1,0 +1,26 @@
+{
+ "slug": "double-exists",
+ "topic": "hashing",
+ "stage": 5,
+ "order": 48,
+ "title": "Twice as Big",
+ "difficulty": "Easy",
+ "whatsNew": "Mixed review: the one-step lookup of Seen Before?, where the partner you are hunting for is twice the current value — or half of it.",
+ "function": {
+  "name": "hasDouble",
+  "returns": "boolean",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "What single question about “everything I have passed so far” would settle each line in one step?",
+  "For the amount x there are two lines that would answer it. Which two?",
+  "Work your method through on a receipt of two zeros, and then on a receipt of one zero."
+ ],
+ "trigger": "“Is some value twice another?” → walk once, asking a set about 2x and x / 2 before adding x."
+}

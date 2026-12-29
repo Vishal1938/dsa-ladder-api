@@ -1,0 +1,30 @@
+{
+ "slug": "duplicate-within-k",
+ "topic": "hashing",
+ "stage": 0,
+ "order": 2,
+ "title": "Duplicate Nearby",
+ "difficulty": "Easy",
+ "whatsNew": "Seen Before? asked only whether a value came back; swapping its set for a map of each value's LAST index also tells you how long ago, which is what a window needs.",
+ "function": {
+  "name": "nearbyDuplicate",
+  "returns": "boolean",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Seen Before? kept a set of the values it had met. What does a set fail to tell you once the question mentions how far apart the two scans are?",
+  "For the item at position j, which earlier position of the same id is the only one worth remembering?",
+  "When you meet an id you have seen before and it is too far back to count, what should the map hold afterwards?"
+ ],
+ "trigger": "“The same value twice, but within k places” → a map from value to its most recent index."
+}

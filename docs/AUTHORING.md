@@ -62,13 +62,18 @@ primitive. The API advertises `pos` as an extra input with a note explaining wha
 
 Generator kinds (`TestGen`): `int`, `const`, `intArray`, `choiceArray`, `bits`, `intMatrix`, `gridWithEqualLines`,
 `string`, `wordArray`, `nearPalindrome`, `sortedWithBuffer`, `disjointIntervals`, `ranges` (of an array/string argument),
-`rects` (of a matrix argument), `updates`, `intervals`, `trips`, and `shuffleOf` / `sentenceFor` / `subsequenceOf` /
-`insertBackspacePairs` (all of an earlier string argument). Sizes are `"n"` or `"nMin"`/`"nMax"`.
+`rects` (of a matrix argument), `updates`, `intervals`, `trips`, `sentence`, and `shuffleOf` / `sentenceFor` /
+`subsequenceOf` / `insertBackspacePairs` (all of an earlier string argument). Sizes are `"n"` or `"nMin"`/`"nMax"`.
 `rotatedSorted`, `pairsWithSingle`, `mountain`, `sortedMatrix` (row-major sorted), `sortedGrid` (each row and column
 sorted; `"descending": true` to flip it) and `sortedPairs` (`[lo, hi]` value ranges) cover the binary-search shapes.
 `ranges`/`rects`/`updates` accept `"wide": true` for near-full ranges, which is what makes naive per-query loops time out.
 `intArray` accepts `"maxIsN": true` (with an optional `"maxOffset"`) for the "values are 1..n" problems, plus
 `"sorted": true` and `"distinct": true`; `string` also accepts `"sorted": true`.
+`permutationWithRepeat` (needs `n >= 2`) shuffles 1..n and overwrites one entry with a copy of another, so exactly one
+value appears twice and exactly one is missing — `intArray` with `"maxIsN"` draws freely from 1..n and cannot promise
+that shape. `sentence` (`"minWord"`, `"maxWord"`, `"alphabet"`) joins words with single spaces into **one** string of
+length `n`, with no leading or trailing space: `sentenceFor` needs an earlier pattern argument to copy, so it cannot be
+the only argument a method takes, which is what the "reverse the words in place" shape needs.
 `binaryTree` (`"shape"`: `random`, `skewed` or `complete`, with `"skewed": "left"`/`"right"` to force a chain's
 direction, `"maxDepth"` to cap a random shape and `"distinct": true`), `bst` (distinct values inserted into a search
 tree, `"shape"`: `random` or `skewed`) and `treeTraversal` (`"order"`: `preorder`, `inorder` or `postorder` of a tree

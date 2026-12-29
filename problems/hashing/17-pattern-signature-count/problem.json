@@ -1,0 +1,30 @@
+{
+ "slug": "pattern-signature-count",
+ "topic": "hashing",
+ "stage": 1,
+ "order": 17,
+ "title": "How Many Words Fit the Pattern",
+ "difficulty": "Medium",
+ "whatsNew": "The two-way mapping of Does the Sentence Follow the Pattern? turned into a key: rewrite every word as the order in which its letters first appear, and checking a word becomes comparing two keys.",
+ "function": {
+  "name": "countMatching",
+  "returns": "int",
+  "params": [
+   {
+    "name": "words",
+    "type": "String[]"
+   },
+   {
+    "name": "pattern",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Checking one word against the pattern is the earlier rung's job. What makes doing it once per word feel wasteful?",
+  "Could you rewrite a word so that every word fitting the pattern is rewritten to exactly the same thing?",
+  "Walk a word left to right. If you numbered its letters by the order you first meet them, what would “abb” become — and what would “mnn” become?"
+ ],
+ "trigger": "“How many strings follow this pattern?” → replace each string by its first-appearance signature and compare keys."
+}

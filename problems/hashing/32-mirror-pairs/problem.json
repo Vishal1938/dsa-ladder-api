@@ -1,0 +1,26 @@
+{
+ "slug": "mirror-pairs",
+ "topic": "hashing",
+ "stage": 3,
+ "order": 32,
+ "title": "Mirror Pairs",
+ "difficulty": "Medium",
+ "whatsNew": "Steady Pairs with the sign turned round: nums[i] − nums[j] == j − i rearranges to nums[i] + i == nums[j] + j, so the key is a sum where it used to be a difference.",
+ "function": {
+  "name": "countMirrorPairs",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The condition names both seconds at once. Can you shuffle it so that each side mentions only one of them?",
+  "Steady Pairs ended with a subtraction as its key. What does this one end with?",
+  "Once both sides read the same way, which earlier rung is this?"
+ ],
+ "trigger": "A condition tying i to j → rewrite it as f(i) = f(j), then count equal keys."
+}

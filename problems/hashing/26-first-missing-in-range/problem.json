@@ -1,0 +1,26 @@
+{
+ "slug": "first-missing-in-range",
+ "topic": "hashing",
+ "stage": 2,
+ "order": 26,
+ "title": "First Gap in 1..n",
+ "difficulty": "Medium",
+ "whatsNew": "The step before Smallest Missing Positive: here every value really is between 1 and n, so the sign marks of Missing Numbers are enough and nothing has to be swapped into place.",
+ "function": {
+  "name": "firstMissing1toN",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which earlier rung already finds every missing value when the values are promised to lie in 1..n?",
+  "You only want the first gap, not all of them. Does that change the marking pass, or only what you do afterwards?",
+  "If the log turns out to mention every locker, what should come back?"
+ ],
+ "trigger": "Values promised to be 1..n and you want the first gap → sign-mark slot v − 1, then find the first slot still positive."
+}

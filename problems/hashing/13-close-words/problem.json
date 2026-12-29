@@ -1,0 +1,30 @@
+{
+ "slug": "close-words",
+ "topic": "hashing",
+ "stage": 1,
+ "order": 13,
+ "title": "Close Enough Words",
+ "difficulty": "Medium",
+ "whatsNew": "Same Letters is the strict case, where the two tallies match exactly; here only the SET of letters and the multiset of counts have to match, because you may also trade two letters' identities.",
+ "function": {
+  "name": "closeWords",
+  "returns": "boolean",
+  "params": [
+   {
+    "name": "a",
+    "type": "String"
+   },
+   {
+    "name": "b",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Take the two moves one at a time. What does the first move leave unchanged about a word?",
+  "The second move does not introduce a letter that was not there before. So what must be true of the two sets of letters used?",
+  "What does the second move do to the list of counts — change the numbers, or just which letter holds which?"
+ ],
+ "trigger": "“Equal after swapping positions and trading letter identities” → same set of letters, same counts as a multiset."
+}

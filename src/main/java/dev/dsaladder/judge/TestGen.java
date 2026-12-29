@@ -395,6 +395,19 @@ public final class TestGen {
                 sortAscending(l);
                 return l;
             }
+            case "permutationWithRepeat": {
+                // a shuffled permutation of 1..n with one entry overwritten by a copy of another, so exactly one
+                // value appears twice and exactly one is missing - the shape "one value twice, one gone" promises
+                int n = size(m, r);
+                if (n < 2) throw new IllegalArgumentException("permutationWithRepeat: needs n >= 2");
+                List<Object> l = new ArrayList<>(n);
+                for (int k = 1; k <= n; k++) l.add((long) k);
+                shuffle(l, r);
+                int gone = r.nextInt(n), copied = r.nextInt(n - 1);
+                if (copied >= gone) copied++;                                // any slot but the one being overwritten
+                l.set(gone, l.get(copied));
+                return l;
+            }
             case "mountain": {
                 // strictly up then strictly down, so the peak is unique
                 int n = size(m, r);
@@ -692,6 +705,23 @@ public final class TestGen {
                     out.set(r.nextInt(out.size()), (String) words.get(r.nextInt(words.size())));
                 }
                 return String.join(" ", out);
+            }
+            case "sentence": {
+                // words joined by single spaces, with no leading or trailing space, as ONE string - what the
+                // "reverse the words" problems take as a char[]. sentenceFor needs a pattern argument to copy; this
+                // kind stands on its own, so it can be the only argument a method has.
+                int n = size(m, r);
+                int lo = i(m, "minWord", 1), hi = i(m, "maxWord", lo);
+                String alpha = (String) m.getOrDefault("alphabet", "abcdefghijklmnopqrstuvwxyz");
+                StringBuilder sb = new StringBuilder(n + hi);
+                while (sb.length() < n) {
+                    if (sb.length() > 0) sb.append(' ');
+                    sb.append(word(alpha, r.nextInt(lo, hi + 1), r));
+                }
+                sb.setLength(n);                                             // cut to the asked-for length, which
+                while (sb.length() > 0 && sb.charAt(sb.length() - 1) == ' ') // can leave a space dangling
+                    sb.setLength(sb.length() - 1);
+                return sb.toString();
             }
             case "gridWithEqualLines": {
                 // An n x n grid in which `copies` columns are copies of a row, so row/column matches actually exist.

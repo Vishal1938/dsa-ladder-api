@@ -1,0 +1,26 @@
+{
+ "slug": "shift-groups",
+ "topic": "hashing",
+ "stage": 1,
+ "order": 15,
+ "title": "Shifted Word Groups",
+ "difficulty": "Medium",
+ "whatsNew": "Letter Groups with a different key: not the letter tally but the gaps between neighbouring letters, which is the one thing shifting a whole word leaves alone.",
+ "function": {
+  "name": "groupShifted",
+  "returns": "List<List<String>>",
+  "params": [
+   {
+    "name": "words",
+    "type": "String[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Shifting changes every letter. Is there anything about a word it does not change?",
+  "Look at two neighbouring letters before and after a shift. What happens to the distance between them?",
+  "Letter Groups sorted each word to get a key. What is the matching key here, and what has to happen at the end of the alphabet?"
+ ],
+ "trigger": "“Group words that are shifts of each other” → key on the gaps between consecutive letters, taken mod 26."
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "missing-and-repeated",
+ "topic": "hashing",
+ "stage": 2,
+ "order": 24,
+ "title": "The Double and the Gap",
+ "difficulty": "Easy",
+ "whatsNew": "Missing Numbers and Repeated Numbers answered in one pass: the very same sign marks name both the value that came twice and the one that never came.",
+ "function": {
+  "name": "missingAndRepeated",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Missing Numbers marked slot v − 1 to record that value v turned up. What did Repeated Numbers read off those same marks?",
+  "Can one walk of the array collect both facts at once?",
+  "After the marking pass, what is still true of the slot belonging to the number nobody wrote?"
+ ],
+ "trigger": "“One value twice, one value missing, in 1..n” → sign-mark slot v − 1; a marked slot names the double, an unmarked one the gap."
+}

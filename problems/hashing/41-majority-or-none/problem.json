@@ -1,0 +1,26 @@
+{
+ "slug": "majority-or-none",
+ "topic": "hashing",
+ "stage": 4,
+ "order": 41,
+ "title": "Majority, or None at All",
+ "difficulty": "Easy",
+ "whatsNew": "Majority Vote without the promise: the vote still finds the only candidate that could possibly win, so all that is missing is a second pass to check it really did.",
+ "function": {
+  "name": "majorityOrNone",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Run the pairing-off argument of the earlier rung on a list with no winner. What does it leave you holding?",
+  "Whatever it leaves you holding, what is the one thing you still do not know about it?",
+  "How many extra passes does finding that out cost?"
+ ],
+ "trigger": "“A value occurring more than half the time, if there is one” → the voting pass, then a counting pass to confirm."
+}

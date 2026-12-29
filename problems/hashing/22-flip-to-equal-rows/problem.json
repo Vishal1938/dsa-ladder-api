@@ -1,0 +1,26 @@
+{
+ "slug": "flip-to-equal-rows",
+ "topic": "hashing",
+ "stage": 1,
+ "order": 22,
+ "title": "Flip Columns for Equal Rows",
+ "difficulty": "Medium",
+ "whatsNew": "Matching Row and Column keyed a row exactly as it stands; here the key has to be normalised first, because a row and its exact opposite are settled by the very same choice of flips.",
+ "function": {
+  "name": "maxEqualRows",
+  "returns": "int",
+  "params": [
+   {
+    "name": "bits",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Start with one row. Is there always a choice of columns that makes that row plain?",
+  "Now take a second row. Under what circumstances does the choice that settles the first row settle the second one too?",
+  "So which rows can be grouped together, and what key would put exactly those rows in one bucket?"
+ ],
+ "trigger": "“Flip columns to make rows equal” → normalise each row so it starts with 0, then count the keys."
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "common-elements",
+ "topic": "hashing",
+ "stage": 0,
+ "order": 8,
+ "title": "What Both Lists Hold",
+ "difficulty": "Easy",
+ "whatsNew": "Letter Budget's tally-then-spend, with numbers instead of letters: count one side, then spend from the other so a value kept twice over there can only be taken twice over here.",
+ "function": {
+  "name": "commonElements",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "a",
+    "type": "int[]"
+   },
+   {
+    "name": "b",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Does the order the parts arrive in matter at all for deciding which ones match?",
+  "If you tallied up one of the lists first, what would you then do while walking the other?",
+  "A part the first room holds twice must not be matched three times. What has to happen to the tally as you spend it?"
+ ],
+ "trigger": "“What do both lists hold, repeats included?” → tally one side, then spend it down while scanning the other."
+}
