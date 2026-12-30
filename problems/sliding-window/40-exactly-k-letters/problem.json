@@ -1,0 +1,30 @@
+{
+ "slug": "exactly-k-letters",
+ "topic": "sliding-window",
+ "stage": 4,
+ "order": 40,
+ "title": "Substrings With Exactly k Letters",
+ "difficulty": "Medium",
+ "whatsNew": "Stretches With Exactly k Different Values on a string rather than an array: the same at-most minus at-most, with a 26-slot tally standing in for the map.",
+ "function": {
+  "name": "countExactlyKLetters",
+  "returns": "long",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "“Exactly k” is awkward. Which nearby question is much easier to answer with one window?",
+  "If you could count the runs using at most k letters, how would you get to exactly k?",
+  "How many slots does the tally need, whatever the text is?"
+ ],
+ "trigger": "“Exactly k distinct” → at-most(k) minus at-most(k − 1)."
+}

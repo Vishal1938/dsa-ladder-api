@@ -1,0 +1,30 @@
+{
+ "slug": "raise-to-match",
+ "topic": "sliding-window",
+ "stage": 1,
+ "order": 21,
+ "title": "Raise Them Until They Match",
+ "difficulty": "Medium",
+ "whatsNew": "Longest Run After k Replacements spent a budget to make a window uniform; the budget here buys +1 steps rather than replacements, which only becomes a window problem once the values are SORTED.",
+ "function": {
+  "name": "maxFrequency",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "ops",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "An operation only ever raises a dial. So among the dials you end up matching, which one decides the target reading?",
+  "Does the order the dials are written in matter, and what does that let you do first?",
+  "Once the readings are in order, what does it cost to lift a whole run of them up to the last one?"
+ ],
+ "trigger": "“Make as many equal as possible under a budget of +1 steps” → sort, then a window priced by its top value."
+}

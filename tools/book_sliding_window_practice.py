@@ -1,4 +1,4 @@
-"""Practice expansion for the Sliding Window problem book: +22 rungs, then the whole book is renumbered.
+"""Practice expansion for the Sliding Window problem book: +26 rungs, then the whole book is renumbered.
 
 Run:  python3 tools/book_sliding_window_practice.py
 
@@ -12,10 +12,11 @@ smaller step before a harder rung), NEW (a pattern the book did not have) and RE
 say nothing about which idea applies). Every new whatsNew names the earlier rung it repeats or extends - that
 link is the point of the expansion.
 
-NOTE: the brief asked for 26 new rungs ending at 51 problems. Four never arrived: Part A was truncated mid-word
-after "- after longest-repeat-after-chang", losing the fifth Stage 1 rung and the whole Stage 2 section (which
-by the arithmetic 25 + 26 = 51 was to add three). Those four are simply absent from BOOK below; adding them
-later is a matter of naming them in the right place and re-running this script, which renumbers idempotently.
+Part A of the brief was truncated mid-word after "- after longest-repeat-after-chang", so four rungs arrived
+late, in a follow-up: raise-to-match (Stage 1) and shortest-k-copies, shortest-all-values and
+rebalance-letters (Stage 2). They are in BOOK at the positions given, which is all it took - this script
+renumbers the whole book idempotently and progress is keyed by slug, so the rungs committed before them just
+shifted order.
 """
 import json, os, re, textwrap
 
@@ -28,9 +29,9 @@ BOOK = [
          "best-distinct-window"]),
     (1, ["longest-unique-run", "longest-ones-k-flips", "longest-sum-within", "longest-two-types",
          "longest-k-distinct", "best-unique-sum", "longest-limited-copies", "budget-substring",
-         "one-adjacent-repeat", "longest-repeat-after-changes"]),
-    # Stage 2 gains nothing: its section of the brief never arrived.
-    (2, ["shortest-sum-at-least", "zero-from-ends", "smallest-covering-window"]),
+         "one-adjacent-repeat", "longest-repeat-after-changes", "raise-to-match"]),
+    (2, ["shortest-sum-at-least", "shortest-k-copies", "zero-from-ends", "shortest-all-values",
+         "smallest-covering-window", "rebalance-letters"]),
     (3, ["product-below-k", "count-sum-within", "score-below-k", "all-three-letters",
          "count-equal-pairs-windows", "max-at-least-k-times", "count-all-distinct"]),
     (4, ["binary-sum-goal", "count-sum-between", "k-odd-subarrays", "bounded-maximum",
@@ -501,6 +502,244 @@ Return the length of the longest run of consecutive characters of `s` holding at
             }
         }
         return best;
+    }""")
+
+prob(slug="raise-to-match", stage=1, title="Raise Them Until They Match", difficulty="Medium",
+ whats="Longest Run After k Replacements spent a budget to make a window uniform; the budget here buys +1 steps rather than replacements, which only becomes a window problem once the values are SORTED.",
+ f=fn("maxFrequency", "int", ("int[]", "nums"), ("long", "ops")),
+ statement="""
+A workshop tops up the readings on a row of dials. One operation adds `1` to any single dial, and at most `ops` operations may be used in total.
+
+Return the largest number of dials that can be made to show the same reading.
+""", constraints=["1 <= nums.length <= 2 * 10^5", "1 <= nums[i] <= 10^9",
+                  "0 <= ops <= 10^18",
+                  "the cost of levelling a group can exceed a 32-bit integer, so use 64-bit arithmetic"],
+ hints=["An operation only ever raises a dial. So among the dials you end up matching, which one decides the target reading?",
+        "Does the order the dials are written in matter, and what does that let you do first?",
+        "Once the readings are in order, what does it cost to lift a whole run of them up to the last one?"],
+ trigger="“Make as many equal as possible under a budget of +1 steps” → sort, then a window priced by its top value.",
+ examples=[([[1, 2, 4], 5], 3, "Raise the 1 by three and the 2 by two, and all three dials read 4."),
+           ([[5, 5, 5], 0], 3, "They already match."),
+           ([[1, 10], 2], 1, "Two operations cannot bridge the gap.")],
+ tests=[[[1], 0], [[1, 1], 0], [[1, 2], 1], [[1, 1, 1, 1], 100], [[1000000000, 1], 1000000000], [[3, 1, 2], 2]],
+ # a budget nothing can exhaust keeps the window whole, so the brute really does price every run
+ gen=[{"seed": 7221, "count": 1, "args": [arr(200000, 1, 1000000000), K(1000000000000000000)]},
+      {"seed": 7222, "count": 1, "args": [arr(200000, 1, 1000), K(100000000)]},
+      {"seed": 7223, "count": 1, "args": [arr(200000, 7, 7), K(0)]},
+      {"seed": 7224, "count": 1, "args": [arr(200000, 1, 1000000000), K(0)]}],
+ cross=[{"seed": 1321, "count": 100, "args": [arrr(1, 12, 1, 10), K(6)]},
+        {"seed": 1322, "count": 100, "args": [arrr(1, 12, 1, 10), K(0)]},
+        {"seed": 1323, "count": 80, "args": [arrr(1, 8, 1, 4), K(3)]},
+        {"seed": 1324, "count": 60, "args": [arrr(1, 8, 1, 1000), K(1000)]}],
+ ref="""
+    public int maxFrequency(int[] nums, long ops) {
+        Arrays.sort(nums);
+        long sum = 0;
+        int left = 0, best = 1;
+        for (int r = 0; r < nums.length; r++) {
+            sum += nums[r];
+            // lifting the whole window up to nums[r] costs this, since nums[r] is its largest
+            while ((long) nums[r] * (r - left + 1) - sum > ops) sum -= nums[left++];
+            best = Math.max(best, r - left + 1);
+        }
+        return best;
+    }""",
+ brute="""
+    public int maxFrequency(int[] nums, long ops) {
+        Arrays.sort(nums);
+        int best = 1;
+        for (int left = 0; left < nums.length; left++) {
+            long sum = 0;
+            for (int r = left; r < nums.length; r++) {       // price every run from scratch
+                sum += nums[r];
+                if ((long) nums[r] * (r - left + 1) - sum <= ops) best = Math.max(best, r - left + 1);
+            }
+        }
+        return best;
+    }""")
+
+# ============================== Stage 2: shortest valid window ==============================
+prob(slug="shortest-k-copies", stage=2, title="Shortest Stretch With k Copies", difficulty="Easy",
+ whats="Shortest Stretch Reaching a Total with a tally in place of a total: the window keeps giving ground on the left while it still holds k copies of x, and the smallest one that does is the answer.",
+ f=fn("shortestKCopies", "int", ("int[]", "nums"), ("int", "x"), ("int", "k")),
+ statement="""
+A production line logs the machine that made each item. An inspector wants the tightest run of consecutive items that still contains at least `k` items from machine `x`.
+
+Return the length of the shortest such run, or `-1` if no run contains that many.
+""", constraints=["1 <= nums.length <= 2 * 10^5", "1 <= k <= nums.length",
+                  "-10^9 <= nums[i], x <= 10^9"],
+ hints=["Which earlier rung finds the shortest run once a running quantity is big enough?",
+        "What is the running quantity here, and what does adding one item on the right do to it?",
+        "Once a run is good enough, what is worth trying before moving the right-hand end on?"],
+ trigger="“Shortest run holding enough of something” → grow on the right, then squeeze from the left while it still qualifies.",
+ examples=[([[1, 2, 1, 3, 1], 1, 2], 3, "Either the first two 1s or the last two, three items apart each."),
+           ([[1, 1], 1, 2], 2, ""),
+           ([[1, 2], 5, 1], -1, "Machine 5 never appears.")],
+ tests=[[[1], 1, 1], [[1], 2, 1], [[1, 1, 1], 1, 3], [[2, 1, 2, 1, 2], 2, 2], [[5, 5], 5, 3],
+        [[0, 0, 0], 0, 1]],
+ # a machine that never appears, and a k about half the line: either way the brute scans to the end
+ gen=[{"seed": 7231, "count": 1, "args": [arr(200000, 1, 1000000000), K(-5), K(1)]},
+      {"seed": 7232, "count": 1, "args": [arr(200000, 1, 2), K(1), K(100000)]},
+      {"seed": 7233, "count": 1, "args": [arr(200000, 1, 1000000000), K(7), K(2)]},
+      {"seed": 7234, "count": 1, "args": [arr(200000, 1, 1), K(1), K(200000)]}],
+ cross=[{"seed": 1331, "count": 150, "args": [arr(10, 1, 4), I(1, 4), I(1, 10)]},
+        {"seed": 1332, "count": 100, "args": [arr(6, 1, 3), I(1, 3), I(1, 6)]},
+        {"seed": 1333, "count": 100, "args": [arr(8, 1, 2), K(1), I(1, 8)]}],
+ ref="""
+    public int shortestKCopies(int[] nums, int x, int k) {
+        int left = 0, copies = 0, best = Integer.MAX_VALUE;
+        for (int r = 0; r < nums.length; r++) {
+            if (nums[r] == x) copies++;
+            while (copies >= k) {                            // squeeze while it is still good enough
+                best = Math.min(best, r - left + 1);
+                if (nums[left++] == x) copies--;
+            }
+        }
+        return best == Integer.MAX_VALUE ? -1 : best;
+    }""",
+ brute="""
+    public int shortestKCopies(int[] nums, int x, int k) {
+        int best = Integer.MAX_VALUE;
+        for (int start = 0; start < nums.length; start++) {
+            int copies = 0;
+            for (int end = start; end < nums.length; end++) {   // count the copies of every run again
+                if (nums[end] == x) copies++;
+                if (copies >= k) {
+                    best = Math.min(best, end - start + 1);
+                    break;
+                }
+            }
+        }
+        return best == Integer.MAX_VALUE ? -1 : best;
+    }""")
+
+prob(slug="shortest-all-values", stage=2, title="Shortest Stretch Holding Every Kind", difficulty="Medium",
+ whats="Shortest Stretch Reaching a Total gave ground on the left as soon as the window was good enough; what counts here is how many KINDS are still missing, which makes it the step before Smallest Covering Window, where the target comes from a separate string.",
+ f=fn("shortestAllValues", "int", ("int[]", "nums")),
+ statement="""
+A collector's album has one sticker per page, and some designs repeat. To show every design that the album contains, the collector wants to photograph the smallest possible run of consecutive pages.
+
+Return the length of the shortest run of pages that contains every design appearing anywhere in the album.
+""", constraints=["1 <= nums.length <= 2 * 10^5", "-10^9 <= nums[i] <= 10^9"],
+ hints=["How many different designs does the run have to show, and how would you find that out?",
+        "Walking the right-hand end along, what one number tells you whether the run is good enough yet?",
+        "The moment it is good enough, what should you try before moving on?"],
+ trigger="“Shortest run containing every kind” → count the kinds first, then squeeze a window holding all of them.",
+ examples=[([[1, 2, 1, 3]], 3, "The album shows three designs, and pages 2 to 4 cover all of them."),
+           ([[1, 1, 1]], 1, "There is only one design to show."),
+           ([[1, 2, 3]], 3, "")],
+ tests=[[[1]], [[1, 1]], [[1, 2]], [[1, 2, 3, 1, 2]], [[5, 5, 5, 5]], [[1, 2, 1, 2, 3]]],
+ # nearly every design distinct means only the whole album qualifies, so the brute runs to the end each time
+ gen=[{"seed": 7241, "count": 1, "args": [arr(200000, 1, 1000000000)]},
+      {"seed": 7242, "count": 1, "args": [arr(200000, 1, 100000)]},
+      {"seed": 7243, "count": 1, "args": [arr(200000, 1, 1)]},
+      {"seed": 7244, "count": 1, "args": [arr(200000, 1, 50)]}],
+ cross=[{"seed": 1341, "count": 250, "args": [arrr(1, 12, 1, 5)]},
+        {"seed": 1342, "count": 150, "args": [arrr(1, 8, 1, 3)]}],
+ ref="""
+    public int shortestAllValues(int[] nums) {
+        Set<Integer> designs = new HashSet<>();
+        for (int x : nums) designs.add(x);
+        int need = designs.size();
+        Map<Integer, Integer> inWindow = new HashMap<>();
+        int left = 0, have = 0, best = Integer.MAX_VALUE;
+        for (int r = 0; r < nums.length; r++) {
+            if (inWindow.merge(nums[r], 1, Integer::sum) == 1) have++;     // a design new to the window
+            while (have == need) {
+                best = Math.min(best, r - left + 1);
+                int gone = nums[left++];
+                if (inWindow.merge(gone, -1, Integer::sum) == 0) have--;
+            }
+        }
+        return best;
+    }""",
+ brute="""
+    public int shortestAllValues(int[] nums) {
+        Set<Integer> designs = new HashSet<>();
+        for (int x : nums) designs.add(x);
+        int need = designs.size(), best = Integer.MAX_VALUE;
+        for (int start = 0; start < nums.length; start++) {
+            Set<Integer> seen = new HashSet<>();                  // rebuilt for every run
+            for (int end = start; end < nums.length; end++) {
+                seen.add(nums[end]);
+                if (seen.size() == need) {
+                    best = Math.min(best, end - start + 1);
+                    break;
+                }
+            }
+        }
+        return best;
+    }""")
+
+prob(slug="rebalance-letters", stage=2, title="Rebalance the Four Letters", difficulty="Medium",
+ whats="Smallest Covering Window squeezed a window while it still covered everything needed; here the window is the part you throw away, and it is good enough while every letter LEFT OUTSIDE it appears at most a quarter of the time.",
+ f=fn("minRebalance", "int", ("String", "s")),
+ statement="""
+A tape is printed with the letters `A`, `B`, `C` and `D`, and its length is a multiple of four. The tape is **balanced** when each of the four letters appears exactly a quarter of the time.
+
+You may cut out one run of consecutive characters and reprint it with any letters you like. Return the length of the shortest run that has to be reprinted, or `0` if the tape is already balanced.
+""", constraints=["4 <= s.length <= 2 * 10^5", "s.length is a multiple of 4",
+                  "s consists of the characters 'A', 'B', 'C' and 'D'"],
+ hints=["The part you reprint can be made into anything. So what is the only thing that decides whether a choice works?",
+        "Look at the letters left outside the cut. What has to be true of their counts?",
+        "As the cut grows on the right, does the outside get easier or harder to satisfy?"],
+ trigger="“Replace one stretch to even out the counts” → slide the stretch, testing only what is left outside it.",
+ examples=[(["ABCD"], 0, "Each letter already appears once."),
+           (["AAAA"], 3, "Reprint three of the four and the tape can be made even."),
+           (["AABB"], 2, "Reprinting the middle two leaves one A and one B outside.")],
+ tests=[["ABCD"], ["DCBA"], ["AAAA"], ["AABB"], ["AAAABBBBCCCCDDDD"], ["ABCDABCD"]],
+ # a tape of one letter is as unbalanced as it gets, so no short cut can ever work
+ gen=[{"seed": 7251, "count": 1, "args": [S(200000, "A")]},
+      {"seed": 7252, "count": 1, "args": [S(200000, "AB")]},
+      {"seed": 7253, "count": 1, "args": [S(200000, "ABCD")]},
+      {"seed": 7254, "count": 1, "args": [S(200000, "ABC")]}],
+ # fixed lengths that are multiples of four, as the statement promises
+ cross=[{"seed": 1351, "count": 100, "args": [S(8, "ABCD")]},
+        {"seed": 1352, "count": 80, "args": [S(12, "ABCD")]},
+        {"seed": 1353, "count": 80, "args": [S(8, "ABC")]},
+        {"seed": 1354, "count": 60, "args": [S(4, "ABCD")]},
+        {"seed": 1355, "count": 60, "args": [S(12, "AB")]}],
+ ref="""
+    public int minRebalance(String s) {
+        int n = s.length(), quota = n / 4;
+        int[] outside = new int[4];
+        for (int i = 0; i < n; i++) outside[s.charAt(i) - 'A']++;
+        if (fits(outside, quota)) return 0;
+        int left = 0, best = n;
+        for (int r = 0; r < n; r++) {
+            outside[s.charAt(r) - 'A']--;                     // r joins the part being reprinted
+            while (left <= r && fits(outside, quota)) {
+                best = Math.min(best, r - left + 1);
+                outside[s.charAt(left++) - 'A']++;            // and left goes back outside
+            }
+        }
+        return best;
+    }
+
+    private boolean fits(int[] outside, int quota) {
+        for (int c : outside) if (c > quota) return false;
+        return true;
+    }""",
+ brute="""
+    public int minRebalance(String s) {
+        int n = s.length(), quota = n / 4;
+        if (outsideFits(s, quota, 0, -1)) return 0;           // nothing reprinted at all
+        int best = n;
+        for (int start = 0; start < n; start++)
+            for (int end = start; end < n; end++)             // re-tally the outside for every cut
+                if (outsideFits(s, quota, start, end)) {
+                    best = Math.min(best, end - start + 1);
+                    break;
+                }
+        return best;
+    }
+
+    private boolean outsideFits(String s, int quota, int start, int end) {
+        int[] outside = new int[4];
+        for (int i = 0; i < s.length(); i++)
+            if (i < start || i > end) outside[s.charAt(i) - 'A']++;
+        for (int c : outside) if (c > quota) return false;
+        return true;
     }""")
 
 # ============================== Stage 3: counting windows ==============================

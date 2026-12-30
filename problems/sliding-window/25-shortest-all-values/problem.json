@@ -1,0 +1,26 @@
+{
+ "slug": "shortest-all-values",
+ "topic": "sliding-window",
+ "stage": 2,
+ "order": 25,
+ "title": "Shortest Stretch Holding Every Kind",
+ "difficulty": "Medium",
+ "whatsNew": "Shortest Stretch Reaching a Total gave ground on the left as soon as the window was good enough; what counts here is how many KINDS are still missing, which makes it the step before Smallest Covering Window, where the target comes from a separate string.",
+ "function": {
+  "name": "shortestAllValues",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "How many different designs does the run have to show, and how would you find that out?",
+  "Walking the right-hand end along, what one number tells you whether the run is good enough yet?",
+  "The moment it is good enough, what should you try before moving on?"
+ ],
+ "trigger": "“Shortest run containing every kind” → count the kinds first, then squeeze a window holding all of them."
+}

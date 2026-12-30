@@ -1,0 +1,26 @@
+{
+ "slug": "zigzag-stretch",
+ "topic": "sliding-window",
+ "stage": 6,
+ "order": 50,
+ "title": "Longest Zigzag",
+ "difficulty": "Medium",
+ "whatsNew": "Mixed review: Longest Steady Stretch grew a window under a rule about its contents; this rule looks only at each new neighbouring pair, so the stretch restarts the moment the alternation breaks.",
+ "function": {
+  "name": "longestZigzag",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Compare each day with the one before it. How many different answers are there?",
+  "When can a day carry on the run that ended yesterday, and when does it start a new one?",
+  "What should happen when two neighbouring readings are equal?"
+ ],
+ "trigger": "“Longest alternating run” → compare each neighbouring pair with the previous pair, restarting on a break."
+}
