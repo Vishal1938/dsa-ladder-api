@@ -1,0 +1,30 @@
+{
+ "slug": "smallest-spread-k",
+ "topic": "sliding-window",
+ "stage": 6,
+ "order": 44,
+ "title": "Closest k Scores",
+ "difficulty": "Easy",
+ "whatsNew": "Mixed review: sorting first turns this into Best Average Window's fixed slide — once the values are in order, the k that belong together are k in a row.",
+ "function": {
+  "name": "smallestSpread",
+  "returns": "int",
+  "params": [
+   {
+    "name": "scores",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Does it matter which order the scores arrive in?",
+  "Once the scores are in order, what can you say about the k that end up chosen?",
+  "So how many groups of k do you actually have to compare?"
+ ],
+ "trigger": "“Pick k to minimise the spread” → sort, then slide a window of k and watch its two ends."
+}

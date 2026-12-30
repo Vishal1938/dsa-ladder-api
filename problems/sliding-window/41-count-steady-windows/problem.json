@@ -1,0 +1,30 @@
+{
+ "slug": "count-steady-windows",
+ "topic": "sliding-window",
+ "stage": 5,
+ "order": 41,
+ "title": "Count the Steady Stretches",
+ "difficulty": "Medium",
+ "whatsNew": "Longest Steady Stretch kept the length of the best window whose spread stayed inside the limit; counting them all means adding r − l + 1 at every step instead.",
+ "function": {
+  "name": "countSteady",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "limit",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which earlier rung already keeps a window whose spread stays inside a limit?",
+  "Fix the right-hand end of the run. How many steady runs finish exactly there?",
+  "Why is every shorter run ending there steady as well?"
+ ],
+ "trigger": "“Count stretches whose spread fits a limit” → the two deques of the longest version, adding r − l + 1."
+}

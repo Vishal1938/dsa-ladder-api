@@ -1,0 +1,30 @@
+{
+ "slug": "longest-limited-copies",
+ "topic": "sliding-window",
+ "stage": 1,
+ "order": 17,
+ "title": "Longest Stretch With a Quota",
+ "difficulty": "Medium",
+ "whatsNew": "Best Total Without a Repeat allowed each value once; allowing k copies means shrinking only while the value you have just added is the one over its quota.",
+ "function": {
+  "name": "longestLimitedCopies",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "You have just added one track on the right. Which ids could possibly be over quota now?",
+  "So what exactly should the condition of the shrinking loop be?",
+  "Which earlier rung is this when k is 1?"
+ ],
+ "trigger": "“Longest run where nothing repeats more than k times” → a tally, shrinking while the value just added is over."
+}

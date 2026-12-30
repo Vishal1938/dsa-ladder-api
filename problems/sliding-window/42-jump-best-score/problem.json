@@ -1,0 +1,30 @@
+{
+ "slug": "jump-best-score",
+ "topic": "sliding-window",
+ "stage": 5,
+ "order": 42,
+ "title": "Best Score Across the Jumps",
+ "difficulty": "Medium",
+ "whatsNew": "Maximum of Every Window used on numbers that do not exist yet: the best score for a square needs the largest of the k scores before it, so the deque slides over the answers as they are worked out.",
+ "function": {
+  "name": "bestJumpScore",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Think about the best score for reaching one particular square. What does it depend on?",
+  "That makes it the best of a handful of earlier answers. How many, and where are they?",
+  "Which earlier rung finds the largest value in a sliding block in one pass?"
+ ],
+ "trigger": "“Best path with a bounded jump” → the window-maximum deque, sliding over the answers themselves."
+}

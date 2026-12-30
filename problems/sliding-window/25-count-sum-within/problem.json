@@ -1,0 +1,30 @@
+{
+ "slug": "count-sum-within",
+ "topic": "sliding-window",
+ "stage": 3,
+ "order": 25,
+ "title": "Stretches Under a Total",
+ "difficulty": "Easy",
+ "whatsNew": "Stretches With a Small Product with addition in place of multiplication: once a window fits, every stretch that ends where it ends and starts inside it fits too, so r − l + 1 go on the tally at once.",
+ "function": {
+  "name": "countSumWithin",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which earlier rung counts the stretches under a limit when the limit is about a product?",
+  "You have the longest window ending at r that fits. How many stretches ending at r does that account for?",
+  "Does the left end ever need to go back the way it came?"
+ ],
+ "trigger": "“Count stretches under a running total” → slide the window and add r − l + 1 each step."
+}

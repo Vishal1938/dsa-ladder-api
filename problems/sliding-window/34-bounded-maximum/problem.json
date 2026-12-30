@@ -1,0 +1,34 @@
+{
+ "slug": "bounded-maximum",
+ "topic": "sliding-window",
+ "stage": 4,
+ "order": 34,
+ "title": "Stretches Whose Largest Value Fits a Band",
+ "difficulty": "Medium",
+ "whatsNew": "Stretches With Exactly k Odd Numbers took one at-most count away from another; here “largest value at most t” needs no window at all — it is just a run of small enough values — and the band is that same subtraction.",
+ "function": {
+  "name": "countBoundedMax",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "lo",
+    "type": "int"
+   },
+   {
+    "name": "hi",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Start with an easier question: how many runs have every reading at most some limit?",
+  "Those runs sit inside unbroken stretches of small enough readings. How many runs does a stretch of length L contain?",
+  "Now how do you get from “at most” to “inside a band”?"
+ ],
+ "trigger": "“Largest value inside a band” → count(max ≤ hi) − count(max ≤ lo − 1), each being runs of allowed values."
+}

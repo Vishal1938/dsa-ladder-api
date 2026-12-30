@@ -804,6 +804,39 @@
       "note": "Window median: two heaps or a sorted list with removals."
      }
     ]
+   },
+   {
+    "name": "Mixed review",
+    "exam": [
+     {
+      "id": 1052,
+      "title": "Grumpy Bookstore Owner",
+      "slug": "grumpy-bookstore-owner",
+      "rating": 1418,
+      "note": "Always-happy customers are fixed; slide a window of X minutes over the rest."
+     },
+     {
+      "id": 2401,
+      "title": "Longest Nice Subarray",
+      "slug": "longest-nice-subarray",
+      "rating": 1750,
+      "note": "The window's condition is a running OR: shrink while a new bit clashes."
+     },
+     {
+      "id": 2799,
+      "title": "Count Complete Subarrays in an Array",
+      "slug": "count-complete-subarrays-in-an-array",
+      "rating": 1398,
+      "note": "Count the distinct values once, then count the windows holding all of them."
+     },
+     {
+      "id": 1888,
+      "title": "Minimum Number of Flips to Make the Binary String Alternating",
+      "slug": "minimum-number-of-flips-to-make-the-binary-string-alternating",
+      "rating": 2006,
+      "note": "Double the string and slide a window of n over it, against both alternating targets."
+     }
+    ]
    }
   ]
  },

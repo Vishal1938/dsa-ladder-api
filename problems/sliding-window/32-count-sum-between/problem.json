@@ -1,0 +1,34 @@
+{
+ "slug": "count-sum-between",
+ "topic": "sliding-window",
+ "stage": 4,
+ "order": 32,
+ "title": "Stretches Totalling Inside a Band",
+ "difficulty": "Medium",
+ "whatsNew": "Stretches Totalling Exactly the Goal got its answer as one at-most count minus another; the same subtraction delivers a whole band of totals rather than a single one.",
+ "function": {
+  "name": "countSumBetween",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "lo",
+    "type": "long"
+   },
+   {
+    "name": "hi",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Counting the runs at most some limit is an earlier rung. Can you get this from two of those?",
+  "Which two limits, and what do you do with the two counts?",
+  "What should the second limit be so that nothing is counted twice or missed?"
+ ],
+ "trigger": "“Count stretches with a total inside a band” → at-most(hi) minus at-most(lo − 1)."
+}
