@@ -1,0 +1,30 @@
+{
+ "slug": "kth-missing",
+ "topic": "binary-search",
+ "stage": 2,
+ "order": 27,
+ "title": "The k-th Number Never Issued",
+ "difficulty": "Medium",
+ "whatsNew": "The Gap in the Sequence searched for the single break in a run; counting how many numbers are missing BEFORE each index turns that into a search for the k-th gap, and that count is itself increasing.",
+ "function": {
+  "name": "kthMissing",
+  "returns": "int",
+  "params": [
+   {
+    "name": "sorted",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Look at the value sitting at index i. How many numbers below it are not on the list?",
+  "Work that count out in terms of sorted[i] and i, and check it on a short example.",
+  "As i moves right, what does that count do — and what does that let you search for?"
+ ],
+ "trigger": "“The k-th missing number” → the gap count before each index is increasing, so binary search it."
+}

@@ -68,7 +68,8 @@ Generator kinds (`TestGen`): `int`, `const`, `intArray`, `choiceArray`, `bits`, 
 sorted; `"descending": true` to flip it) and `sortedPairs` (`[lo, hi]` value ranges) cover the binary-search shapes.
 `ranges`/`rects`/`updates` accept `"wide": true` for near-full ranges, which is what makes naive per-query loops time out.
 `intArray` accepts `"maxIsN": true` (with an optional `"maxOffset"`) for the "values are 1..n" problems, plus
-`"sorted": true` and `"distinct": true`; `string` also accepts `"sorted": true` and `"distinctNeighbours": true`
+`"sorted": true`, `"distinct": true` and `"descending": true` (which flips a sorted array, for searches that run
+the other way round); `string` also accepts `"sorted": true` and `"distinctNeighbours": true`
 (never the same character twice in a row — the worst case for a scan that stops early once it meets two
 neighbouring equals, which nothing else can produce).
 `permutationWithRepeat` (needs `n >= 2`) shuffles 1..n and overwrites one entry with a copy of another, so exactly one

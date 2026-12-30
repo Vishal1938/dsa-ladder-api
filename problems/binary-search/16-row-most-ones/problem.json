@@ -1,0 +1,26 @@
+{
+ "slug": "row-most-ones",
+ "topic": "binary-search",
+ "stage": 1,
+ "order": 16,
+ "title": "The Busiest Row",
+ "difficulty": "Easy",
+ "whatsNew": "Count the Negatives found a boundary in each row and added the counts up; this keeps the best row instead of the total, so each row still costs one search rather than a walk.",
+ "function": {
+  "name": "rowMostOnes",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "grid",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Inside one row, what question would a binary search answer?",
+  "Once you know where the 1s start in a row, how many are there?",
+  "How many rows can share the best count, and which of them does the rule ask for?"
+ ],
+ "trigger": "“Best row of a row-sorted grid” → one boundary search per row, keeping the winner."
+}

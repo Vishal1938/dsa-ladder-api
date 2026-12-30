@@ -1,0 +1,30 @@
+{
+ "slug": "mountain-search",
+ "topic": "binary-search",
+ "stage": 2,
+ "order": 19,
+ "title": "Finding a Height on the Mountain",
+ "difficulty": "Medium",
+ "whatsNew": "Top of the Mountain found the summit; splitting the climb there leaves two ordinary sorted runs, so this is three searches in a row — one for the peak, one up and one down.",
+ "function": {
+  "name": "searchMountain",
+  "returns": "int",
+  "params": [
+   {
+    "name": "mountain",
+    "type": "int[]"
+   },
+   {
+    "name": "target",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The ridge is not sorted, but it is made of parts that are. Which parts, and what separates them?",
+  "Once you know where the summit is, what kind of search does each part need?",
+  "The height may appear on both sides. Which answer does the question ask for, and so which side do you try first?"
+ ],
+ "trigger": "“Search a rise-then-fall array” → find the summit, then search the rising half and the falling half."
+}

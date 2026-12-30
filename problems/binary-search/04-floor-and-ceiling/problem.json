@@ -1,0 +1,30 @@
+{
+ "slug": "floor-and-ceiling",
+ "topic": "binary-search",
+ "stage": 0,
+ "order": 4,
+ "title": "Floor and Ceiling",
+ "difficulty": "Easy",
+ "whatsNew": "Where Would It Go? found the one place a value belongs; naming the neighbour on each side of that place is the same boundary read twice.",
+ "function": {
+  "name": "floorCeil",
+  "returns": "int[][]",
+  "params": [
+   {
+    "name": "sorted",
+    "type": "int[]"
+   },
+   {
+    "name": "queries",
+    "type": "int[][]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Suppose you already knew the first index whose value is at least q. What does that index tell you about both answers?",
+  "When the requested size is stocked exactly, what should the two answers be?",
+  "Which query values make one of the two answers impossible?"
+ ],
+ "trigger": "“Nearest value below and above” → find the insertion boundary once and read both sides of it."
+}

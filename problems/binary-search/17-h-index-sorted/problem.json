@@ -1,0 +1,26 @@
+{
+ "slug": "h-index-sorted",
+ "topic": "binary-search",
+ "stage": 1,
+ "order": 17,
+ "title": "The h-Index",
+ "difficulty": "Medium",
+ "whatsNew": "Where Would It Go? searched for a value's place; here the test compares a value with its own distance from the END of the list, which still splits the list into a NO run and a YES run.",
+ "function": {
+  "name": "hIndex",
+  "returns": "int",
+  "params": [
+   {
+    "name": "citations",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "If you take the papers from index i to the end, how many papers is that?",
+  "For that block to count towards h, what must be true of citations[i]?",
+  "As i moves right, that test goes from failing to passing and never back. What does that let you do?"
+ ],
+ "trigger": "“Largest h with h papers at h citations” → binary search the first index where citations[i] >= n − i."
+}

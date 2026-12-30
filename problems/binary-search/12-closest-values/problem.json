@@ -1,0 +1,30 @@
+{
+ "slug": "closest-values",
+ "topic": "binary-search",
+ "stage": 1,
+ "order": 12,
+ "title": "Nearest Stocked Size",
+ "difficulty": "Medium",
+ "whatsNew": "How Many in Range? used the boundary to measure a span; here the boundary names the only two candidates that can be nearest, and you pick between them.",
+ "function": {
+  "name": "closestValues",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "sorted",
+    "type": "int[]"
+   },
+   {
+    "name": "queries",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Once you know where the asked-for size would be inserted, how many stocked sizes could possibly be the nearest?",
+  "Which two are they, and what has to be checked before reading either of them?",
+  "The two candidates are the same distance away. Which does the rule ask for, and which side is that?"
+ ],
+ "trigger": "“Nearest value in sorted data” → the insertion boundary, then compare its two neighbours."
+}

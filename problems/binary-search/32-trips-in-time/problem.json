@@ -1,0 +1,30 @@
+{
+ "slug": "trips-in-time",
+ "topic": "binary-search",
+ "stage": 3,
+ "order": 32,
+ "title": "When Will the Trips Be Done?",
+ "difficulty": "Medium",
+ "whatsNew": "How Fast Must She Eat? searched for a speed that fits a time; this searches for the TIME that fits a workload, and the count it tests is a sum of whole-number divisions again.",
+ "function": {
+  "name": "minTimeForTrips",
+  "returns": "long",
+  "params": [
+   {
+    "name": "tripTimes",
+    "type": "int[]"
+   },
+   {
+    "name": "trips",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "After T minutes, how many trips has one bus finished?",
+  "As T grows, does that total ever go down? What does that tell you about the shape of the answers?",
+  "What is a safe upper end for the search — a time by which the workload is certainly done?"
+ ],
+ "trigger": "“Least time to reach a quota” → binary search the time, counting what is finished by then."
+}

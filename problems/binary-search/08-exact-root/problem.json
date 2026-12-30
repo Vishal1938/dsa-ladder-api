@@ -1,0 +1,30 @@
+{
+ "slug": "exact-root",
+ "topic": "binary-search",
+ "stage": 0,
+ "order": 8,
+ "title": "Exact kth Root",
+ "difficulty": "Medium",
+ "whatsNew": "Is It a Perfect Square? with the power as a parameter: the same yes-or-no search, except raising the guess has to stop the moment it passes x or a long would wrap round.",
+ "function": {
+  "name": "exactRoot",
+  "returns": "long",
+  "params": [
+   {
+    "name": "x",
+    "type": "long"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "As m grows by one, what does m^k do? What does that let you do with the candidates?",
+  "Working out m^k by multiplying k times can fly past 10^18 long before it is finished. How do you stop that?",
+  "How large can m be when k is 2, and when k is 60?"
+ ],
+ "trigger": "“Is x an exact kth power?” → binary search m, with a power routine that bails out as soon as it passes x."
+}

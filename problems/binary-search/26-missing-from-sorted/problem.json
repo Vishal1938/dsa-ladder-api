@@ -1,0 +1,26 @@
+{
+ "slug": "missing-from-sorted",
+ "topic": "binary-search",
+ "stage": 2,
+ "order": 26,
+ "title": "The Gap in the Sequence",
+ "difficulty": "Easy",
+ "whatsNew": "The Value Without a Partner compared a value with its own index to find where the pattern breaks; the same comparison finds the one number missing from a run.",
+ "function": {
+  "name": "missingFromSorted",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Before the gap, how does each value compare with the index it sits at? And after it?",
+  "That makes the array a run of matches followed by a run of mismatches. What does that let you search for?",
+  "What should come back when no ticket inside the range is missing at all?"
+ ],
+ "trigger": "“One value missing from 0..n, sorted” → binary search the first index where nums[i] differs from i."
+}

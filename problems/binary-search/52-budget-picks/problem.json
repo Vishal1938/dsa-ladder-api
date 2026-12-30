@@ -1,0 +1,30 @@
+{
+ "slug": "budget-picks",
+ "topic": "binary-search",
+ "stage": 5,
+ "order": 52,
+ "title": "How Much Fits the Budget?",
+ "difficulty": "Easy",
+ "whatsNew": "Mixed review: taking the cheapest items first makes the running totals increase, so each budget becomes one boundary lookup, exactly as in How Many in Range?.",
+ "function": {
+  "name": "maxPicks",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "budgets",
+    "type": "long[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "To get as many items as possible for a budget, which ones would you take?",
+  "Once they are in that order, what single table lets you price any number of items at once?",
+  "That table only ever increases. What does that let you do for each budget?"
+ ],
+ "trigger": "“Most items within a budget, many budgets” → sort, build running totals, then one boundary per budget."
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "smallest-bag-limit",
+ "topic": "binary-search",
+ "stage": 3,
+ "order": 35,
+ "title": "Smallest Bag After Splitting",
+ "difficulty": "Medium",
+ "whatsNew": "Smallest Lorry That Still Delivers searched for a capacity the load could be packed into; here the guess is a bag limit and the cost of meeting it is a sum of whole-number divisions.",
+ "function": {
+  "name": "minBagLimit",
+  "returns": "int",
+  "params": [
+   {
+    "name": "bags",
+    "type": "int[]"
+   },
+   {
+    "name": "splits",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Guess that every sack must end up at `L` or smaller. How many divisions does one sack of size b need?",
+  "Try it on a sack of 7 with a limit of 3, and check your formula gives the right count.",
+  "As the limit L grows, does the number of divisions needed go up or down?"
+ ],
+ "trigger": "“Smallest possible largest part” → guess the limit and add up the splits it costs."
+}

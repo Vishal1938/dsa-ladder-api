@@ -1,0 +1,34 @@
+{
+ "slug": "kth-pair-sum",
+ "topic": "binary-search",
+ "stage": 4,
+ "order": 45,
+ "title": "k-th Smallest Pair Total",
+ "difficulty": "Medium",
+ "whatsNew": "k-th Smallest in a Sorted Grid searched on the value and counted what fell below it; the totals of two sorted lists form exactly such a grid, except nobody ever builds it.",
+ "function": {
+  "name": "kthPairSum",
+  "returns": "long",
+  "params": [
+   {
+    "name": "a",
+    "type": "int[]"
+   },
+   {
+    "name": "b",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Rather than hunting for the answer directly, ask an easier question about a guessed total.",
+  "How many pairs come to at most some value? Which earlier rung counts that quickly for two sorted lists?",
+  "As the guess rises, that count never falls. What does the search land on?"
+ ],
+ "trigger": "“k-th smallest over all pairs” → search on the total, counting pairs at or below it with two pointers."
+}

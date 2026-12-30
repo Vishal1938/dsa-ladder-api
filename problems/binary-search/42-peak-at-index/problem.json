@@ -1,0 +1,34 @@
+{
+ "slug": "peak-at-index",
+ "topic": "binary-search",
+ "stage": 3,
+ "order": 42,
+ "title": "Tallest Tower at One Spot",
+ "difficulty": "Medium",
+ "whatsNew": "How Long Can They All Run? guessed an answer and priced it; here the price of a guess is two arithmetic series, one running away from the chosen spot in each direction and flattening out at one.",
+ "function": {
+  "name": "maxAtIndex",
+  "returns": "int",
+  "params": [
+   {
+    "name": "n",
+    "type": "int"
+   },
+   {
+    "name": "index",
+    "type": "int"
+   },
+   {
+    "name": "maxSum",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Suppose the chosen tower is `h` high. To spend as little as possible, what should its neighbours be?",
+  "Going away from it, the heights fall by one each step until they reach the minimum. What is the total of a run like that?",
+  "Careful: the slope may hit the minimum before it runs out of towers. What happens to the rest?"
+ ],
+ "trigger": "“Largest value at a spot under a total” → guess the value and price the cheapest shape around it."
+}

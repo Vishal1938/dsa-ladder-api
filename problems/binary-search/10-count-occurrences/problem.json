@@ -1,0 +1,30 @@
+{
+ "slug": "count-occurrences",
+ "topic": "binary-search",
+ "stage": 1,
+ "order": 10,
+ "title": "How Many Copies?",
+ "difficulty": "Easy",
+ "whatsNew": "First and Last Position found both ends of a run of equal values; subtracting one boundary from the other turns those two searches straight into a count.",
+ "function": {
+  "name": "countOccurrences",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "sorted",
+    "type": "int[]"
+   },
+   {
+    "name": "targets",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "All the copies of one title sit together. What two positions describe that block?",
+  "If you knew the first index holding the title and the first index holding anything larger, what could you work out?",
+  "What do those two boundaries come out as when the title is not in the catalogue at all?"
+ ],
+ "trigger": "“How many times does x occur in sorted data?” → upper boundary minus lower boundary."
+}
