@@ -1,0 +1,30 @@
+{
+ "slug": "circular-neighbour-sums",
+ "topic": "sliding-window",
+ "stage": 0,
+ "order": 8,
+ "title": "Neighbour Sums Round a Ring",
+ "difficulty": "Easy",
+ "whatsNew": "Take k Cards From the Ends also read a fixed count of values from two different directions; here the reading wraps round a ring, so one window slides round it once whichever way k points.",
+ "function": {
+  "name": "neighbourSums",
+  "returns": "long[]",
+  "params": [
+   {
+    "name": "code",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "For two neighbouring positions, how much do the two sets of readings being added up overlap?",
+  "So what is the cheapest way to get from one entry's total to the next one's?",
+  "The sensors form a ring. What arithmetic lets an index run off the end and reappear at the start?"
+ ],
+ "trigger": "“Sum of the k neighbours of every position in a ring” → one window slid round the circle with modular indexes."
+}

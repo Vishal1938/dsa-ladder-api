@@ -1,0 +1,30 @@
+{
+ "slug": "longest-k-distinct",
+ "topic": "sliding-window",
+ "stage": 1,
+ "order": 15,
+ "title": "Longest Stretch of k Kinds",
+ "difficulty": "Medium",
+ "whatsNew": "Longest Stretch of Two Kinds with the 2 turned into a parameter: the window shrinks while it holds more than k different letters.",
+ "function": {
+  "name": "longestAtMostKDistinct",
+  "returns": "int",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which earlier rung is this exactly, when k is 2?",
+  "What did that rung do the moment a third kind appeared, and what is the matching move here?",
+  "How do you know how many different letters the window holds without counting them all each time?"
+ ],
+ "trigger": "“Longest run with at most k distinct”  → a tally, shrinking from the left while more than k keys are live."
+}

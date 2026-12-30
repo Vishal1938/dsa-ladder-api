@@ -754,8 +754,17 @@ public final class TestGen {
             case "string": {
                 int n = size(m, r);
                 String alpha = (String) m.getOrDefault("alphabet", "abcdefghijklmnopqrstuvwxyz");
+                // "distinctNeighbours": true never repeats a character back to back, which is the worst case
+                // for anything that stops early once it meets two neighbouring equals.
+                boolean noRepeats = Boolean.TRUE.equals(m.get("distinctNeighbours"));
+                if (noRepeats && alpha.length() < 2)
+                    throw new IllegalArgumentException("string: distinctNeighbours needs at least two letters");
                 StringBuilder sb = new StringBuilder(n);
-                for (int k = 0; k < n; k++) sb.append(alpha.charAt(r.nextInt(alpha.length())));
+                for (int k = 0; k < n; k++) {
+                    char c = alpha.charAt(r.nextInt(alpha.length()));
+                    while (noRepeats && k > 0 && c == sb.charAt(k - 1)) c = alpha.charAt(r.nextInt(alpha.length()));
+                    sb.append(c);
+                }
                 if (Boolean.TRUE.equals(m.get("sorted"))) {                  // e.g. a sorted char[] to search
                     char[] cs = sb.toString().toCharArray();
                     Arrays.sort(cs);

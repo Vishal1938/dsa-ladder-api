@@ -1,0 +1,30 @@
+{
+ "slug": "two-best-windows",
+ "topic": "sliding-window",
+ "stage": 6,
+ "order": 47,
+ "title": "The Best Two Windows",
+ "difficulty": "Medium",
+ "whatsNew": "Mixed review: Best Average Window's fixed slide run once, while also remembering the best window that finished before the one you are looking at began.",
+ "function": {
+  "name": "bestTwoWindows",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "First, how would you get the figure for every single block of k slots?",
+  "Now fix the later of the two blocks. What do you need to know about everything before it?",
+  "Can that fact be kept up to date as you move the later block along?"
+ ],
+ "trigger": "“Two non-overlapping fixed windows” → slide once, keeping the best window that ended before this one started."
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "longest-sum-within",
+ "topic": "sliding-window",
+ "stage": 1,
+ "order": 13,
+ "title": "Longest Stretch Under a Total",
+ "difficulty": "Easy",
+ "whatsNew": "Longest Run of Ones After k Flips shrank the window while a counter sat over budget; the counter here is simply the window's running total.",
+ "function": {
+  "name": "longestSumWithin",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "limit",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Grow the run by one depot on the right. What is the only thing that can now be wrong?",
+  "When the total is too big, which end should give way, and why that one?",
+  "Why is it safe for the left end never to move back?"
+ ],
+ "trigger": "“Longest run under a running total” → grow on the right, shrink from the left while it is over."
+}

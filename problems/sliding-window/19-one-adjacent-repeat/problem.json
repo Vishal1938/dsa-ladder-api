@@ -1,0 +1,26 @@
+{
+ "slug": "one-adjacent-repeat",
+ "topic": "sliding-window",
+ "stage": 1,
+ "order": 19,
+ "title": "At Most One Stutter",
+ "difficulty": "Medium",
+ "whatsNew": "Longest Stretch Within Budget shrank while a running cost sat too high; the cost here is how many neighbouring equal pairs the window contains, and the budget is exactly one.",
+ "function": {
+  "name": "longestOneRepeat",
+  "returns": "int",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "What exactly is being counted — repeated letters, or something about neighbouring pairs?",
+  "When you extend the window on the right, which single pair might be new?",
+  "When you give ground on the left, which pair stops counting?"
+ ],
+ "trigger": "“At most one neighbouring repeat” → a window counting adjacent equal pairs, shrunk while that count is 2."
+}

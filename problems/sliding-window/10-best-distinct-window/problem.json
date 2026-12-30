@@ -1,0 +1,30 @@
+{
+ "slug": "best-distinct-window",
+ "topic": "sliding-window",
+ "stage": 0,
+ "order": 10,
+ "title": "Best Window With No Repeats",
+ "difficulty": "Medium",
+ "whatsNew": "Where a Rearrangement Appears slid a fixed window carrying a tally; this one carries a tally AND a running total, plus a count of how many values inside are doubled up.",
+ "function": {
+  "name": "bestDistinctWindow",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Keeping the total as the window slides is the easy half. Which earlier rung does that?",
+  "The hard half is knowing whether anything inside is doubled up. What would a tally tell you, and how fast can you ask it?",
+  "Rather than asking the whole tally each time, what single number could you keep up to date as values come and go?"
+ ],
+ "trigger": "“Best fixed window with no repeated value” → slide a sum, a tally, and a count of doubled-up values."
+}

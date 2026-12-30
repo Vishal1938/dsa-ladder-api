@@ -1,0 +1,30 @@
+{
+ "slug": "window-range-sum",
+ "topic": "sliding-window",
+ "stage": 5,
+ "order": 39,
+ "title": "Total Spread of Every Window",
+ "difficulty": "Medium",
+ "whatsNew": "Maximum of Every Window run twice at once: one decreasing deque for the largest value and one increasing deque for the smallest, with the gap between them added up.",
+ "function": {
+  "name": "sumOfWindowRanges",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which earlier rung gives you the largest value of every window in one pass?",
+  "What would you change about it to get the smallest value instead?",
+  "Can both run over the same pass, or do they need separate ones?"
+ ],
+ "trigger": "“Spread of every fixed window” → a decreasing deque and an increasing one, side by side."
+}

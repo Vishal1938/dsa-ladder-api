@@ -1,0 +1,26 @@
+{
+ "slug": "group-the-ones",
+ "topic": "sliding-window",
+ "stage": 0,
+ "order": 3,
+ "title": "Group the Ones Together",
+ "difficulty": "Medium",
+ "whatsNew": "Vowels in a Window counted one kind of entry inside a fixed window; here the window's size is decided by the data — how many 1s there are — and it slides round the end of the array and back to the start.",
+ "function": {
+  "name": "minSwapsCircular",
+  "returns": "int",
+  "params": [
+   {
+    "name": "bits",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Once everyone is in one block, how long is that block — and does that depend on where it ends up?",
+  "So you are looking for the best place to put a window of that fixed length. What makes one place better than another?",
+  "The table is round. How do you let the window run off the end and carry on at the start?"
+ ],
+ "trigger": "“Group all the marks together with swaps” → a window as wide as the number of marks, slid round the circle."
+}

@@ -1,0 +1,34 @@
+{
+ "slug": "diverse-windows",
+ "topic": "sliding-window",
+ "stage": 0,
+ "order": 5,
+ "title": "Windows With Enough Variety",
+ "difficulty": "Medium",
+ "whatsNew": "Windows Above a Threshold counted the windows that passed a test on their total; the test here is how many DIFFERENT values a window holds, so the slide carries a tally that has to lose keys as they fall to zero.",
+ "function": {
+  "name": "countDiverseWindows",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   },
+   {
+    "name": "m",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Two neighbouring stretches differ by two tracks only. Which ones?",
+  "A tally tells you how often each id sits in the window. Which single fact about that tally do you actually want?",
+  "An id whose count drops to zero is still a key in the tally. Why does that ruin the fact you want?"
+ ],
+ "trigger": "“Count fixed windows with enough distinct values” → slide a tally, deleting keys that reach zero."
+}

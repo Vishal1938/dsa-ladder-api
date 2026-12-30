@@ -1,0 +1,26 @@
+{
+ "slug": "count-all-distinct",
+ "topic": "sliding-window",
+ "stage": 3,
+ "order": 30,
+ "title": "Stretches With No Repeat",
+ "difficulty": "Medium",
+ "whatsNew": "Longest Run Without a Repeat kept the length of the best such window; counting them all means adding r − l + 1 at every step instead of keeping a maximum.",
+ "function": {
+  "name": "countAllDistinct",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which earlier rung already finds the longest such run?",
+  "Fix the right-hand end. How many valid runs finish exactly there?",
+  "What does the left end have to do when the value you add is already inside?"
+ ],
+ "trigger": "“Count stretches with all values different” → the no-repeat window, adding r − l + 1 each step."
+}
