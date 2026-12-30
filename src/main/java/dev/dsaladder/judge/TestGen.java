@@ -369,7 +369,11 @@ public final class TestGen {
                         : Boolean.TRUE.equals(m.get("maxIsN")) ? n + i(m, "maxOffset", 0)
                         : i(m, "max", 0);
                 List<Object> l = values(n, lo, hi, Boolean.TRUE.equals(m.get("distinct")), r);
-                if (Boolean.TRUE.equals(m.get("sorted"))) sortAscending(l);
+                if (Boolean.TRUE.equals(m.get("sorted"))) {
+                    sortAscending(l);
+                    // "descending": true flips it, for the searches that run the other way round
+                    if (Boolean.TRUE.equals(m.get("descending"))) Collections.reverse(l);
+                }
                 return l;
             }
             case "rotatedSorted": {

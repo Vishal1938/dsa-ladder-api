@@ -1,0 +1,26 @@
+{
+ "slug": "integer-cube-root",
+ "topic": "binary-search",
+ "stage": 0,
+ "order": 6,
+ "title": "Integer Cube Root",
+ "difficulty": "Easy",
+ "whatsNew": "Whole-Number Square Root with a cube in place of a square: the same answer search, and the same care that the test never overflows. Both run in about sixty steps however large x is, which is the point.",
+ "function": {
+  "name": "floorCbrt",
+  "returns": "long",
+  "params": [
+   {
+    "name": "x",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "If a cube of edge m fits, what do you know about every smaller edge?",
+  "That makes the answers a run of yes followed by a run of no. Where does the search have to land?",
+  "How large can the answer possibly be when x is 10^18, and what does that say about the starting range?"
+ ],
+ "trigger": "“Largest m with f(m) <= x, f increasing” → binary search the boundary rather than counting upwards."
+}

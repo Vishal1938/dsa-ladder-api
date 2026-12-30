@@ -1,0 +1,34 @@
+{
+ "slug": "kth-of-two-sorted",
+ "topic": "binary-search",
+ "stage": 4,
+ "order": 47,
+ "title": "k-th Smallest of Two Lists",
+ "difficulty": "Medium",
+ "whatsNew": "The step before Median of Two Sorted Lists: the same halving across two lists at once, asking for any k rather than the middle one, and throwing away a block you have proved cannot hold the answer just as Smallest After a Rotation does.",
+ "function": {
+  "name": "kthOfTwo",
+  "returns": "int",
+  "params": [
+   {
+    "name": "a",
+    "type": "int[]"
+   },
+   {
+    "name": "b",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Look at the k/2-th entry of each list. If one is smaller than the other, what does that prove about it and everything before it?",
+  "So how much of one list can you discard in a single step, and what happens to k?",
+  "Which cases stop the recursion — what if one list has run out, or k has come down to one?"
+ ],
+ "trigger": "“k-th of two sorted lists in log time” → compare the k/2-th of each and drop the losing block."
+}

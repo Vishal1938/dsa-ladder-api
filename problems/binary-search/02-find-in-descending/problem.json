@@ -1,0 +1,30 @@
+{
+ "slug": "find-in-descending",
+ "topic": "binary-search",
+ "stage": 0,
+ "order": 2,
+ "title": "Search a Descending List",
+ "difficulty": "Easy",
+ "whatsNew": "Exactly the search of Many Lookups in a Sorted List with one comparison turned round: the list runs downwards, so it is the LEFT half that holds the larger values.",
+ "function": {
+  "name": "findAllDesc",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "desc",
+    "type": "int[]"
+   },
+   {
+    "name": "targets",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Write down what you know about the halves once you have compared the middle score with the target.",
+  "Which half holds the scores LARGER than the middle one here, and which held them in the ascending version?",
+  "Does anything else about the search have to change, or only that one test?"
+ ],
+ "trigger": "“Sorted the other way round” → the same halving, with the comparison flipped."
+}

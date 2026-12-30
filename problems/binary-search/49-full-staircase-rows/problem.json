@@ -1,0 +1,26 @@
+{
+ "slug": "full-staircase-rows",
+ "topic": "binary-search",
+ "stage": 5,
+ "order": 49,
+ "title": "How Many Full Rows?",
+ "difficulty": "Easy",
+ "whatsNew": "Mixed review: Whole-Number Square Root wearing a different hat — the first r rows need r(r + 1)/2 coins, so the answer is the boundary where that total passes what you have.",
+ "function": {
+  "name": "fullRows",
+  "returns": "long",
+  "params": [
+   {
+    "name": "coins",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "How many coins do the first r rows need altogether?",
+  "Once r rows fit, does r − 1 fit as well? What shape does that give the answers?",
+  "How large can r possibly be when there are 10^18 coins, and does r(r + 1) still fit in a long?"
+ ],
+ "trigger": "“How many rows / terms fit in a budget?” → binary search r against the running total."
+}

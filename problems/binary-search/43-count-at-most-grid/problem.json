@@ -1,0 +1,30 @@
+{
+ "slug": "count-at-most-grid",
+ "topic": "binary-search",
+ "stage": 4,
+ "order": 43,
+ "title": "How Many Cells Are That Small?",
+ "difficulty": "Medium",
+ "whatsNew": "Searching From the Corner walked the staircase for a yes or no; counting how many cells fall at or below a value is the same walk, banking a whole column at each step — and k-th Smallest in a Sorted Grid is this count wrapped in a search.",
+ "function": {
+  "name": "countAtMost",
+  "returns": "long[]",
+  "params": [
+   {
+    "name": "grid",
+    "type": "int[][]"
+   },
+   {
+    "name": "queries",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Start at the bottom-left corner. What do you know about the cell you are standing on compared with the rest of its column?",
+  "When that cell is cheap enough, how many cells of its column can you count at once, and where do you go next?",
+  "And when it is too dear, which way do you move?"
+ ],
+ "trigger": "“How many grid cells are at most x?” → the corner-to-corner staircase walk, counting a column at a time."
+}

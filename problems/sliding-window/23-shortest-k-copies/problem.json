@@ -1,0 +1,34 @@
+{
+ "slug": "shortest-k-copies",
+ "topic": "sliding-window",
+ "stage": 2,
+ "order": 23,
+ "title": "Shortest Stretch With k Copies",
+ "difficulty": "Easy",
+ "whatsNew": "Shortest Stretch Reaching a Total with a tally in place of a total: the window keeps giving ground on the left while it still holds k copies of x, and the smallest one that does is the answer.",
+ "function": {
+  "name": "shortestKCopies",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "x",
+    "type": "int"
+   },
+   {
+    "name": "k",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Which earlier rung finds the shortest run once a running quantity is big enough?",
+  "What is the running quantity here, and what does adding one item on the right do to it?",
+  "Once a run is good enough, what is worth trying before moving the right-hand end on?"
+ ],
+ "trigger": "“Shortest run holding enough of something” → grow on the right, then squeeze from the left while it still qualifies."
+}

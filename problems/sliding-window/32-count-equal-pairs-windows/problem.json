@@ -1,0 +1,30 @@
+{
+ "slug": "count-equal-pairs-windows",
+ "topic": "sliding-window",
+ "stage": 3,
+ "order": 32,
+ "title": "Stretches With Enough Matching Pairs",
+ "difficulty": "Medium",
+ "whatsNew": "Stretches Holding All Three counted the stretches that already satisfy a condition by extending them to the right; the condition here is a running number of equal pairs, which grows by the tally of x each time another x comes in.",
+ "function": {
+  "name": "countWithKEqualPairs",
+  "returns": "long",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   },
+   {
+    "name": "k",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "One more delegate joins the run on the right. How many new same-country pairs does that create?",
+  "Once a run is sociable, what is true of every longer run that ends at the same place?",
+  "So for each right end, what do you really need — the longest valid run, or the shortest?"
+ ],
+ "trigger": "“Count stretches with at least k of something” → find the shortest valid left end and add all the starts before it."
+}

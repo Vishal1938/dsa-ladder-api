@@ -1,0 +1,34 @@
+{
+ "slug": "strong-pairs",
+ "topic": "binary-search",
+ "stage": 5,
+ "order": 51,
+ "title": "Which Potions Are Strong Enough?",
+ "difficulty": "Medium",
+ "whatsNew": "Mixed review: Where Would It Go? asked once per spell — sort the potions, work out the weakest one that still succeeds, and everything from there on counts.",
+ "function": {
+  "name": "strongPairs",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "spells",
+    "type": "int[]"
+   },
+   {
+    "name": "potions",
+    "type": "int[]"
+   },
+   {
+    "name": "target",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Fix one spell. What is the weakest potion that would still work with it?",
+  "Once the potions are sorted, how do you find that one quickly — and how many are at or above it?",
+  "Watch the rounding: a potion must reach the target, not merely come close."
+ ],
+ "trigger": "“Count partners meeting a product threshold” → sort one side and take a boundary per query."
+}

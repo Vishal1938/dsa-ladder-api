@@ -1,0 +1,26 @@
+{
+ "slug": "rotated-min-dups",
+ "topic": "binary-search",
+ "stage": 2,
+ "order": 24,
+ "title": "Smallest After a Rotation, With Repeats",
+ "difficulty": "Medium",
+ "whatsNew": "Smallest After a Rotation with repeats allowed, exactly as Rotated, With Repeats does for searching: when the middle and the last value match, neither half can be ruled out, so give up just one position.",
+ "function": {
+  "name": "rotatedMinDups",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Compare the middle number with the last one. What can you conclude when it is larger, and when it is smaller?",
+  "Now suppose they are equal. What do you actually learn about where the smallest number is?",
+  "If neither half can be thrown away, what is the least you can safely discard — and is the answer still safe?"
+ ],
+ "trigger": "“Rotated with duplicates” → the same halving, and on a tie step the far end in by one."
+}

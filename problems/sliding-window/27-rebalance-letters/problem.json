@@ -1,0 +1,26 @@
+{
+ "slug": "rebalance-letters",
+ "topic": "sliding-window",
+ "stage": 2,
+ "order": 27,
+ "title": "Rebalance the Four Letters",
+ "difficulty": "Medium",
+ "whatsNew": "Smallest Covering Window squeezed a window while it still covered everything needed; here the window is the part you throw away, and it is good enough while every letter LEFT OUTSIDE it appears at most a quarter of the time.",
+ "function": {
+  "name": "minRebalance",
+  "returns": "int",
+  "params": [
+   {
+    "name": "s",
+    "type": "String"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The part you reprint can be made into anything. So what is the only thing that decides whether a choice works?",
+  "Look at the letters left outside the cut. What has to be true of their counts?",
+  "As the cut grows on the right, does the outside get easier or harder to satisfy?"
+ ],
+ "trigger": "“Replace one stretch to even out the counts” → slide the stretch, testing only what is left outside it."
+}

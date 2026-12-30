@@ -1,0 +1,26 @@
+{
+ "slug": "special-count",
+ "topic": "binary-search",
+ "stage": 5,
+ "order": 50,
+ "title": "The Self-Describing Count",
+ "difficulty": "Easy",
+ "whatsNew": "Mixed review: sorting turns this into a boundary question like How Many in Range? — once the values are in order, “how many are at least x” is a single subtraction.",
+ "function": {
+  "name": "specialCount",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Does the order the answers were collected in matter?",
+  "Once they are sorted, how do you tell how many are at least x without counting them one by one?",
+  "As x goes up by one, how does that count move — and what does that say about where the two can meet?"
+ ],
+ "trigger": "“Exactly x values are at least x” → sort, then find where the count crosses x."
+}

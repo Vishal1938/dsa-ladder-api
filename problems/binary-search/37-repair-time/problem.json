@@ -1,0 +1,30 @@
+{
+ "slug": "repair-time",
+ "topic": "binary-search",
+ "stage": 3,
+ "order": 37,
+ "title": "How Long to Repair Them All?",
+ "difficulty": "Medium",
+ "whatsNew": "Waiting for the Bouquets searched for a day on which enough had happened; here the guess is a number of minutes and each worker's share needs an exact whole-number square root, never a floating-point one.",
+ "function": {
+  "name": "repairTime",
+  "returns": "long",
+  "params": [
+   {
+    "name": "ranks",
+    "type": "int[]"
+   },
+   {
+    "name": "cars",
+    "type": "long"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "In `T` minutes, how many cars can one mechanic of rank r get through?",
+  "That involves a square root. Why is `Math.sqrt` on its own risky here, and how do you make it exact?",
+  "As T grows, the total only goes up. What does that let you search?"
+ ],
+ "trigger": "“Least time for a parallel workload” → binary search the time, with an exact integer root per worker."
+}

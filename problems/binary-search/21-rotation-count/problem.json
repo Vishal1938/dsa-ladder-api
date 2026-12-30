@@ -1,0 +1,26 @@
+{
+ "slug": "rotation-count",
+ "topic": "binary-search",
+ "stage": 2,
+ "order": 21,
+ "title": "How Far Was It Turned?",
+ "difficulty": "Easy",
+ "whatsNew": "Smallest After a Rotation found the smallest value; the number of turns is just where that value ended up, so the same search answers a different question.",
+ "function": {
+  "name": "rotationCount",
+  "returns": "int",
+  "params": [
+   {
+    "name": "nums",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Write out a short list and turn it a few places. Where does the smallest number end up each time?",
+  "So which earlier rung already does all the work?",
+  "What does that index come out as when the dial was never turned at all?"
+ ],
+ "trigger": "“How many rotations?” → the index of the smallest value."
+}

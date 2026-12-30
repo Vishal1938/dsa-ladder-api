@@ -1,0 +1,30 @@
+{
+ "slug": "previous-smaller",
+ "topic": "binary-search",
+ "stage": 1,
+ "order": 14,
+ "title": "Last One Below",
+ "difficulty": "Easy",
+ "whatsNew": "Next Letter Round the Dial looked for the first value strictly above the target; this is the same boundary read from the other side, naming the last value strictly below it.",
+ "function": {
+  "name": "prevSmaller",
+  "returns": "int[]",
+  "params": [
+   {
+    "name": "sorted",
+    "type": "int[]"
+   },
+   {
+    "name": "queries",
+    "type": "int[]"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "The earlier rung found the first index whose value is big enough. What sits immediately before that index?",
+  "Why does it matter that the comparison is strict here?",
+  "Which budgets leave no answer at all?"
+ ],
+ "trigger": "“Last value strictly below x” → the lower boundary for x, minus one."
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "sweetest-share",
+ "topic": "binary-search",
+ "stage": 3,
+ "order": 40,
+ "title": "The Fairest Share",
+ "difficulty": "Hard",
+ "whatsNew": "Spreading Them Out maximised the smallest gap; this maximises the smallest PIECE, so the guess is a total to beat and the check is a greedy walk cutting as soon as the guess is reached.",
+ "function": {
+  "name": "maxMinPiece",
+  "returns": "int",
+  "params": [
+   {
+    "name": "sweetness",
+    "type": "int[]"
+   },
+   {
+    "name": "cuts",
+    "type": "int"
+   }
+  ]
+ },
+ "timeLimitMs": 1000,
+ "hints": [
+  "Guess that every piece will total at least `g`. Walking the bar, when should you make a cut?",
+  "That greedy walk tells you how many pieces of at least `g` you can make. How does that answer the guess?",
+  "As `g` goes up, does the number of pieces you can make go up or down?"
+ ],
+ "trigger": "“Maximise the smallest part” → guess the part's size and greedily count how many parts reach it."
+}
